@@ -1,7 +1,7 @@
 ---
 title: Voice and copy
-status: draft
-updated: 2026-10-18
+ki-status: draft
+ki-updated: 2026-10-18
 ---
 
 # Voice and copy

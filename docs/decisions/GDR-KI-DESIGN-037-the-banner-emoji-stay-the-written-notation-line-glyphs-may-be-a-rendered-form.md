@@ -1,10 +1,10 @@
 ---
-id: GDR-KI-DESIGN-037
+ki-id: GDR-KI-DESIGN-037
 title: 'The banner emoji stay the written notation; line glyphs may be a rendered form'
 date: 2026-10-20
-status: current
-decision_type: governance
-decision_type_url: https://knowledgeislands.info/specifications/decision-records/gdr
+ki-status: current
+ki-decision-type: governance
+ki-decision-type-url: https://knowledgeislands.info/specifications/decision-records/gdr
 ---
 
 # GDR-KI-DESIGN-037: The banner emoji stay the written notation; line glyphs may be a rendered form

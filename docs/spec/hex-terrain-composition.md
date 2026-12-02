@@ -1,7 +1,7 @@
 ---
 title: Hex terrain composition
-status: draft
-updated: 2026-10-19
+ki-status: draft
+ki-updated: 2026-10-19
 ---
 
 # Hex terrain composition

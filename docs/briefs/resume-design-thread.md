@@ -2,7 +2,7 @@
 
 This page holds everything needed to pick the design work up again after a break. Kit or any agent can use it. The state is as of **19 October 2026, 09:30**.
 
-Start here, then read [`DESIGN.md`](../../DESIGN.md), the short entry point, and only the file in [`docs/spec/`](../spec/README.md) for the area you need.
+Start here, then read [`DESIGN.md`](../../DESIGN.md), the short entry point, and only the file in [`docs/spec/`](../spec/_index.md) for the area you need.
 
 ## Where things are
 

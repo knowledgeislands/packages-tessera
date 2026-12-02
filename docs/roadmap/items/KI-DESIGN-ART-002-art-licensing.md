@@ -1,18 +1,18 @@
 ---
-id: KI-DESIGN-ART-002
-area: ART
+ki-id: KI-DESIGN-ART-002
+ki-area: ART
 title: Art-licensing decision
-kind: deliver
-purpose: capability
-component: art
-size: s
-assignee: owner
-status: done
-blocks: []
-blocked_by: []
-baseline_ref: null
-created_at: 2026-10-18T03:35:00Z
-updated_at: 2026-11-26T01:25:03Z
+ki-kind: deliver
+ki-purpose: capability
+ki-component: art
+ki-size: s
+ki-assignee: owner
+ki-status: done
+ki-blocks: []
+ki-blocked-by: []
+ki-baseline-ref: null
+ki-created-at: 2026-10-18T03:35:00Z
+ki-updated-at: 2026-11-26T01:25:03Z
 ---
 
 # Art-licensing decision
@@ -31,7 +31,7 @@ A decision record only.
 
 ## Current state
 
-Done. [GDR-KI-DESIGN-039](../decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md) records Kris Brown's decision of 26 November 2026: the reference images and generated art are his, as part of Knowledge Islands, all rights reserved and outside the MIT licence that covers the code and documentation. It records the generator the art notes name and OpenAI's published output terms, and the style references left for review. The README, the briefs and the other documents that said "unlicensed" now follow it.
+Done. [GDR-KI-DESIGN-039](../../decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md) records Kris Brown's decision of 26 November 2026: the reference images and generated art are his, as part of Knowledge Islands, all rights reserved and outside the MIT licence that covers the code and documentation. It records the generator the art notes name and OpenAI's published output terms, and the style references left for review. The README, the briefs and the other documents that said "unlicensed" now follow it.
 
 ## Steps
 
@@ -70,7 +70,7 @@ Unblocks the Ancient tile set idea when it returns to the roadmap.
 
 ## Done
 
-Decided 26 November 2026 by Kris Brown, in chat with Kitteth; recorded by Kitteth the same day as [GDR-KI-DESIGN-039](../decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md). Retained, not pruned.
+Decided 26 November 2026 by Kris Brown, in chat with Kitteth; recorded by Kitteth the same day as [GDR-KI-DESIGN-039](../../decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md). Retained, not pruned.
 
 ## Discussion
 

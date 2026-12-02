@@ -1,10 +1,10 @@
 ---
-id: GDR-KI-DESIGN-039
+ki-id: GDR-KI-DESIGN-039
 title: 'The art is Kris Brown''s, and reuse is by his permission'
 date: 2026-11-26
-status: current
-decision_type: governance
-decision_type_url: https://knowledgeislands.info/specifications/decision-records/gdr
+ki-status: current
+ki-decision-type: governance
+ki-decision-type-url: https://knowledgeislands.info/specifications/decision-records/gdr
 ---
 
 # GDR-KI-DESIGN-039: The art is Kris Brown's, and reuse is by his permission
@@ -50,6 +50,6 @@ Neither page settles whether copyright subsists in a given image; that is a ques
 
 ## References
 
-- [KI-DESIGN-ART-002](../roadmap/KI-DESIGN-ART-002-art-licensing.md), the roadmap record this closes.
+- [KI-DESIGN-ART-002](../roadmap/items/KI-DESIGN-ART-002-art-licensing.md), the roadmap record this closes.
 - [GDR-KI-DESIGN-035](GDR-KI-DESIGN-035-art-is-unlicensed-until-its-licensing-is-recorded.md), the interim rule.
 - The `NOTES.md` files under `+/art/`, the generation records.

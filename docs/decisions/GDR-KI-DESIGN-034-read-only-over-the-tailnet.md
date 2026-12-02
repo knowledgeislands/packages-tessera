@@ -1,10 +1,10 @@
 ---
-id: GDR-KI-DESIGN-034
+ki-id: GDR-KI-DESIGN-034
 title: 'Read-only over the tailnet'
 date: 2026-10-19
-status: current
-decision_type: governance
-decision_type_url: https://knowledgeislands.info/specifications/decision-records/gdr
+ki-status: current
+ki-decision-type: governance
+ki-decision-type-url: https://knowledgeislands.info/specifications/decision-records/gdr
 ---
 
 # GDR-KI-DESIGN-034: Read-only over the tailnet

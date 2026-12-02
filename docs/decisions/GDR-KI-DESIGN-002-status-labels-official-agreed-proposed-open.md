@@ -1,10 +1,10 @@
 ---
-id: GDR-KI-DESIGN-002
+ki-id: GDR-KI-DESIGN-002
 title: 'Status labels: Official · Agreed · Proposed · Open'
 date: 2026-10-18
-status: current
-decision_type: governance
-decision_type_url: https://knowledgeislands.info/specifications/decision-records/gdr
+ki-status: current
+ki-decision-type: governance
+ki-decision-type-url: https://knowledgeislands.info/specifications/decision-records/gdr
 ---
 
 # GDR-KI-DESIGN-002: Status labels: Official · Agreed · Proposed · Open

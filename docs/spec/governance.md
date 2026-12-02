@@ -1,7 +1,7 @@
 ---
 title: Governance and versioning
-status: draft
-updated: 2026-10-18
+ki-status: draft
+ki-updated: 2026-10-18
 ---
 
 # Governance and versioning

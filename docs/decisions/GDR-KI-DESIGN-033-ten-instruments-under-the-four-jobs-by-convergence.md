@@ -1,10 +1,10 @@
 ---
-id: GDR-KI-DESIGN-033
+ki-id: GDR-KI-DESIGN-033
 title: 'Ten instruments under the four jobs, by convergence'
 date: 2026-10-19
-status: current
-decision_type: governance
-decision_type_url: https://knowledgeislands.info/specifications/decision-records/gdr
+ki-status: current
+ki-decision-type: governance
+ki-decision-type-url: https://knowledgeislands.info/specifications/decision-records/gdr
 ---
 
 # GDR-KI-DESIGN-033: Ten instruments under the four jobs, by convergence

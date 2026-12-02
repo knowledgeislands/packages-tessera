@@ -1,7 +1,7 @@
 ---
 title: Motion
-status: draft
-updated: 2026-10-19
+ki-status: draft
+ki-updated: 2026-10-19
 ---
 
 # Motion

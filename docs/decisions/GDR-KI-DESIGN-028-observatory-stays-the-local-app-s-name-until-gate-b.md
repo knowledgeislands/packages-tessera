@@ -1,10 +1,10 @@
 ---
-id: GDR-KI-DESIGN-028
+ki-id: GDR-KI-DESIGN-028
 title: "Observatory stays the local app's name until Gate B"
 date: 2026-10-19
-status: current
-decision_type: governance
-decision_type_url: https://knowledgeislands.info/specifications/decision-records/gdr
+ki-status: current
+ki-decision-type: governance
+ki-decision-type-url: https://knowledgeislands.info/specifications/decision-records/gdr
 ---
 
 # GDR-KI-DESIGN-028: Observatory stays the local app's name until Gate B

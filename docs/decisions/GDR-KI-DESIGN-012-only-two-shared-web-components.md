@@ -1,10 +1,10 @@
 ---
-id: GDR-KI-DESIGN-012
+ki-id: GDR-KI-DESIGN-012
 title: 'Only two shared web components'
 date: 2026-10-18
-status: current
-decision_type: governance
-decision_type_url: https://knowledgeislands.info/specifications/decision-records/gdr
+ki-status: current
+ki-decision-type: governance
+ki-decision-type-url: https://knowledgeislands.info/specifications/decision-records/gdr
 ---
 
 # GDR-KI-DESIGN-012: Only two shared web components

@@ -1,10 +1,10 @@
 ---
-id: GDR-KI-DESIGN-030
+ki-id: GDR-KI-DESIGN-030
 title: 'The lore sheet, following GDR-KI-PRINCIPAL-015'
 date: 2026-10-19
-status: current
-decision_type: governance
-decision_type_url: https://knowledgeislands.info/specifications/decision-records/gdr
+ki-status: current
+ki-decision-type: governance
+ki-decision-type-url: https://knowledgeislands.info/specifications/decision-records/gdr
 ---
 
 # GDR-KI-DESIGN-030: The lore sheet, following GDR-KI-PRINCIPAL-015

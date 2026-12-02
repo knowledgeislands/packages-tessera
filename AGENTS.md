@@ -1,6 +1,6 @@
 # AGENTS.md — packages-tessera
 
-`packages-tessera` is the canonical source of Tessera, the machine-readable Knowledge Islands design system; it was `ki-design` until 14 November 2026. The [README](README.md) is the entry point. [DESIGN.md](DESIGN.md) is the short design system: essence, principles, hard rules and status words, with a map to [docs/spec/](docs/spec/README.md), one self-contained file per area. [docs/spec/components.md](docs/spec/components.md) is the component library by atomic level. The data in `packages/` is the source of truth for values. This file keeps only standing contribution context.
+`packages-tessera` is the canonical source of Tessera, the machine-readable Knowledge Islands design system; it was `ki-design` until 14 November 2026. The [README](README.md) is the entry point. [DESIGN.md](DESIGN.md) is the short design system: essence, principles, hard rules and status words, with a map to [docs/spec/](docs/spec/_index.md), one self-contained file per area. [docs/spec/components.md](docs/spec/components.md) is the component library by atomic level. The data in `packages/` is the source of truth for values. This file keeps only standing contribution context.
 
 ## Layout
 

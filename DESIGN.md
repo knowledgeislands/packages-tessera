@@ -1,20 +1,20 @@
 ---
 title: Tessera, the Knowledge Islands Design System
-status: draft
-version: 0.3.0
+ki-status: draft
+ki-version: 0.3.0
 date: 2026-10-18
-updated: 2026-11-14
-owner: Kit (Kristopher Brown)
-repository: packages-tessera
-canon: ki-principal/Pillars/Aesthetics (prose canon); this repository is the machine-readable authority beside it
-language: British English
+ki-updated: 2026-11-14
+ki-owner: Kit (Kristopher Brown)
+ki-repository: packages-tessera
+ki-canon: ki-principal/Pillars/Aesthetics (prose canon); this repository is the machine-readable authority beside it
+ki-language: British English
 ---
 
 # Tessera: the Knowledge Islands Design System
 
 One visual world, a hand-drawn natural archipelago built on a hex grid with isometric structures, expressed in two dialects. The **Chart** is the public site, knowledgeislands.info: atmospheric, illustrated, narrative. The **Instrument** is the local app, working name Observatory, at `127.0.0.1:1675`: dense, legible, quietly themed. Both draw from one token set, one glyph set and one tile kit.
 
-This file is the entry point. It holds the essence, the principles, the world in brief, the hard rules and the status words, and it says where everything else lives. Each area has its own file in [docs/spec/](docs/spec/README.md), and the values live in data.
+This file is the entry point. It holds the essence, the principles, the world in brief, the hard rules and the status words, and it says where everything else lives. Each area has its own file in [docs/spec/](docs/spec/_index.md), and the values live in data.
 
 ## How to use this document
 
@@ -149,7 +149,7 @@ The labels were Canon and Decided before 18 October 2026. The data keys are `off
 | Hex map model and renderer | [`packages/tessera-hexmap`](packages/tessera-hexmap/README.md) |
 | Shared components | [`packages/tessera`](packages/tessera/README.md) |
 
-**The spec, one file per area** ([index](docs/spec/README.md))
+**The spec, one file per area** ([index](docs/spec/_index.md))
 
 | Area | File |
 | --- | --- |
@@ -174,8 +174,8 @@ The labels were Canon and Decided before 18 October 2026. The data keys are `off
 
 | What | Where |
 | --- | --- |
-| Briefs for art and tiles, the prompt library, glyph briefs | [docs/briefs/](docs/briefs/README.md) |
+| Briefs for art and tiles, the prompt library, glyph briefs | [docs/briefs/](docs/briefs/_index.md) |
 | Decision records, one per decision | [docs/decisions/](docs/decisions/_index.md) |
 | Open questions, with recommendations (two, on 19 October) | [docs/OPEN.md](docs/OPEN.md) |
-| Review boards and the Observatory design | [docs/design-review/](docs/design-review/README.md) |
+| Review boards and the Observatory design | [docs/design-review/](docs/design-review/_index.md) |
 | Prose canon: Visual Style, Symbol Library, Isometric Tiles, Logo | `ki-principal/Pillars/Aesthetics` |

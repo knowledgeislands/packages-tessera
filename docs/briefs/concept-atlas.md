@@ -1,8 +1,8 @@
 ---
 title: Concept atlas
-status: draft
-source: https://claude.ai/code/artifact/01ee18ce-7756-4f70-bc29-f26699c44711
-exported_at: 2026-10-18T04:03:34Z
+ki-status: draft
+ki-source: https://claude.ai/code/artifact/01ee18ce-7756-4f70-bc29-f26699c44711
+ki-exported-at: 2026-10-18T04:03:34Z
 ---
 
 > Exported from the living Claude Doc, the source of truth while the brief is in draft. Re-export rather than editing here.

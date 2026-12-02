@@ -1,10 +1,10 @@
 ---
-id: GDR-KI-DESIGN-017
+ki-id: GDR-KI-DESIGN-017
 title: 'ki-design is the home of the design kit'
 date: 2026-10-18
-status: current
-decision_type: governance
-decision_type_url: https://knowledgeislands.info/specifications/decision-records/gdr
+ki-status: current
+ki-decision-type: governance
+ki-decision-type-url: https://knowledgeislands.info/specifications/decision-records/gdr
 ---
 
 # GDR-KI-DESIGN-017: ki-design is the home of the design kit
