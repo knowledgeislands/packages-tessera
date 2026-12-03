@@ -39,7 +39,7 @@
       "rumdl check"
     ]
   },
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.4.5",
   "private": true,
   "repository": {
     "type": "git",
