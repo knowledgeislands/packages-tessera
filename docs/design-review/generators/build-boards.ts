@@ -181,7 +181,7 @@ const stack = (path: string): string => {
 
 const night = nightTerrain()
 
-interface Decision {
+export interface Decision {
   readonly id: string
   readonly n: string
   readonly title: string
@@ -192,36 +192,50 @@ interface Decision {
   readonly path: string
 }
 
+/** The `ki-` fields a decision record must carry; a record without them is skipped with a warning, never a failure. */
+const decisionFields = ['ki-id', 'ki-decision-type'] as const
+
+/**
+ * One design decision record, read from its front matter in the current shape only. A record without the `ki-`
+ * fields is skipped with a warning, never a failure, and returns `undefined`.
+ */
+export function readDecision(file: string, md: string): Decision | undefined {
+  const front = need(/^---\n([\s\S]*?)\n---/.exec(md)?.[1], `front matter in ${file}`)
+  const value = (key: string): string | undefined => new RegExp(`^${key}: (.+)$`, 'm').exec(front)?.[1]
+  const field = (key: string): string => {
+    const raw = need(value(key), `${key} in ${file}`).trim()
+    return raw.startsWith("'") ? raw.slice(1, -1).replace(/''/g, "'") : raw
+  }
+  const absent = decisionFields.filter((key) => value(key) === undefined)
+  if (absent.length) {
+    console.warn(`build-boards: skipping ${file}, which has no ${absent.join(' or ')}`)
+    return undefined
+  }
+  const id = field('ki-id')
+  const section = need(
+    sections(md).find((s) => s.title === 'Decision'),
+    `Decision section in ${file}`
+  )
+  const first = need(paragraphs(section.body)[0], `decision paragraph in ${file}`)
+  const bold = /^\*\*(.+?)\*\*/.exec(first)?.[1]
+  const summary = plain(bold ?? need(/^.+?[.!?](?=\s|$)/.exec(first)?.[0], `first sentence in ${file}`))
+  return {
+    id,
+    n: id.slice(-3),
+    title: field('title'),
+    summary,
+    decision: plain(first),
+    date: field('date'),
+    type: field('ki-decision-type'),
+    path: `docs/decisions/${file}`
+  }
+}
+
 /** The design decision records, in serial order. */
 const decisions: readonly Decision[] = readdirSync(join(root, 'docs/decisions'))
   .filter((f) => /^GDR-KI-DESIGN-\d{3}-.+\.md$/.test(f))
   .sort()
-  .map((file) => {
-    const md = read(`docs/decisions/${file}`)
-    const front = need(/^---\n([\s\S]*?)\n---/.exec(md)?.[1], `front matter in ${file}`)
-    const field = (key: string): string => {
-      const raw = need(new RegExp(`^${key}: (.+)$`, 'm').exec(front)?.[1], `${key} in ${file}`).trim()
-      return raw.startsWith("'") ? raw.slice(1, -1).replace(/''/g, "'") : raw
-    }
-    const id = field('id')
-    const section = need(
-      sections(md).find((s) => s.title === 'Decision'),
-      `Decision section in ${file}`
-    )
-    const first = need(paragraphs(section.body)[0], `decision paragraph in ${file}`)
-    const bold = /^\*\*(.+?)\*\*/.exec(first)?.[1]
-    const summary = plain(bold ?? need(/^.+?[.!?](?=\s|$)/.exec(first)?.[0], `first sentence in ${file}`))
-    return {
-      id,
-      n: id.slice(-3),
-      title: field('title'),
-      summary,
-      decision: plain(first),
-      date: field('date'),
-      type: field('decision_type'),
-      path: `docs/decisions/${file}`
-    }
-  })
+  .flatMap((file) => readDecision(file, read(`docs/decisions/${file}`)) ?? [])
 
 const decision = (n: string): Decision =>
   need(

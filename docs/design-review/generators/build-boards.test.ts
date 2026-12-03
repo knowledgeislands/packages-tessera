@@ -1,5 +1,5 @@
-import { describe, expect, test } from 'bun:test'
-import { buildBoards, clearObservatoryRow, observatoryGap, staleBoards } from './build-boards.ts'
+import { describe, expect, spyOn, test } from 'bun:test'
+import { buildBoards, clearObservatoryRow, observatoryGap, readDecision, staleBoards } from './build-boards.ts'
 
 const built = buildBoards()
 const boards = [...built].filter(([file]) => file.endsWith('.dc.html'))
@@ -129,5 +129,41 @@ describe('clearObservatoryRow', () => {
     const dsBottom = Math.max(...entries.filter(([f]) => f.startsWith('Ds')).map(([, b]) => b.y + b.h))
     const obsTop = Math.min(...entries.filter(([f]) => f.startsWith('Obs')).map(([, b]) => b.y))
     expect(obsTop).toBeGreaterThanOrEqual(dsBottom + observatoryGap)
+  })
+})
+
+describe('readDecision', () => {
+  const record = (front: string): string =>
+    `---\n${front}\n---\n\n# Title\n\n## Decision\n\n**Read the current shape.** Nothing else.\n`
+
+  test('reads ki-id and ki-decision-type, with title and date unprefixed', () => {
+    const md = record(
+      "ki-id: GDR-KI-DESIGN-042\ntitle: 'The current shape'\ndate: 2026-12-02\nki-status: current\nki-decision-type: governance"
+    )
+    expect(readDecision('GDR-KI-DESIGN-042-the-current-shape.md', md)).toEqual({
+      id: 'GDR-KI-DESIGN-042',
+      n: '042',
+      title: 'The current shape',
+      summary: 'Read the current shape.',
+      decision: 'Read the current shape. Nothing else.',
+      date: '2026-12-02',
+      type: 'governance',
+      path: 'docs/decisions/GDR-KI-DESIGN-042-the-current-shape.md'
+    })
+  })
+
+  test('warns and skips a record in the old shape rather than failing', () => {
+    const warn = spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      const md = record(
+        "id: GDR-KI-DESIGN-042\ntitle: 'The old shape'\ndate: 2026-10-18\nstatus: current\ndecision_type: governance"
+      )
+      expect(readDecision('GDR-KI-DESIGN-042-the-old-shape.md', md)).toBeUndefined()
+      expect(warn).toHaveBeenCalledWith(
+        'build-boards: skipping GDR-KI-DESIGN-042-the-old-shape.md, which has no ki-id or ki-decision-type'
+      )
+    } finally {
+      warn.mockRestore()
+    }
   })
 })
