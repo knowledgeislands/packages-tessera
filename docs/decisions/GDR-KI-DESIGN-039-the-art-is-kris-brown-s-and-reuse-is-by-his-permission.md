@@ -50,6 +50,6 @@ Neither page settles whether copyright subsists in a given image; that is a ques
 
 ## References
 
-- [KI-DESIGN-ART-002](../roadmap/items/KI-DESIGN-ART-002-art-licensing.md), the roadmap record this closes.
+- [KI-DESIGN-ART-002](https://github.com/knowledgeislands/packages-tessera/blob/fbd2328/docs/roadmap/items/KI-DESIGN-ART-002-art-licensing.md), the roadmap record this closes, at its last revision before it was pruned.
 - [GDR-KI-DESIGN-035](GDR-KI-DESIGN-035-art-is-unlicensed-until-its-licensing-is-recorded.md), the interim rule.
 - The `NOTES.md` files under `+/art/`, the generation records.
