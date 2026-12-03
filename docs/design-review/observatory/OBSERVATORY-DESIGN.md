@@ -82,9 +82,13 @@ One frame, the same height on every instrument (board 1). The bands have no fixe
 ## 5. Colour, type and glyphs
 
 - Roles from `packages/tessera-tokens/tokens.json`, night values first: paper `#0f2440`, ink `#f5efe0`, muted `#a9b4c4`, accent `#9fbbd8`, ok `#8fc4a0`, warn `#c8963c`, bad `#f0947a`, rule `#24476e`, boundary `#5f7896`, with the three washes for chips. These match the values the app derived and holds by test, hex for hex, washes included; the app's contrast record in [PDR-KI-OBSERVA-002](https://github.com/knowledgeislands/apps-observatory.local/blob/main/docs/decisions/PDR-KI-OBSERVA-002-observatory-design-language.md) is the evidence.
+
 - Gold means attention, alone. Rust means blocking. A note has no colour and no mark. Every state has its word.
+
 - Conditions are words on chips: thriving (ok wash), quiet (outline), weathered (dashed outline), ruined (dotted, struck through). Never a score or a percentage.
+
 - Severity in rows: reef glyph and `blocking` chip; lantern glyph and `attention` chip; `note` as an outline tag.
+
 - Tab glyphs today: one distinct 14 px glyph before each of the fifteen tab titles, as the app draws them ([PDR-KI-OBSERVA-008](https://github.com/knowledgeislands/apps-observatory.local/blob/main/docs/decisions/PDR-KI-OBSERVA-008-line-glyphs-beside-tabs-and-subjects.md)):
 
   | Tab (`?view=`) | Glyph |
@@ -106,7 +110,9 @@ One frame, the same height on every instrument (board 1). The bands have no fixe
   | Rig (`rig`) | `machine` |
 
   The MCP servers tab draws `bridge`, chosen before [GDR-KI-DESIGN-018](../../decisions/GDR-KI-DESIGN-018-the-causeway-is-the-translation-symbol-bridge-names-the-act-command.md) made `causeway` the translation glyph; ki-design suggests `causeway` at the Observatory's next glyph refresh, and the choice is the Observatory's.
+
 - Instrument glyphs after convergence (§9), the destination: Beacon `beacon`, Waiting for you `inbound`, Known Lands `known-lands`, Library `library`, Council `council-hall`, Streams `streams`, Workers `role-steward`, Repositories `workshop`, Machine `machine`, Extensions `workbench`. No bridge glyph marks Act: the Bridge is written, never drawn.
+
 - Subject glyphs in the Beacon follow what the app can know from `ki` contracts, and no contract states a repository's kind ([PDR-KI-OBSERVA-008](https://github.com/knowledgeislands/apps-observatory.local/blob/main/docs/decisions/PDR-KI-OBSERVA-008-line-glyphs-beside-tabs-and-subjects.md)): every repository is an `island`, this machine is `machine`, and a signal across several repositories is `archipelago`. Typing subjects by kind (a Capital as its `capital`, a tool as a workshop, an MCP server as a causeway, an app as a port, a knowledge base as a library) is future work that depends on a `ki` contract stating the kind; it is never guessed from a repository's name.
 
 ## 6. States
