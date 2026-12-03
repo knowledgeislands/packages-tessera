@@ -3,7 +3,7 @@
   "description": "Executable proof that the design system module boundaries resolve and reject forbidden imports.",
   "version": "0.0.0",
   "devDependencies": {
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.1"
   },
   "private": true,
   "scripts": {

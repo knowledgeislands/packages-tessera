@@ -48,7 +48,7 @@
   "scripts": {
     "build": "turbo run build",
     "clean": "turbo run clean && rm -rf node_modules .turbo",
-    "ki:deps:update": "bun update --latest",
+    "ki:deps:update": "bun update --latest --recursive",
     "prepare": "git config core.hooksPath .githooks && bun install --frozen-lockfile --cwd tooling/depcruise",
     "self:boards": "bun docs/design-review/generators/build-boards.ts",
     "self:lint": "biome check .",
