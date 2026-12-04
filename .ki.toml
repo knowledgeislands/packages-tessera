@@ -96,6 +96,7 @@ components = [
   "art",
   "observatory",
 ]
+project_required = true
 
 [skills.ki-work-roadmap.areas]
 TOK = "Design tokens"
