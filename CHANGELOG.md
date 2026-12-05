@@ -2,6 +2,10 @@
 
 Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`. Every package is released at the same version and tagged `v<version>`; a consumer re-vendors each package it uses. A breaking change is marked **Breaking**, with what a consumer must change.
 
+## Unreleased
+
+- `tessera-assets`: a new layer for Tessera's own brand art, so a site that shows it vendors it under a lock like any other layer, never as a separately pinned copy. It holds the chosen Arcadia painting, the logo roundel and favicon, and the site preview's hero and daylight plate, with the same vendoring tools as every package. `scripts/assets.ts` writes it from its sources in this repository and `bun run test` checks it. The art stays Kris Brown's, all rights reserved ([GDR-KI-DESIGN-039](docs/decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md)).
+
 ## 0.3.1
 
 - `tessera-tiles`: the art in the tile sets is Kris Brown's, as part of Knowledge Islands, all rights reserved and reused only with his permission ([GDR-KI-DESIGN-039](docs/decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md)). The Modern set's manifest carries `"licence": "LicenseRef-KI-All-Rights-Reserved"` in place of `UNLICENSED`, the README says so where it called the art unlicensed, and the contract documents the `licence` field. No other package changes; a consumer that reads `licence` takes the new value.

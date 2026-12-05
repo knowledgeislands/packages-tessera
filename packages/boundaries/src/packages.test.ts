@@ -15,6 +15,7 @@ async function vendored(): Promise<string[]> {
 test('every layer is a vendored package', async () => {
   expect(await vendored()).toEqual([
     'tessera',
+    'tessera-assets',
     'tessera-hexmap',
     'tessera-icons',
     'tessera-symbols',

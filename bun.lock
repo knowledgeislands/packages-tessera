@@ -59,6 +59,10 @@
         "tessera-tokens": "workspace:*",
       },
     },
+    "packages/tessera-assets": {
+      "name": "tessera-assets",
+      "version": "0.3.1",
+    },
     "packages/tessera-hexmap": {
       "name": "tessera-hexmap",
       "version": "0.3.1",
@@ -904,6 +908,8 @@
     "tapable": ["tapable@2.3.4", "", {}, "sha512-NHFiWnAbMJxNNpBwiO7jJVGDuqMxT9/oV8v57RR+fgBQShkJil5inGD8/xWy0hjLyHQyX1tu27QANhlz3KBqCg=="],
 
     "tessera": ["tessera@workspace:packages/tessera"],
+
+    "tessera-assets": ["tessera-assets@workspace:packages/tessera-assets"],
 
     "tessera-boundaries": ["tessera-boundaries@workspace:packages/boundaries"],
 

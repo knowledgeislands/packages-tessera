@@ -4,9 +4,10 @@
 
 ## Layout
 
-- `packages/tessera`, `packages/tessera-tokens`, `packages/tessera-icons`, `packages/tessera-symbols`, `packages/tessera-tiles` and `packages/tessera-hexmap` are the exact trees consumers vendor, each copied and locked on its own (ELEMENTS-MULTI). Each holds its source, tests, data and the vendoring tools in `tooling/`, and its `tsconfig.json` stands alone. `packages/tessera` also ships `custom-elements.json`.
+- `packages/tessera`, `packages/tessera-assets`, `packages/tessera-tokens`, `packages/tessera-icons`, `packages/tessera-symbols`, `packages/tessera-tiles` and `packages/tessera-hexmap` are the exact trees consumers vendor, each copied and locked on its own (ELEMENTS-MULTI). Each holds its source, tests, data and the vendoring tools in `tooling/`, and its `tsconfig.json` stands alone. `packages/tessera` also ships `custom-elements.json`.
 - `packages/boundaries` (`tessera-boundaries`) proves the module boundaries `.dependency-cruiser.ts` states and the package rules, with the checker installed apart in `tooling/depcruise/`. It is never vendored.
 - `apps/storybook/` is Storybook for web components on Vite, built to static files: every part on its own by atomic level, with the Observatory preview as a template and the site preview as pages. It is the visual check before a release.
+- `packages/tessera-assets` holds Tessera's own brand art: the Arcadia painting, the logo roundel and favicon, and the site preview's hero and plate. `scripts/assets.ts` writes it from its sources in this repository, and `bun run test` fails when a copy is stale. It carries Tessera's brand only, never a consumer organisation's.
 - `scripts/manifest.ts` writes `packages/tessera/custom-elements.json` with the Custom Elements Manifest analyser; `bun run test` fails when it is stale.
 - `CHANGELOG.md` records each release, with breaking changes marked.
 
@@ -28,7 +29,7 @@
 ## Changing and releasing
 
 - Every change to a package comes with its tests in that package and a look in Storybook; a new component gets a story at its atomic level and a row in [the component library](docs/spec/components.md). A change to an element's properties, events or CSS properties is followed by `bun run self:manifest`.
-- The vendoring tools in `tooling/` are identical in every package; change them in all six at once, and `tessera-boundaries` fails when they differ.
+- The vendoring tools in `tooling/` are identical in every package; change them in all seven at once, and `tessera-boundaries` fails when they differ.
 - A release numbers every package alike. It bumps `version` in each `packages/tessera*/package.json`, adds a `CHANGELOG.md` section that marks breaking changes, and tags `v<version>`. The root `package.json` is never released. Nothing is published to a registry: the pushed tag is the release.
 - Tessera keeps no list of the repositories that use it and sends them no notice: a consumer is any repository holding a `tessera*-lock.json`, and each finds a new release with its own `self:<package>:drift`.
 

@@ -26,11 +26,11 @@ The prose canon stays where it is: [Knowledge Islands Principal](https://github.
 
 Consumers:
 
-Tessera keeps no list of its consumers: a consumer is any repository that holds a `tessera*-lock.json`, and each finds a new release with its own `self:<package>:drift`. Today they are the public site, which takes the tokens, glyphs, symbols and hex map renderer at build time, and the Observatory, which vendors the tokens by digest (PDR-KI-OBSERVA-002).
+Tessera keeps no list of its consumers: a consumer is any repository that holds a `tessera*-lock.json`, and each finds a new release with its own `self:<package>:drift`. Today they are the public site, which vendors the tokens, glyphs, symbols, hex map renderer and brand art and renders from those copies, and the Observatory, which vendors the tokens by digest (PDR-KI-OBSERVA-002).
 
 ## Packages
 
-Six packages, each vendored and locked on its own, one per layer. One release numbers them all.
+Seven packages, each vendored and locked on its own, one per layer. One release numbers them all.
 
 | Package | What it is | Level |
 | --- | --- | --- |
@@ -39,6 +39,7 @@ Six packages, each vendored and locked on its own, one per layer. One release nu
 | [`tessera-symbols`](packages/tessera-symbols) | The symbol library as data: every canonical symbol, its meaning, status, glyph and where it surfaces | Tokens |
 | [`tessera-tiles`](packages/tessera-tiles) | The tile-set contract: manifest schema, the id inventory every tile set must cover, and the sets themselves (Modern drawn, Ancient waiting on art) | Tokens |
 | [`tessera-hexmap`](packages/tessera-hexmap) | Pure TypeScript hex geometry (pointy-top, axial), 2:1 dimetric projection, the `IslandMap` model, and flat and archipelago SVG renderers with no DOM | Organisms (renderers) |
+| [`tessera-assets`](packages/tessera-assets) | Tessera's own brand art: the Arcadia painting, the logo roundel and favicon, and the site preview's hero and plate; never a consumer organisation's brand | Tokens |
 | [`tessera`](packages/tessera) | Web components: `<tessera-glyph>` (an atom) and `<tessera-hexmap>` (an organism), in Lit, with `custom-elements.json` | Atoms, organisms |
 
 [`packages/boundaries`](packages/boundaries) (`tessera-boundaries`) proves the module boundaries and the package rules; it is a repository check and never vendored.

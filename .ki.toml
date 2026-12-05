@@ -41,6 +41,7 @@ license = "MIT"
 [skills.ki-repo-packages]
 packages = [
   "tessera",
+  "tessera-assets",
   "tessera-hexmap",
   "tessera-icons",
   "tessera-symbols",

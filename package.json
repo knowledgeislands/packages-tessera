@@ -56,7 +56,7 @@
     "self:storybook": "bun run --cwd apps/storybook dev",
     "self:storybook:build": "turbo run build --filter=tessera-storybook",
     "self:typecheck": "turbo run typecheck",
-    "test": "turbo run test && bun test docs/design-review/generators && bun scripts/manifest.ts --check"
+    "test": "turbo run test && bun test docs/design-review/generators && bun scripts/manifest.ts --check && bun scripts/assets.ts --check"
   },
   "type": "module",
   "workspaces": [
