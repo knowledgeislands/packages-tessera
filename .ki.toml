@@ -36,10 +36,17 @@ license = "MIT"
 
 # A package repository: consumers vendor packages/<package>/ under a lock. Tessera
 # vendors each layer on its own (ELEMENTS-MULTI), so every packages/tessera*/
-# folder is a vendored tree; `package` names the web components, the rest follow
-# its tooling and release.
+# folder that ships its own lock tool is a vendored tree; boundaries is never
+# vendored.
 [skills.ki-repo-packages]
-package = "tessera"
+packages = [
+  "tessera",
+  "tessera-hexmap",
+  "tessera-icons",
+  "tessera-symbols",
+  "tessera-tiles",
+  "tessera-tokens",
+]
 
 # -----------------------------------------------------------------------------
 # Governance and runtime
