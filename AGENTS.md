@@ -24,7 +24,7 @@
 - Web components exist only for elements both surfaces use. Each exports its stylesheet as a string so consumers' density and contrast tests can read it. Tags begin `tessera-`.
 - British English throughout. No i18n in V1.
 - The reference images and generated art are Kris Brown's, all rights reserved, and outside the MIT licence ([GDR-KI-DESIGN-039](docs/decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md)); keep artist, studio and game names out of prompts.
-- Commits follow `ki-git`; do not push, publish or release without separate authority.
+- Commits follow `ki-git`, and pushing follows `ki-git`'s standard 4.3.1; do not publish to a registry or cut a release without separate authority.
 
 ## Changing and releasing
 
