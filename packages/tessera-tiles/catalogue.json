@@ -19,7 +19,8 @@
       "rowStep": 111,
       "oddRowOffset": 128,
       "unit": "px",
-      "plinth": 48
+      "plinth": 48,
+      "maskOrder": ["E", "NE", "NW", "W", "SW", "SE"]
     },
     "sets": [
       {

@@ -12,6 +12,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import Ajv2020 from 'ajv/dist/2020.js'
+import { directionNames } from '../packages/tessera-hexmap/src/coords.ts'
 import { iconNames, symbolPrefix } from '../packages/tessera-icons/src/index.ts'
 import { symbols } from '../packages/tessera-symbols/src/index.ts'
 import { defaultAnchor, tileGeometry, tileSetSchema } from '../packages/tessera-tiles/src/index.ts'
@@ -300,7 +301,8 @@ export function build(name: PackageName): any {
         rowStep: tileGeometry.rowStep,
         oddRowOffset: tileGeometry.oddRowOffset,
         unit: 'px',
-        plinth: tileGeometry.plinth
+        plinth: tileGeometry.plinth,
+        maskOrder: directionNames.map((d) => d.toUpperCase())
       },
       sets: readdirSync(setsDir)
         .filter((dir) => existsSync(join(setsDir, dir, 'manifest.json')))

@@ -243,25 +243,19 @@
           "additionalProperties": true
         },
         "customElements": {
-          "description": "A link into a Custom Elements Manifest, which holds the unit's slots, events and cssProperties. The manifest may sit in a sibling package of the same repository, named by `package`.",
-          "type": "object",
-          "required": [
-            "declaration"
-          ],
-          "properties": {
-            "package": {
-              "type": "string",
-              "pattern": "^[a-z][a-z0-9-]*$",
-              "description": "A sibling package that holds the manifest; omitted, this package."
+          "description": "The unit's custom elements in a Custom Elements Manifest: one declaration, or an array of them where the unit defines several custom elements. The manifest maps each class to one tag name, so each element has its own declaration. `elements[]` stays the list of tag names; `customElements` is the link to their classes.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/customElementsRef"
             },
-            "manifest": {
-              "$ref": "#/$defs/relativePath"
-            },
-            "declaration": {
-              "type": "string"
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/customElementsRef"
+              }
             }
-          },
-          "additionalProperties": true
+          ]
         },
         "states": {
           "type": "array",
@@ -318,7 +312,7 @@
           "additionalProperties": true
         },
         "elements": {
-          "description": "The custom-element tag names the unit defines.",
+          "description": "The unit's custom-element tag names (all of them, whether or not each has a `customElements` declaration).",
           "type": "array",
           "items": {
             "type": "string",
@@ -490,14 +484,16 @@
                 ]
               },
               "source": {
-                "description": "A sprite, an SVG folder or a data file.",
+                "description": "A sprite, an SVG folder, a data file or a JavaScript or TypeScript module.",
                 "$ref": "#/$defs/relativePath"
               },
               "format": {
+                "description": "`svg-sprite`: one SVG of `<symbol>`s. `svg-folder`: one SVG per glyph. `json`: a data file. `js-module`: an ES module in JavaScript or TypeScript that exports the glyph data or render functions. Omitted where the source is not one of these.",
                 "enum": [
                   "svg-sprite",
                   "svg-folder",
-                  "json"
+                  "json",
+                  "js-module"
                 ]
               },
               "viewBox": {
@@ -708,7 +704,7 @@
           }
         },
         "layers": {
-          "description": "A layer name to the ids of the components it covers; the app maps a layer name to a route.",
+          "description": "A layer name to the ids of the components it covers; the app maps a layer name to a route. A bare id must be one of this package's own components. A component of another package is written `<package>:<id>` and must resolve within the packages of the same repository; the package's drift test requires every layer to resolve, and a reader resolves `<package>:<id>` against the packages its lock lists.",
           "type": "object",
           "additionalProperties": {
             "type": "array",
@@ -783,6 +779,27 @@
             ],
             "additionalProperties": true
           }
+        }
+      },
+      "additionalProperties": true
+    },
+    "customElementsRef": {
+      "description": "A link to one custom element's class in a Custom Elements Manifest, which holds the unit's slots, events and cssProperties. The manifest may sit in a sibling package of the same repository, named by `package`. `declaration` is the class name.",
+      "type": "object",
+      "required": [
+        "declaration"
+      ],
+      "properties": {
+        "package": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "description": "A sibling package that holds the manifest; omitted, this package."
+        },
+        "manifest": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "declaration": {
+          "type": "string"
         }
       },
       "additionalProperties": true
