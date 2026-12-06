@@ -1,5 +1,5 @@
 ---
-ki-areas: { ART: 2, ELE: 1, ICO: 1, MAP: 2, OBS: 15, SYM: 1, TIL: 2, TOK: 1 }
+ki-areas: { ART: 2, ELE: 1, ICO: 1, MAP: 2, OBS: 15, SYM: 1, TIL: 3, TOK: 1 }
 ki-work: ki.summit
 ---
 
@@ -13,5 +13,5 @@ This ledger reserves fixed issuing-area namespaces. Allocate the next work item 
 - `MAP` reserves through `002`.
 - `OBS` reserves through `015`.
 - `SYM` reserves through `001`.
-- `TIL` reserves through `002`.
+- `TIL` reserves through `003`.
 - `TOK` reserves through `001`.
