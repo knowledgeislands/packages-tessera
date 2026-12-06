@@ -3,14 +3,16 @@
   "description": "Tessera's own brand art: the Arcadia painting, the logo roundel and favicon, and the site preview's hero and plate.",
   "version": "0.3.1",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./catalogue.json": "./catalogue.json"
   },
   "files": [
     "src",
     "art",
     "brand",
     "preview",
-    "tooling"
+    "tooling",
+    "catalogue.json"
   ],
   "private": true,
   "scripts": {

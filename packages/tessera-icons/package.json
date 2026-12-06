@@ -4,12 +4,14 @@
   "version": "0.3.1",
   "exports": {
     ".": "./src/index.ts",
-    "./svg/*": "./svg/*"
+    "./svg/*": "./svg/*",
+    "./catalogue.json": "./catalogue.json"
   },
   "files": [
     "src",
     "svg",
-    "tooling"
+    "tooling",
+    "catalogue.json"
   ],
   "private": true,
   "scripts": {

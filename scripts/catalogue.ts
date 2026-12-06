@@ -4,7 +4,7 @@
  *
  *   bun scripts/catalogue.ts           writes every catalogue
  *   bun scripts/catalogue.ts --check   fails when a committed catalogue is stale or invalid, or the vendored schema
- *                                      differs from its canonical copy (a note, not a failure, while that copy is absent)
+ *                                      differs from, or cannot be compared with, its canonical copy
  *
  * Each package's own test calls `catalogueProblems(name)`, so a stale catalogue fails in the suite that owns it.
  */
@@ -23,10 +23,14 @@ const at = (...parts: string[]): string => join(root, ...parts)
 const readJson = (path: string): any => JSON.parse(readFileSync(path, 'utf8'))
 
 export const schemaPath = at('docs/design/catalogue.schema.json')
-/** Where the schema is canonical, beside this repository's checkout. It has not landed yet. */
+/** The canonical schema's path inside a ki-agent-backpack checkout. */
+const canonicalRelative = 'skills/repository/ki-repo-packages/references/catalogue.schema.json'
+/** Where the schema is canonical: the main branch of ki-agent-backpack, read from here when no checkout is to hand. */
+export const canonicalSchemaUrl = `https://raw.githubusercontent.com/knowledgeislands/ki-agent-backpack/main/${canonicalRelative}`
+/** A local checkout first (KI_AGENT_BACKPACK, else the one beside this repository), the raw URL otherwise. */
 export const canonicalSchemaPath = resolve(
-  at('..', 'ki-agent-backpack'),
-  'skills/repository/ki-repo-packages/references/catalogue.schema.json'
+  process.env.KI_AGENT_BACKPACK ?? at('..', 'ki-agent-backpack'),
+  canonicalRelative
 )
 
 /** The vendored packages, in the order the README lists them. */
@@ -459,12 +463,27 @@ export function catalogueProblems(name: PackageName): string[] {
   return problems
 }
 
-/** Compares the vendored schema with its canonical copy; `note` is set while that copy does not exist. */
-export function schemaDrift(): { drifted: boolean; note?: string } {
-  if (!existsSync(canonicalSchemaPath))
-    return { drifted: false, note: `canonical schema not yet at ${canonicalSchemaPath}; nothing to compare` }
-  const same = JSON.stringify(readJson(schemaPath)) === JSON.stringify(readJson(canonicalSchemaPath))
-  return { drifted: !same }
+/** Reads the canonical schema: the local checkout when it has the file, else main on GitHub. Throws when neither answers. */
+async function canonicalSchema(): Promise<{ text: string; from: string }> {
+  if (existsSync(canonicalSchemaPath))
+    return { text: readFileSync(canonicalSchemaPath, 'utf8'), from: canonicalSchemaPath }
+  const response = await fetch(canonicalSchemaUrl)
+  if (!response.ok) throw new Error(`${canonicalSchemaUrl}: HTTP ${response.status}`)
+  return { text: await response.text(), from: canonicalSchemaUrl }
+}
+
+/** Compares the vendored schema with the canonical copy byte for byte; a missing or unreadable canonical copy is drift. */
+export async function schemaDrift(): Promise<{ drifted: boolean; message?: string }> {
+  try {
+    const canonical = await canonicalSchema()
+    if (readFileSync(schemaPath, 'utf8') === canonical.text) return { drifted: false }
+    return { drifted: true, message: `docs/design/catalogue.schema.json differs from ${canonical.from}; re-vendor it` }
+  } catch (error) {
+    return {
+      drifted: true,
+      message: `cannot read the canonical catalogue schema (${(error as Error).message}); set KI_AGENT_BACKPACK to a checkout`
+    }
+  }
 }
 
 function write(): void {
@@ -484,10 +503,9 @@ if (import.meta.main) {
       for (const problem of problems) console.error(`${name}: ${problem}`)
       failed ||= problems.length > 0
     }
-    const drift = schemaDrift()
-    if (drift.note) console.log(`catalogue: ${drift.note}`)
+    const drift = await schemaDrift()
     if (drift.drifted) {
-      console.error('docs/design/catalogue.schema.json differs from its canonical copy; re-vendor it')
+      console.error(`catalogue: ${drift.message}`)
       failed = true
     }
     process.exit(failed ? 1 : 0)

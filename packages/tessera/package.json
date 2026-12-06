@@ -14,12 +14,14 @@
   },
   "exports": {
     ".": "./src/index.ts",
-    "./custom-elements.json": "./custom-elements.json"
+    "./custom-elements.json": "./custom-elements.json",
+    "./catalogue.json": "./catalogue.json"
   },
   "files": [
     "src",
     "custom-elements.json",
-    "tooling"
+    "tooling",
+    "catalogue.json"
   ],
   "private": true,
   "scripts": {

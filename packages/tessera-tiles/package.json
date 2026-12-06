@@ -7,12 +7,14 @@
   },
   "exports": {
     ".": "./src/index.ts",
-    "./sets/*": "./sets/*"
+    "./sets/*": "./sets/*",
+    "./catalogue.json": "./catalogue.json"
   },
   "files": [
     "src",
     "sets",
-    "tooling"
+    "tooling",
+    "catalogue.json"
   ],
   "private": true,
   "scripts": {

@@ -11,12 +11,14 @@
   },
   "exports": {
     ".": "./src/index.ts",
-    "./examples/*": "./examples/*"
+    "./examples/*": "./examples/*",
+    "./catalogue.json": "./catalogue.json"
   },
   "files": [
     "src",
     "examples",
-    "tooling"
+    "tooling",
+    "catalogue.json"
   ],
   "private": true,
   "scripts": {

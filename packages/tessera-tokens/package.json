@@ -6,13 +6,15 @@
     ".": "./src/index.ts",
     "./tokens.json": "./tokens.json",
     "./tokens.css": "./dist/tokens.css",
-    "./theme.css": "./dist/theme.css"
+    "./theme.css": "./dist/theme.css",
+    "./catalogue.json": "./catalogue.json"
   },
   "files": [
     "src",
     "dist",
     "tokens.json",
-    "tooling"
+    "tooling",
+    "catalogue.json"
   ],
   "private": true,
   "scripts": {
