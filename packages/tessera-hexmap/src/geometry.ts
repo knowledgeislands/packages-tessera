@@ -1,3 +1,4 @@
+import { tileGeometry } from 'tessera-tiles'
 import { type Axial, axialToOffset, hexRound } from './coords.ts'
 
 export interface Point {
@@ -29,16 +30,17 @@ export function hexCorners(h: Axial, size: number): Point[] {
 }
 
 /**
- * Isometric geometry for the tile sets: a pointy-top hex squashed 2:1 (dimetric). At the reference width of 256 the
- * top face is 148 tall, rows step by 111 and odd rows shift right by 128.
+ * Isometric geometry for the tile sets: a pointy-top hex squashed 2:1 (dimetric). It is `tileGeometry` from
+ * `tessera-tiles`, the one source; at the reference width of 256 the top face is 148 tall, rows step by 111 and odd
+ * rows shift right by 128.
  */
 export const iso = {
-  width: 256,
-  height: 148,
-  rowStep: 111,
-  oddRowOffset: 128,
+  width: tileGeometry.width,
+  height: tileGeometry.height,
+  rowStep: tileGeometry.rowStep,
+  oddRowOffset: tileGeometry.oddRowOffset,
   /** Vertical drop from the top vertex to the upper shoulders. */
-  shoulder: 37
+  shoulder: tileGeometry.shoulder
 } as const
 
 /** Centre of a hex's top face in isometric space for a tile `w` wide. */

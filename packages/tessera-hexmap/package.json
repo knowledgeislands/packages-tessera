@@ -3,6 +3,7 @@
   "description": "Pure TypeScript hex map engine: axial coordinates, flat and isometric geometry, islandmap/v1 and an SVG renderer.",
   "version": "0.3.1",
   "dependencies": {
+    "tessera-tiles": "workspace:*",
     "tessera-tokens": "workspace:*"
   },
   "devDependencies": {

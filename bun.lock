@@ -11,6 +11,7 @@
         "@custom-elements-manifest/analyzer": "0.11.0",
         "@types/bun": "^1.4.4",
         "@types/node": "^26.6.6",
+        "ajv": "^8.20.0",
         "dependency-cruiser": "^18.8.0",
         "knip": "^6.46.1",
         "lint-staged": "^17.6.1",
@@ -67,6 +68,7 @@
       "name": "tessera-hexmap",
       "version": "0.3.1",
       "dependencies": {
+        "tessera-tiles": "workspace:*",
         "tessera-tokens": "workspace:*",
       },
       "devDependencies": {

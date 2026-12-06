@@ -54,7 +54,8 @@ export { type LoopLength, loopLengths }
 
 /**
  * Geometry every set shares, at 1×. The top face is a pointy-top hex 256 wide and 148 tall (2:1 dimetric); the plinth
- * adds 48 below it, making a 256 × 196 cell. Rows step by 111 and odd rows shift right by 128.
+ * adds 48 below it, making a 256 × 196 cell. Rows step by 111 and odd rows shift right by 128. The hex map's `iso`
+ * and the catalogue's `tiles.lattice` both read these values, so there is one source.
  */
 export const tileGeometry = {
   width: 256,
@@ -62,7 +63,9 @@ export const tileGeometry = {
   plinth: 48,
   cell: { width: 256, height: 196 },
   rowStep: 111,
-  oddRowOffset: 128
+  oddRowOffset: 128,
+  /** Vertical drop from the top vertex to the upper shoulders of the top face. */
+  shoulder: 37
 } as const
 
 /** Default anchor: the centre of the top face, in cell pixels. */

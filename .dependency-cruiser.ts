@@ -6,7 +6,7 @@ const directions = {
   'tessera-icons': [],
   'tessera-symbols': ['tessera-icons'],
   'tessera-tiles': ['tessera-tokens'],
-  'tessera-hexmap': ['tessera-tokens', 'tessera-icons'],
+  'tessera-hexmap': ['tessera-tokens', 'tessera-icons', 'tessera-tiles'],
   tessera: ['tessera-tokens', 'tessera-icons', 'tessera-hexmap']
 } as const
 
