@@ -21,9 +21,33 @@ The art in the sets is Kris Brown's, as part of Knowledge Islands: all rights re
 - `causeway` is the Causeway, the translation layer (GDR-KI-DESIGN-018): a low limestone way on three culvert arches with cutwaters, joining two grounds across shallow water, with a level paved deck between low parapets, a lamp where the deck levels out on each side and a waymark at each landing. Its shallows run edge to edge where a river runs (edges 1 and 4) and widen under the way, so it reads on dry ground too. Nothing about it is military: no gatehouse, towers or battlements.
 - Without auto-tiled edges, coastal tiles always face the water to the south and rivers run north-east to south-west.
 
-## Geometry
+## Geometry and the lattice
 
-At 1×, the top face is a pointy-top hex 256 wide and 148 tall (2:1 dimetric). A 48 px plinth sits below, making a 256 × 196 cell. Rows step by 111 and odd rows shift right by 128 (odd-r offset). The default anchor, the cell pixel placed on the hex centre, is the middle of the top face, (128, 74). `tessera-hexmap` uses the same numbers in `isoPosition` and `isoProject`.
+At 1×, the top face is a pointy-top hex 256 wide and 148 tall (2:1 dimetric). A 48 px plinth sits below, making a 256 × 196 cell. Rows step by 111 and odd rows shift right by 128 (odd-r offset). The default anchor, the cell pixel placed on the hex centre, is the middle of the top face, (128, 74). `tessera-hexmap` takes its isometric constants and its neighbour directions from the same export.
+
+The package exports that structure as `lattice`: plain data, with no artwork, so any application can draw on it with its own art or none. The values are also published in the package's `catalogue.json` as `tiles.lattice`.
+
+```ts
+import { cellAt, cellCentre, cellCorners, cellNeighbours, lattice } from 'tessera-tiles'
+
+lattice.width // 256: the top face's width
+lattice.top // 148: its height
+lattice.plinth // 48: the height below it
+lattice.canvas // [256, 196]: the whole cell
+lattice.anchor // [128, 74]: the pixel placed on the hex centre
+lattice.rowStep // 111
+lattice.oddRowOffset // 128
+lattice.shiftedRows // 'odd'
+lattice.maskOrder // ['E', 'NE', 'NW', 'W', 'SW', 'SE']: neighbour-mask bits, lowest first
+lattice.neighbours // each side's bit, its axial step and its offset step for even and odd rows
+```
+
+Cells are addressed by column and row in odd-r offset coordinates, or by axial `q` and `r`. The helpers are pure and take an optional tile width, so the same lattice draws at any scale:
+
+- `cellCentre`, `cellOrigin` and `cellCorners` give where a cell's top face sits: its centre, its canvas corner and its six corners, clockwise from the top.
+- `cellAt` finds the cell under a point.
+- `cellNeighbour`, `cellNeighbours`, `neighbourStep` and `neighbourMaskOf` follow the neighbour rules, which differ between even and odd rows.
+- `cellToAxial` and `axialToCell` convert between the two coordinate systems.
 
 ## The contract
 

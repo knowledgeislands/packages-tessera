@@ -12,10 +12,9 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import Ajv2020 from 'ajv/dist/2020.js'
-import { directionNames } from '../packages/tessera-hexmap/src/coords.ts'
 import { iconNames, symbolPrefix } from '../packages/tessera-icons/src/index.ts'
 import { symbols } from '../packages/tessera-symbols/src/index.ts'
-import { defaultAnchor, tileGeometry, tileSetSchema } from '../packages/tessera-tiles/src/index.ts'
+import { lattice, tileSetSchema } from '../packages/tessera-tiles/src/index.ts'
 import { themes } from '../packages/tessera-tokens/src/index.ts'
 
 const root = resolve(import.meta.dirname, '..')
@@ -298,15 +297,26 @@ export function build(name: PackageName): any {
     catalogue.tiles = {
       contract: tileSetSchema,
       lattice: {
-        width: tileGeometry.width,
-        top: tileGeometry.height,
-        canvas: [tileGeometry.cell.width, tileGeometry.cell.height],
-        anchor: [defaultAnchor.x, defaultAnchor.y],
-        rowStep: tileGeometry.rowStep,
-        oddRowOffset: tileGeometry.oddRowOffset,
-        unit: 'px',
-        plinth: tileGeometry.plinth,
-        maskOrder: directionNames.map((d) => d.toUpperCase())
+        width: lattice.width,
+        top: lattice.top,
+        canvas: [...lattice.canvas],
+        anchor: [...lattice.anchor],
+        rowStep: lattice.rowStep,
+        oddRowOffset: lattice.oddRowOffset,
+        unit: lattice.unit,
+        plinth: lattice.plinth,
+        maskOrder: [...lattice.maskOrder],
+        shoulder: lattice.shoulder,
+        shiftedRows: lattice.shiftedRows,
+        neighbours: lattice.neighbours.map((n) => ({
+          direction: n.direction,
+          bit: n.bit,
+          axial: [n.axial.q, n.axial.r],
+          offset: {
+            even: [n.offset.even.col, n.offset.even.row],
+            odd: [n.offset.odd.col, n.offset.odd.row]
+          }
+        }))
       },
       sets: readdirSync(setsDir)
         .filter((dir) => existsSync(join(setsDir, dir, 'manifest.json')))
