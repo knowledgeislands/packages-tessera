@@ -154,12 +154,19 @@ function tokenItems(): any[] {
   return [...out.values()]
 }
 
+type Status = 'stable' | 'experimental' | 'deprecated'
+
 /** The first doc comment before each exported render function of a source file. */
-function renderFunctions(file: string): { name: string; summary: string }[] {
+function renderFunctions(file: string): { name: string; summary: string; status: Status }[] {
   const source = readFileSync(at(file), 'utf8')
   return [...source.matchAll(/\/\*\*((?:(?!\*\/)[\s\S])*?)\*\/\s*export function (render\w*Svg)\b/g)].map((m) => ({
     name: m[2] as string,
-    summary: summary((m[1] as string).replace(/^\s*\* ?/gm, ''))
+    summary: summary((m[1] as string).replace(/^\s*\* ?/gm, '')),
+    status: /^\s*\* @deprecated\b/m.test(m[1] as string)
+      ? 'deprecated'
+      : /^\s*\* @experimental\b/m.test(m[1] as string)
+        ? 'experimental'
+        : 'stable'
   }))
 }
 
@@ -180,6 +187,7 @@ export function build(name: PackageName): any {
       siblings: packageNames.filter((other) => other !== name)
     }
   }
+  let layers: Record<string, string[]> | undefined
   const all = stories()
   const own = all.filter((story) => story.package === name)
 
@@ -195,7 +203,7 @@ export function build(name: PackageName): any {
           name: decl.name,
           kind: 'web-component',
           summary: summary(decl.description),
-          status: 'stable',
+          status: decl.deprecated ? 'deprecated' : decl.experimental ? 'experimental' : 'stable',
           ...(story && { atomicLevel: atomicLevel(story) }),
           entry: { specifier: name, export: decl.name, tag: decl.tagName },
           customElements: { manifest: 'custom-elements.json', declaration: decl.name },
@@ -205,19 +213,28 @@ export function build(name: PackageName): any {
         })
       }
     catalogue.components = components
+    const byLevel: Record<string, string[]> = {}
+    for (const c of components) {
+      if (!c.atomicLevel) continue
+      const key = `${c.atomicLevel}s`
+      byLevel[key] = [...(byLevel[key] ?? []), c.id]
+    }
+    layers = byLevel
   }
 
   if (name === 'tessera-hexmap') {
-    catalogue.components = renderFunctions('packages/tessera-hexmap/src/render.ts')
-      .concat(renderFunctions('packages/tessera-hexmap/src/archipelago.ts'))
-      .map((fn) => ({
-        id: kebab(fn.name),
-        name: fn.name,
-        kind: 'render-function',
-        summary: fn.summary,
-        status: 'stable',
-        entry: { specifier: name, export: fn.name }
-      }))
+    const unit = (fn: { name: string; summary: string; status: Status }): any => ({
+      id: kebab(fn.name),
+      name: fn.name,
+      kind: 'render-function',
+      summary: fn.summary,
+      status: fn.status,
+      entry: { specifier: name, export: fn.name }
+    })
+    const flat = renderFunctions('packages/tessera-hexmap/src/render.ts').map(unit)
+    const archipelago = renderFunctions('packages/tessera-hexmap/src/archipelago.ts').map(unit)
+    catalogue.components = flat.concat(archipelago)
+    layers = { render: flat.map((c) => c.id), archipelago: archipelago.map((c) => c.id) }
   }
 
   if (name === 'tessera-tokens') {
@@ -300,7 +317,10 @@ export function build(name: PackageName): any {
     }
   }
 
-  catalogue.howItWorks = { documents: boards[name].map((catalogueId) => ({ catalogue: catalogueId })) }
+  catalogue.howItWorks = {
+    documents: boards[name].map((catalogueId) => ({ catalogue: catalogueId })),
+    ...(layers && Object.keys(layers).length > 0 && { layers })
+  }
 
   if (own.length > 0) {
     catalogue.demos = {
@@ -338,6 +358,38 @@ const relativePaths = (catalogue: any, name: string): string[] => {
     if (component.customElements?.manifest) paths.push(component.customElements.manifest)
   return paths.map((path) => join('packages', name, path))
 }
+
+/**
+ * Why each `howItWorks.layers` entry fails to resolve (change 70 section 4.5). A bare id is one of the package's own
+ * components; `<package>:<id>` names a component of another package, resolved against `others` (package name to its
+ * component ids). An empty list means every entry resolves.
+ */
+export function layerProblems(
+  own: readonly string[],
+  layers: Record<string, string[]> | undefined,
+  others: (pkg: string) => readonly string[] | undefined
+): string[] {
+  const problems: string[] = []
+  for (const [layer, ids] of Object.entries(layers ?? {}))
+    for (const id of ids) {
+      const sep = id.indexOf(':')
+      if (sep < 0) {
+        if (!own.includes(id)) problems.push(`layer "${layer}": "${id}" is not a component of this package`)
+        continue
+      }
+      const pkg = id.slice(0, sep)
+      const unit = id.slice(sep + 1)
+      const theirs = others(pkg)
+      if (!theirs) problems.push(`layer "${layer}": "${id}" names package "${pkg}", which is not in this repository`)
+      else if (!theirs.includes(unit)) problems.push(`layer "${layer}": "${id}" is not a component of ${pkg}`)
+    }
+  return problems
+}
+
+const siblingComponents = (pkg: string): string[] | undefined =>
+  packageNames.includes(pkg as PackageName) && existsSync(catalogueFile(pkg))
+    ? (readJson(catalogueFile(pkg)).components ?? []).map((c: any) => c.id as string)
+    : undefined
 
 /** Everything a package's drift test requires; an empty list means the catalogue is current and sound. */
 export function catalogueProblems(name: PackageName): string[] {
@@ -390,6 +442,14 @@ export function catalogueProblems(name: PackageName): string[] {
   const known = new Set(boardIds())
   for (const doc of committed.howItWorks?.documents ?? [])
     if (doc.catalogue && !known.has(doc.catalogue)) problems.push(`unknown board id: ${doc.catalogue}`)
+
+  problems.push(
+    ...layerProblems(
+      (committed.components ?? []).map((c: any) => c.id as string),
+      committed.howItWorks?.layers,
+      siblingComponents
+    )
+  )
 
   const ajv = new Ajv2020({ strict: false, allErrors: true })
   const validate = ajv.compile(readJson(schemaPath))

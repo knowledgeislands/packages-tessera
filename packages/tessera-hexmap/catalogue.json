@@ -41,6 +41,10 @@
       {
         "catalogue": "spec-hex-terrain-mathematics"
       }
-    ]
+    ],
+    "layers": {
+      "render": ["render-flat-svg"],
+      "archipelago": ["render-archipelago-svg"]
+    }
   }
 }

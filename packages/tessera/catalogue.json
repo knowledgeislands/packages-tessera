@@ -69,7 +69,11 @@
       {
         "catalogue": "spec-layout"
       }
-    ]
+    ],
+    "layers": {
+      "atoms": ["tessera-glyph"],
+      "organisms": ["tessera-hexmap"]
+    }
   },
   "demos": {
     "items": [
