@@ -1,0 +1,563 @@
+{
+  "ki-document-type": "design-catalogue",
+  "title": "Tessera · design work",
+  "by": "actor:ki.cairn",
+  "revised": "2026-12-06",
+  "repo": "knowledgeislands/packages-tessera",
+  "territory": "ki",
+  "standard": "https://github.com/knowledgeislands/ki-agent-backpack/blob/main/skills/keystone/ki-design/references/standard-design.md#44-where-a-design-is-written-down",
+  "pages": [
+    {
+      "id": "design-system",
+      "name": "The design system",
+      "boards": [
+        {
+          "id": "design",
+          "file": "../../DESIGN.md",
+          "title": "Tessera, the Knowledge Islands Design System",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "spec-accessibility",
+          "file": "../spec/accessibility.md",
+          "title": "Accessibility",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "spec-colour",
+          "file": "../spec/colour.md",
+          "title": "Colour",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "spec-components",
+          "file": "../spec/components.md",
+          "title": "Components",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "spec-glossary",
+          "file": "../spec/glossary.md",
+          "title": "Glossary",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "spec-governance",
+          "file": "../spec/governance.md",
+          "title": "Governance and versioning",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "spec-hex-terrain-composition",
+          "file": "../spec/hex-terrain-composition.md",
+          "title": "Hex terrain composition",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "spec-hex-terrain-mathematics",
+          "file": "../spec/hex-terrain-mathematics.md",
+          "title": "Hex terrain mathematics",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "spec-iconography",
+          "file": "../spec/iconography.md",
+          "title": "Iconography",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "spec-illustration",
+          "file": "../spec/illustration.md",
+          "title": "Illustration and art direction",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "spec-layout",
+          "file": "../spec/layout.md",
+          "title": "Space, shape and layout",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "spec-maps",
+          "file": "../spec/maps.md",
+          "title": "Maps",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "spec-meaning",
+          "file": "../spec/meaning.md",
+          "title": "Meaning",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "spec-motion",
+          "file": "../spec/motion.md",
+          "title": "Motion",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "spec-tiles-and-buildings",
+          "file": "../spec/tiles-and-buildings.md",
+          "title": "Tiles and buildings",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "spec-typography",
+          "file": "../spec/typography.md",
+          "title": "Typography",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "spec-voice",
+          "file": "../spec/voice.md",
+          "title": "Voice and copy",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "spec-world",
+          "file": "../spec/world.md",
+          "title": "The world",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "design-brief",
+          "file": "../briefs/design-brief.md",
+          "title": "Knowledge Islands: design brief",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "concept-atlas",
+          "file": "../briefs/concept-atlas.md",
+          "title": "Concept atlas",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "observatory-design",
+          "file": "../design-review/observatory/OBSERVATORY-DESIGN.md",
+          "title": "Observatory overhaul: design spec",
+          "kind": "document",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "review-boards",
+      "name": "Design review boards",
+      "boards": [
+        {
+          "id": "review-arcadia",
+          "file": "../design-review/boards/DsArcadia.dc.html",
+          "title": "Design review board: Arcadia",
+          "kind": "board",
+          "standing": "current",
+          "stage": "built",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "review-colour",
+          "file": "../design-review/boards/DsColour.dc.html",
+          "title": "Design review board: Colour",
+          "kind": "board",
+          "standing": "current",
+          "stage": "built",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "review-decisions",
+          "file": "../design-review/boards/DsDecisions.dc.html",
+          "title": "Design review board: Decisions",
+          "kind": "board",
+          "standing": "current",
+          "stage": "built",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "review-icons",
+          "file": "../design-review/boards/DsIcons.dc.html",
+          "title": "Design review board: Icons",
+          "kind": "board",
+          "standing": "current",
+          "stage": "built",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "review-meaning",
+          "file": "../design-review/boards/DsMeaning.dc.html",
+          "title": "Design review board: Meaning",
+          "kind": "board",
+          "standing": "current",
+          "stage": "built",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "review-overview",
+          "file": "../design-review/boards/DsOverview.dc.html",
+          "title": "Design review board: Overview",
+          "kind": "board",
+          "standing": "current",
+          "stage": "built",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "review-structure",
+          "file": "../design-review/boards/DsStructure.dc.html",
+          "title": "Design review board: Structure",
+          "kind": "board",
+          "standing": "current",
+          "stage": "built",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "review-tiles",
+          "file": "../design-review/boards/DsTiles.dc.html",
+          "title": "Design review board: Tiles",
+          "kind": "board",
+          "standing": "current",
+          "stage": "built",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "review-type",
+          "file": "../design-review/boards/DsType.dc.html",
+          "title": "Design review board: Type",
+          "kind": "board",
+          "standing": "current",
+          "stage": "built",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "observatory",
+      "name": "Observatory screens",
+      "boards": [
+        {
+          "id": "observatory-act",
+          "file": "../design-review/observatory/ObsAct.dc.html",
+          "title": "Observatory screen board: Act",
+          "kind": "board",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "observatory-attend",
+          "file": "../design-review/observatory/ObsAttend.dc.html",
+          "title": "Observatory screen board: Attend",
+          "kind": "board",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "observatory-extend",
+          "file": "../design-review/observatory/ObsExtend.dc.html",
+          "title": "Observatory screen board: Extend",
+          "kind": "board",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "observatory-map",
+          "file": "../design-review/observatory/ObsMap.dc.html",
+          "title": "Observatory screen board: Map",
+          "kind": "board",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "observatory-observe1",
+          "file": "../design-review/observatory/ObsObserve1.dc.html",
+          "title": "Observatory screen board: Observe1",
+          "kind": "board",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "observatory-observe2",
+          "file": "../design-review/observatory/ObsObserve2.dc.html",
+          "title": "Observatory screen board: Observe2",
+          "kind": "board",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        },
+        {
+          "id": "observatory-shell",
+          "file": "../design-review/observatory/ObsShell.dc.html",
+          "title": "Observatory screen board: Shell",
+          "kind": "board",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explorations",
+      "name": "Early explorations",
+      "boards": [
+        {
+          "id": "exploration-hexkit",
+          "file": "../design-review/explorations/HexKit.dc.html",
+          "title": "Early exploration board: Hex Kit",
+          "kind": "board",
+          "standing": "superseded",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ],
+          "note": "Kept for reference; superseded by the design review boards."
+        },
+        {
+          "id": "exploration-homehero",
+          "file": "../design-review/explorations/HomeHero.dc.html",
+          "title": "Early exploration board: Home Hero",
+          "kind": "board",
+          "standing": "superseded",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ],
+          "note": "Kept for reference; superseded by the design review boards."
+        },
+        {
+          "id": "exploration-knownlands",
+          "file": "../design-review/explorations/KnownLands.dc.html",
+          "title": "Early exploration board: Known Lands",
+          "kind": "board",
+          "standing": "superseded",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ],
+          "note": "Kept for reference; superseded by the design review boards."
+        },
+        {
+          "id": "exploration-localapp",
+          "file": "../design-review/explorations/LocalApp.dc.html",
+          "title": "Early exploration board: Local App",
+          "kind": "board",
+          "standing": "superseded",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ],
+          "note": "Kept for reference; superseded by the design review boards."
+        },
+        {
+          "id": "exploration-main",
+          "file": "../design-review/explorations/Main.dc.html",
+          "title": "Early exploration board: Main",
+          "kind": "board",
+          "standing": "superseded",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ],
+          "note": "Kept for reference; superseded by the design review boards."
+        },
+        {
+          "id": "exploration-overnight",
+          "file": "../design-review/explorations/Overnight.dc.html",
+          "title": "Early exploration board: Overnight",
+          "kind": "board",
+          "standing": "superseded",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ],
+          "note": "Kept for reference; superseded by the design review boards."
+        },
+        {
+          "id": "exploration-symbols",
+          "file": "../design-review/explorations/Symbols.dc.html",
+          "title": "Early exploration board: Symbols",
+          "kind": "board",
+          "standing": "superseded",
+          "maker": "Knowledge Islands",
+          "benefits": [
+            "knowledgeislands/packages-tessera"
+          ],
+          "note": "Kept for reference; superseded by the design review boards."
+        }
+      ]
+    }
+  ]
+}
