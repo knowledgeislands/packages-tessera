@@ -26,7 +26,7 @@ The prose canon stays where it is: [Knowledge Islands Principal](https://github.
 
 Consumers:
 
-Tessera keeps no list of its consumers: a consumer is any repository that holds a `tessera*-lock.json`, and each finds a new release with its own `self:<package>:drift`. Today they are the public site, which vendors the tokens, glyphs, symbols, hex map renderer and brand art and renders from those copies, and the Observatory, which vendors the tokens by digest (PDR-KI-OBSERVA-002).
+Tessera keeps no list of its consumers: a consumer is any repository that holds a `tessera*-lock.json`, and each finds a new release with its own `self:<package>:drift`. Today they are the public site, which vendors the tokens, glyphs, symbols, hex map renderer and brand art and renders from those copies, and the agent backpack, whose `ki-diagrams` skill vendors the tokens to paint its diagrams.
 
 ## Packages
 
