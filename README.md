@@ -44,6 +44,8 @@ Seven packages, each vendored and locked on its own, one per layer. One release 
 
 [`packages/boundaries`](packages/boundaries) (`tessera-boundaries`) proves the module boundaries and the package rules; it is a repository check and never vendored.
 
+Each package carries a `catalogue.json` that lists its components, tokens, glyphs, tiles, design documents and demos for tools that browse toolkits. `bun run self:catalogue` writes them from source, and `bun run test` fails when one is stale; the schema is vendored at [`docs/design/catalogue.schema.json`](docs/design/catalogue.schema.json).
+
 Toolchain: Bun workspaces, Turbo, Biome, rumdl; `mise` pins Bun and Node. Run `bun install`, then `bun run test`.
 
 ## Storybook

@@ -1,0 +1,108 @@
+{
+  "$schema": "../../docs/design/catalogue.schema.json",
+  "ki-document-type": "toolkit-catalogue",
+  "catalogue": 1,
+  "package": {
+    "name": "tessera",
+    "version": "0.3.1",
+    "repository": "knowledgeislands/packages-tessera",
+    "charter": "Knowledge Islands web components shared by the site and the apps: <tessera-glyph> and <tessera-hexmap>.",
+    "siblings": [
+      "tessera-tokens",
+      "tessera-icons",
+      "tessera-symbols",
+      "tessera-tiles",
+      "tessera-hexmap",
+      "tessera-assets"
+    ]
+  },
+  "components": [
+    {
+      "id": "tessera-glyph",
+      "name": "TesseraGlyph",
+      "kind": "web-component",
+      "summary": "<tessera-glyph name=\"lighthouse\" size=\"20\" label=\"Guidance\">: an inline line glyph in currentColor.",
+      "status": "stable",
+      "atomicLevel": "atom",
+      "entry": {
+        "specifier": "tessera",
+        "export": "TesseraGlyph",
+        "tag": "tessera-glyph"
+      },
+      "customElements": {
+        "manifest": "custom-elements.json",
+        "declaration": "TesseraGlyph"
+      },
+      "elements": ["tessera-glyph"],
+      "cssProperties": 0,
+      "story": "atoms-glyph--default"
+    },
+    {
+      "id": "tessera-hexmap",
+      "name": "TesseraHexmap",
+      "kind": "web-component",
+      "summary": "<tessera-hexmap>: an island map, keyboard navigable with a roving tabindex.",
+      "status": "stable",
+      "atomicLevel": "organism",
+      "entry": {
+        "specifier": "tessera",
+        "export": "TesseraHexmap",
+        "tag": "tessera-hexmap"
+      },
+      "customElements": {
+        "manifest": "custom-elements.json",
+        "declaration": "TesseraHexmap"
+      },
+      "elements": ["tessera-hexmap"],
+      "cssProperties": 4,
+      "story": "organisms-hex-map--arcadia"
+    }
+  ],
+  "howItWorks": {
+    "documents": [
+      {
+        "catalogue": "design"
+      },
+      {
+        "catalogue": "spec-components"
+      },
+      {
+        "catalogue": "spec-layout"
+      }
+    ]
+  },
+  "demos": {
+    "items": [
+      {
+        "id": "organisms-hex-map-arcadia",
+        "title": "Hex map: Arcadia",
+        "components": ["tessera-hexmap"],
+        "story": "organisms-hex-map--arcadia"
+      },
+      {
+        "id": "organisms-hex-map-arcadia-at-night",
+        "title": "Hex map: Arcadia at night",
+        "components": ["tessera-hexmap"],
+        "story": "organisms-hex-map--arcadia-at-night"
+      },
+      {
+        "id": "atoms-glyph-default",
+        "title": "Glyph: Default",
+        "components": ["tessera-glyph"],
+        "story": "atoms-glyph--default"
+      },
+      {
+        "id": "atoms-glyph-labelled",
+        "title": "Glyph: Labelled",
+        "components": ["tessera-glyph"],
+        "story": "atoms-glyph--labelled"
+      },
+      {
+        "id": "atoms-glyph-in-text",
+        "title": "Glyph: In text",
+        "components": ["tessera-glyph"],
+        "story": "atoms-glyph--in-text"
+      }
+    ]
+  }
+}

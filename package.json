@@ -10,6 +10,7 @@
     "@custom-elements-manifest/analyzer": "0.11.0",
     "@types/bun": "^1.4.4",
     "@types/node": "^26.6.6",
+    "ajv": "^8.20.0",
     "dependency-cruiser": "^18.8.0",
     "knip": "^6.46.1",
     "lint-staged": "^17.6.1",
@@ -51,12 +52,13 @@
     "ki:deps:update": "bun update --latest --recursive",
     "prepare": "git config core.hooksPath .githooks && bun install --frozen-lockfile --cwd tooling/depcruise",
     "self:boards": "bun docs/design-review/generators/build-boards.ts",
+    "self:catalogue": "bun scripts/catalogue.ts",
     "self:lint": "biome check .",
     "self:manifest": "bun scripts/manifest.ts",
     "self:storybook": "bun run --cwd apps/storybook dev",
     "self:storybook:build": "turbo run build --filter=tessera-storybook",
     "self:typecheck": "turbo run typecheck",
-    "test": "turbo run test && bun test docs/design-review/generators && bun scripts/manifest.ts --check && bun scripts/assets.ts --check"
+    "test": "turbo run test && bun test docs/design-review/generators && bun scripts/manifest.ts --check && bun scripts/assets.ts --check && bun scripts/catalogue.ts --check"
   },
   "type": "module",
   "workspaces": [

@@ -1,0 +1,434 @@
+/**
+ * Writes `packages/<name>/catalogue.json` for each Tessera package, from source and with no hand data, in the shape of
+ * `docs/design/catalogue.schema.json` (`urn:ki:schema:toolkit-catalogue:1`, change 70 of cairn.apex).
+ *
+ *   bun scripts/catalogue.ts           writes every catalogue
+ *   bun scripts/catalogue.ts --check   fails when a committed catalogue is stale or invalid, or the vendored schema
+ *                                      differs from its canonical copy (a note, not a failure, while that copy is absent)
+ *
+ * Each package's own test calls `catalogueProblems(name)`, so a stale catalogue fails in the suite that owns it.
+ */
+import { execFileSync } from 'node:child_process'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import Ajv2020 from 'ajv/dist/2020.js'
+import { iconNames, symbolPrefix } from '../packages/tessera-icons/src/index.ts'
+import { symbols } from '../packages/tessera-symbols/src/index.ts'
+import { defaultAnchor, tileGeometry, tileSetSchema } from '../packages/tessera-tiles/src/index.ts'
+import { themes } from '../packages/tessera-tokens/src/index.ts'
+
+const root = resolve(import.meta.dirname, '..')
+const at = (...parts: string[]): string => join(root, ...parts)
+const readJson = (path: string): any => JSON.parse(readFileSync(path, 'utf8'))
+
+export const schemaPath = at('docs/design/catalogue.schema.json')
+/** Where the schema is canonical, beside this repository's checkout. It has not landed yet. */
+export const canonicalSchemaPath = resolve(
+  at('..', 'ki-agent-backpack'),
+  'skills/repository/ki-repo-packages/references/catalogue.schema.json'
+)
+
+/** The vendored packages, in the order the README lists them. */
+export const packageNames = [
+  'tessera-tokens',
+  'tessera-icons',
+  'tessera-symbols',
+  'tessera-tiles',
+  'tessera-hexmap',
+  'tessera-assets',
+  'tessera'
+] as const
+export type PackageName = (typeof packageNames)[number]
+
+/** The design boards each package's how-it-works documents are; every id must exist in `docs/design/_index.json`. */
+const boards: Record<PackageName, readonly string[]> = {
+  'tessera-tokens': ['spec-colour', 'spec-typography', 'spec-motion', 'spec-accessibility'],
+  'tessera-icons': ['spec-iconography'],
+  'tessera-symbols': ['spec-meaning', 'spec-glossary'],
+  'tessera-tiles': ['spec-tiles-and-buildings', 'spec-hex-terrain-composition', 'spec-hex-terrain-mathematics'],
+  'tessera-hexmap': ['spec-maps', 'spec-hex-terrain-mathematics'],
+  'tessera-assets': ['spec-illustration'],
+  tessera: ['design', 'spec-components', 'spec-layout']
+}
+
+const packageJson = (name: string): any => readJson(at('packages', name, 'package.json'))
+
+/** The one version of the workspace packages; throws when they differ. The root `package.json` is never read. */
+export function sharedVersion(): string {
+  const versions = new Set(packageNames.map((name) => packageJson(name).version as string))
+  if (versions.size !== 1) throw new Error(`the packages carry different versions: ${[...versions].join(', ')}`)
+  return [...versions][0] as string
+}
+
+export function boardIds(): string[] {
+  const index = readJson(at('docs/design/_index.json'))
+  return index.pages.flatMap((page: any) => page.boards.map((board: any) => board.id as string))
+}
+
+const sentenceCase = (id: string): string => {
+  const words = id.replace(/-/g, ' ')
+  return words.charAt(0).toUpperCase() + words.slice(1)
+}
+const kebab = (text: string): string =>
+  text
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .replace(/[^A-Za-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .toLowerCase()
+
+/** The first sentence of a doc comment, without Markdown links or backticks, for a summary of at most 280 characters. */
+function summary(text: string): string {
+  const plain = text
+    .replace(/\s*\(\[[^\]]*\]\([^)]*\)\)/g, '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/`/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+  const first = /^.*?[.!?](?=\s|$)/.exec(plain)?.[0] ?? plain
+  return first.length <= 280 ? first : `${first.slice(0, 277)}...`
+}
+
+interface Story {
+  id: string
+  title: string
+  package: PackageName
+  component?: string
+  group: string
+}
+
+/** The Storybook stories, by their Component Story Format ids, each owned by one package. */
+function stories(): Story[] {
+  const dir = at('apps/storybook/stories')
+  const found: Story[] = []
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.stories.ts'))) {
+    const source = readFileSync(join(dir, file), 'utf8')
+    const title = /^\s+title: '([^']+)'/m.exec(source)?.[1]
+    if (!title) continue
+    const tag = /^\s+component: '(tessera-[a-z-]+)'/m.exec(source)?.[1]
+    const base = file.replace('.stories.ts', '')
+    const imported = [...source.matchAll(/^import \{(?!\s*type)[^}]*\} from '(tessera[a-z-]*)'/gm)].map((m) => m[1])
+    const owner = tag
+      ? 'tessera'
+      : (packageNames.find((name) => name === `tessera-${base}`) ??
+        imported.find((name) => packageNames.includes(name as PackageName)))
+    if (!owner || !packageNames.includes(owner as PackageName)) continue
+    const group = title.split('/').pop() as string
+    for (const match of source.matchAll(/^export const (\w+): (?:Story|StoryObj)[^=]*=\s*(.*)$/gm)) {
+      const name = /^\{\s*name: '([^']+)'/.exec(match[2] as string)?.[1]
+      found.push({
+        id: `${kebab(title)}--${kebab(match[1] as string)}`,
+        title: `${group}: ${name ?? sentenceCase(kebab(match[1] as string))}`,
+        package: owner as PackageName,
+        component: tag,
+        group
+      })
+    }
+  }
+  return found
+}
+
+/** DTCG tokens, flattened to name and group; a `light` or `night` segment becomes a theme of the same token. */
+function tokenItems(): any[] {
+  const doc = readJson(at('packages/tessera-tokens/tokens.json'))
+  const out = new Map<string, any>()
+  const walk = (node: any, path: string[], type: string | undefined, theme: string | undefined): void => {
+    const t = node.$type ?? type
+    if ('$value' in node) {
+      const name = path.join('.')
+      const item = out.get(name) ?? { name, group: path[0] }
+      if (t) item.$type = t
+      if (node.$description) item.$description = node.$description
+      if (node.$extensions) item.$extensions = node.$extensions
+      if (!theme || theme === themes[0]) item.$value = node.$value
+      else item.themes = { ...item.themes, [theme]: node.$value }
+      out.set(name, item)
+      return
+    }
+    for (const [key, child] of Object.entries<any>(node)) {
+      if (key.startsWith('$') || typeof child !== 'object') continue
+      if ((themes as readonly string[]).includes(key)) walk(child, path, t, key)
+      else walk(child, [...path, key], t, theme)
+    }
+  }
+  walk({ ...doc, $description: undefined }, [], undefined, undefined)
+  return [...out.values()]
+}
+
+/** The first doc comment before each exported render function of a source file. */
+function renderFunctions(file: string): { name: string; summary: string }[] {
+  const source = readFileSync(at(file), 'utf8')
+  return [...source.matchAll(/\/\*\*((?:(?!\*\/)[\s\S])*?)\*\/\s*export function (render\w*Svg)\b/g)].map((m) => ({
+    name: m[2] as string,
+    summary: summary((m[1] as string).replace(/^\s*\* ?/gm, ''))
+  }))
+}
+
+export function build(name: PackageName): any {
+  const manifest = packageJson(name)
+  const repo = (readJson(at('package.json')).repository.url as string)
+    .replace(/^git\+https:\/\/github\.com\//, '')
+    .replace(/\.git$/, '')
+  const catalogue: any = {
+    $schema: '../../docs/design/catalogue.schema.json',
+    'ki-document-type': 'toolkit-catalogue',
+    catalogue: 1,
+    package: {
+      name,
+      version: sharedVersion(),
+      repository: repo,
+      charter: manifest.description,
+      siblings: packageNames.filter((other) => other !== name)
+    }
+  }
+  const all = stories()
+  const own = all.filter((story) => story.package === name)
+
+  if (name === 'tessera') {
+    const cem = readJson(at('packages/tessera/custom-elements.json'))
+    const components: any[] = []
+    for (const mod of cem.modules)
+      for (const decl of mod.declarations ?? []) {
+        if (!decl.tagName) continue
+        const story = all.find((s) => s.component === decl.tagName)
+        components.push({
+          id: decl.tagName,
+          name: decl.name,
+          kind: 'web-component',
+          summary: summary(decl.description),
+          status: 'stable',
+          ...(story && { atomicLevel: atomicLevel(story) }),
+          entry: { specifier: name, export: decl.name, tag: decl.tagName },
+          customElements: { manifest: 'custom-elements.json', declaration: decl.name },
+          elements: [decl.tagName],
+          cssProperties: (decl.cssProperties ?? []).length,
+          ...(story && { story: story.id })
+        })
+      }
+    catalogue.components = components
+  }
+
+  if (name === 'tessera-hexmap') {
+    catalogue.components = renderFunctions('packages/tessera-hexmap/src/render.ts')
+      .concat(renderFunctions('packages/tessera-hexmap/src/archipelago.ts'))
+      .map((fn) => ({
+        id: kebab(fn.name),
+        name: fn.name,
+        kind: 'render-function',
+        summary: fn.summary,
+        status: 'stable',
+        entry: { specifier: name, export: fn.name }
+      }))
+  }
+
+  if (name === 'tessera-tokens') {
+    catalogue.tokens = {
+      files: [
+        { path: 'tokens.json', format: 'dtcg', themes: [...themes] },
+        { path: 'dist/tokens.css', format: 'css', themes: [...themes] },
+        { path: 'dist/theme.css', format: 'css' },
+        { path: 'dist/tokens.ts', format: 'ts' }
+      ],
+      items: tokenItems()
+    }
+  }
+
+  if (name === 'tessera-icons') {
+    const viewBox = /viewBox="([^"]+)"/.exec(
+      readFileSync(at('packages/tessera-icons/svg', `${iconNames[0]}.svg`), 'utf8')
+    )?.[1]
+    catalogue.glyphs = {
+      sets: [
+        {
+          id: 'icons',
+          name: 'Line glyphs',
+          kind: 'icon',
+          source: 'svg',
+          format: 'svg-folder',
+          viewBox,
+          size: Number(viewBox?.split(' ')[2]),
+          names: 'src/icons.generated.ts',
+          count: iconNames.length,
+          prefix: symbolPrefix
+        }
+      ],
+      items: iconNames.map((icon) => ({ id: icon, name: sentenceCase(icon), set: 'icons', source: `svg/${icon}.svg` }))
+    }
+  }
+
+  if (name === 'tessera-symbols') {
+    catalogue.glyphs = {
+      sets: [
+        { id: 'symbols', name: 'Symbol library', kind: 'symbol', source: 'src/symbols.ts', count: symbols.length }
+      ],
+      items: symbols.map((s) => ({
+        id: s.id,
+        name: s.name,
+        set: 'symbols',
+        status: s.status,
+        meaning: s.meaning,
+        category: s.category
+      }))
+    }
+  }
+
+  if (name === 'tessera-tiles') {
+    const setsDir = at('packages/tessera-tiles/sets')
+    catalogue.tiles = {
+      contract: tileSetSchema,
+      lattice: {
+        width: tileGeometry.width,
+        top: tileGeometry.height,
+        canvas: [tileGeometry.cell.width, tileGeometry.cell.height],
+        anchor: [defaultAnchor.x, defaultAnchor.y],
+        rowStep: tileGeometry.rowStep,
+        oddRowOffset: tileGeometry.oddRowOffset,
+        unit: 'px',
+        plinth: tileGeometry.plinth
+      },
+      sets: readdirSync(setsDir)
+        .filter((dir) => existsSync(join(setsDir, dir, 'manifest.json')))
+        .map((dir) => {
+          const set = readJson(join(setsDir, dir, 'manifest.json'))
+          return {
+            id: set.id,
+            name: set.name,
+            manifest: `sets/${dir}/manifest.json`,
+            kinds: [...new Set<string>(set.tiles.map((tile: any) => tile.kind))],
+            count: set.tiles.length
+          }
+        })
+    }
+  }
+
+  catalogue.howItWorks = { documents: boards[name].map((catalogueId) => ({ catalogue: catalogueId })) }
+
+  if (own.length > 0) {
+    catalogue.demos = {
+      items: own.map((story) => ({
+        id: story.id.replace('--', '-'),
+        title: story.title,
+        ...(story.component && { components: [story.component] }),
+        story: story.id
+      }))
+    }
+  }
+  return catalogue
+}
+
+const levels: Record<string, string> = {
+  atoms: 'atom',
+  molecules: 'molecule',
+  organisms: 'organism',
+  templates: 'template',
+  pages: 'page'
+}
+
+/** The atomic level a story's title names: `Atoms/Glyph` is an atom. */
+const atomicLevel = (story: Story): string | undefined => levels[story.id.split('-')[0] as string]
+
+export const catalogueFile = (name: string): string => at('packages', name, 'catalogue.json')
+
+const relativePaths = (catalogue: any, name: string): string[] => {
+  const paths: string[] = []
+  for (const file of catalogue.tokens?.files ?? []) paths.push(file.path)
+  for (const set of catalogue.glyphs?.sets ?? []) paths.push(set.source, ...(set.names ? [set.names] : []))
+  for (const item of catalogue.glyphs?.items ?? []) if (item.source) paths.push(item.source)
+  for (const set of catalogue.tiles?.sets ?? []) paths.push(set.manifest)
+  for (const component of catalogue.components ?? [])
+    if (component.customElements?.manifest) paths.push(component.customElements.manifest)
+  return paths.map((path) => join('packages', name, path))
+}
+
+/** Everything a package's drift test requires; an empty list means the catalogue is current and sound. */
+export function catalogueProblems(name: PackageName): string[] {
+  const problems: string[] = []
+  const file = catalogueFile(name)
+  if (!existsSync(file)) return [`packages/${name}/catalogue.json is missing; run bun run self:catalogue`]
+  const committed = readJson(file)
+  if (JSON.stringify(committed) !== JSON.stringify(build(name)))
+    problems.push(`packages/${name}/catalogue.json is stale; run bun run self:catalogue`)
+
+  const version = packageJson(name).version
+  if (committed.package.version !== version)
+    problems.push(`package.version ${committed.package.version} is not package.json's ${version}`)
+  if (committed.package.version !== sharedVersion()) problems.push('package.version is not the shared version')
+
+  const unique = (label: string, ids: string[]): void => {
+    const seen = new Set<string>()
+    for (const id of ids) {
+      if (seen.has(id)) problems.push(`${label}: duplicate id ${id}`)
+      seen.add(id)
+    }
+  }
+  unique(
+    'components',
+    (committed.components ?? []).map((c: any) => c.id)
+  )
+  unique(
+    'tokens.items',
+    (committed.tokens?.items ?? []).map((t: any) => t.name)
+  )
+  unique(
+    'glyphs.sets',
+    (committed.glyphs?.sets ?? []).map((s: any) => s.id)
+  )
+  unique(
+    'glyphs.items',
+    (committed.glyphs?.items ?? []).map((g: any) => `${g.set}:${g.id}`)
+  )
+  unique(
+    'tiles.sets',
+    (committed.tiles?.sets ?? []).map((s: any) => s.id)
+  )
+  unique(
+    'demos.items',
+    (committed.demos?.items ?? []).map((d: any) => d.id)
+  )
+
+  for (const path of relativePaths(committed, name))
+    if (!existsSync(at(path))) problems.push(`path does not resolve: ${path}`)
+  const known = new Set(boardIds())
+  for (const doc of committed.howItWorks?.documents ?? [])
+    if (doc.catalogue && !known.has(doc.catalogue)) problems.push(`unknown board id: ${doc.catalogue}`)
+
+  const ajv = new Ajv2020({ strict: false, allErrors: true })
+  const validate = ajv.compile(readJson(schemaPath))
+  if (!validate(committed)) problems.push(`schema: ${JSON.stringify(validate.errors)}`)
+  return problems
+}
+
+/** Compares the vendored schema with its canonical copy; `note` is set while that copy does not exist. */
+export function schemaDrift(): { drifted: boolean; note?: string } {
+  if (!existsSync(canonicalSchemaPath))
+    return { drifted: false, note: `canonical schema not yet at ${canonicalSchemaPath}; nothing to compare` }
+  const same = JSON.stringify(readJson(schemaPath)) === JSON.stringify(readJson(canonicalSchemaPath))
+  return { drifted: !same }
+}
+
+function write(): void {
+  const files = packageNames.map((name) => {
+    writeFileSync(catalogueFile(name), `${JSON.stringify(build(name), null, 2)}\n`)
+    return catalogueFile(name)
+  })
+  execFileSync(at('node_modules/.bin/biome'), ['format', '--write', ...files], { stdio: 'ignore' })
+  console.log(`catalogue: wrote ${files.length} catalogues`)
+}
+
+if (import.meta.main) {
+  if (process.argv.includes('--check')) {
+    let failed = false
+    for (const name of packageNames) {
+      const problems = catalogueProblems(name)
+      for (const problem of problems) console.error(`${name}: ${problem}`)
+      failed ||= problems.length > 0
+    }
+    const drift = schemaDrift()
+    if (drift.note) console.log(`catalogue: ${drift.note}`)
+    if (drift.drifted) {
+      console.error('docs/design/catalogue.schema.json differs from its canonical copy; re-vendor it')
+      failed = true
+    }
+    process.exit(failed ? 1 : 0)
+  }
+  write()
+}

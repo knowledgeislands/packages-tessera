@@ -4,6 +4,8 @@ Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`.
 
 ## Unreleased
 
+- Every package carries a `catalogue.json`, its components, tokens, glyphs, tiles, design documents and demos in the toolkit catalogue schema (`urn:ki:schema:toolkit-catalogue:1`, vendored at `docs/design/catalogue.schema.json`). `bun run self:catalogue` writes them from source, with no hand data, and each package's test regenerates its catalogue, compares it with the committed file and validates it with Ajv. `tessera-tiles` publishes the tile lattice (256 wide, 148 top face, 48 plinth, rows 111 apart, odd rows 128 across) as `tiles.lattice`; no separate lattice module is exported yet.
+- `tessera-hexmap`: `iso` is now derived from `tileGeometry` in `tessera-tiles`, so the lattice has one source, and `tessera-hexmap` depends on `tessera-tiles`. `tileGeometry` gains `shoulder` (37). The values are unchanged; a consumer vendoring `tessera-hexmap` also vendors `tessera-tiles` and `tessera-tokens`.
 - `tessera-assets`: a new layer for Tessera's own brand art, so a site that shows it vendors it under a lock like any other layer, never as a separately pinned copy. It holds the chosen Arcadia painting, the logo roundel and favicon, and the site preview's hero and daylight plate, with the same vendoring tools as every package. `scripts/assets.ts` writes it from its sources in this repository and `bun run test` checks it. The art stays Kris Brown's, all rights reserved ([GDR-KI-DESIGN-039](docs/decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md)).
 
 ## 0.3.1

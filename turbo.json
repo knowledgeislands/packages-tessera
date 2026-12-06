@@ -10,6 +10,8 @@
     "typecheck": { "dependsOn": ["^build"], "inputs": ["$TURBO_DEFAULT$"], "outputs": [] },
     "test": { "dependsOn": ["^build"], "inputs": ["$TURBO_DEFAULT$"], "outputs": [] },
     // The boundary suite reads the whole repository, including preview and authoring commands.
+    // The tokens catalogue names the built files in dist/, so its test builds them first.
+    "tessera-tokens#test": { "dependsOn": ["^build", "build"], "inputs": ["$TURBO_DEFAULT$"], "outputs": [] },
     "tessera-boundaries#test": { "cache": false },
     "clean": { "cache": false }
   }
