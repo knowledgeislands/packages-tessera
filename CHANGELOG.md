@@ -2,13 +2,16 @@
 
 Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`. Every package is released at the same version and tagged `v<version>`; a consumer re-vendors each package it uses. A breaking change is marked **Breaking**, with what a consumer must change.
 
-## Unreleased
+## 0.4.0
+
+A minor release: the new `tessera-assets` layer, the tile lattice, a toolkit catalogue for every package and a safer `sync`. Nothing breaks, and no consumer must change anything.
 
 - Fixed, `sync` is safe to interrupt (STOA-SYNC-RECOVER, as in Stoa): it writes the new copy into `.<package>-sync/` at the consumer's root, beside the old, swaps the package folder in by rename and writes the lock last, and the lock itself is written by rename, so an interrupted sync leaves the old copy and lock working, where it used to remove the old folder first. The next `sync` finishes or rolls back what it left and clears the staging folder, and `verify` names a leftover one without failing on it, and reports a missing copy as missing rather than stopping. The lock format and every flag are unchanged, and the tools stay identical in all seven packages. No consumer must change anything.
 - Every package carries a `catalogue.json`, its components, tokens, glyphs, tiles, design documents and demos in the toolkit catalogue schema (`urn:ki:schema:toolkit-catalogue:1`, vendored at `docs/design/catalogue.schema.json`). `bun run self:catalogue` writes them from source, with no hand data, and each package's test regenerates its catalogue, compares it with the committed file and validates it with Ajv. `tessera-tiles` publishes the tile lattice (256 wide, 148 top face, 48 plinth, rows 111 apart, odd rows 128 across) as `tiles.lattice`, with the neighbour rules and `shoulder`.
 - `tessera-tiles`: new `lattice` export, the structure tiles stand on as plain data with no artwork: cell size, top face, plinth, row step, odd-row offset, anchor, neighbour-mask order and the neighbour rules for even and odd rows. Pure helpers map between cell coordinates and positions (`cellCentre`, `cellOrigin`, `cellCorners`, `cellAt`, `cellNeighbour`, `cellNeighbours`, `neighbourMaskOf`, `cellToAxial`, `axialToCell`). `tileGeometry` is unchanged and `lattice` reads it, so an application that draws on the lattice, as the tile overlay in a gallery viewer does, takes its numbers from one place and brings its own art. Additive; nothing breaks.
 - `tessera-hexmap`: `iso`, `directions`, `isoPosition` and `isoProject` now read the `lattice` in `tessera-tiles`, so the lattice has one source, and `tessera-hexmap` depends on `tessera-tiles`. `tileGeometry` gains `shoulder` (37). The values are unchanged; a consumer vendoring `tessera-hexmap` also vendors `tessera-tiles` and `tessera-tokens`.
 - `tessera-assets`: a new layer for Tessera's own brand art, so a site that shows it vendors it under a lock like any other layer, never as a separately pinned copy. It holds the chosen Arcadia painting, the logo roundel and favicon, and the site preview's hero and daylight plate, with the same vendoring tools as every package. `scripts/assets.ts` writes it from its sources in this repository and `bun run test` checks it. The art stays Kris Brown's, all rights reserved ([GDR-KI-DESIGN-039](docs/decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md)).
+- Development tooling moves to dependency-cruiser 18.9.0, `@types/bun` 1.4.5 and knip 6.47.0, with Bun 1.4.5 as the package manager. Nothing a consumer vendors is affected.
 
 ## 0.3.1
 
