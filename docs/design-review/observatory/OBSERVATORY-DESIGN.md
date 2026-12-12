@@ -61,8 +61,8 @@ One frame, the same height on every instrument (board 1). The bands have no fixe
 | Status line | Subject · summary · observed time · way in |
 
 - **Mark.** The domed Observatory glyph in brass beside "Observatory". The Tower and the Citadel are retired and never used.
-- **Job switch.** Four text segments, Observe · Attend · Act · Extend. Current: accent text on a brass underline. Act carries a boundary-colour edge (the role that means "a reader can act here") and the small word "governed", or "read-only" over the tailnet. The shell opens on Attend, at the Beacon.
-- **Instrument tabs.** Two to five at a time. Current: ink on a brass underline. At 720 px the row scrolls inside its own width with an edge fade; the active tab stays clear of the fade.
+- **Job switch.** Four text segments, Observe · Attend · Act · Extend. Current: accent text on a brass underline. Act carries a boundary-colour edge (the role that means "a reader can act here") and the small word "governed", or "read-only" over the tailnet. The shell opens on Attend, at the Beacon. Now specified in the [site interface guide](https://github.com/knowledgeislands/apps-knowledgeislands.info/blob/main/docs/guides/developer/site-interface.md).
+- **Instrument tabs.** Two to five at a time. Current: ink on a brass underline. At 720 px the row scrolls inside its own width with an edge fade; the active tab stays clear of the fade. Now specified in the [site interface guide](https://github.com/knowledgeislands/apps-knowledgeislands.info/blob/main/docs/guides/developer/site-interface.md).
 - **Workers chip.** Counts agent runs at work now; it opens Workers. It is a count, not a panel.
 
 ## 3. Navigation

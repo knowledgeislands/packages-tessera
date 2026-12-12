@@ -1,7 +1,7 @@
 ---
 title: Accessibility
 ki-status: draft
-ki-updated: 2026-10-18
+ki-updated: 2026-12-12
 ---
 
 # Accessibility

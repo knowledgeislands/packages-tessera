@@ -119,7 +119,7 @@ function footer(): string {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Journey rail: the canon sequence (docs/spec/layout.md, components.md)
+// Journey rail: the canon sequence (the site repository's docs/guides/developer/site-interface.md)
 
 const rail = [
   { title: 'The Problem', d: 'Why our current systems fail', glyph: 'reef', href: `${LIVE}/philosophy/` },

@@ -119,7 +119,7 @@ One core, two dialects. The core owns values; each surface owns its rendering �
 | Display type | Cormorant Garamond for headlines at 24 px and above, Cormorant SC for cartouches and map labels; replaces Playfair Display | System serif stack (unchanged) |
 | Body | Inter | System sans |
 | Labels | Tracked small caps, brass rule beneath | Monospace for identifiers, tabular figures |
-| Surfaces | Full-bleed painted maps, parchment panels with deckled hairline frames | Flat paper, single rules, washes for status |
+| Surfaces | Full-bleed painted maps, parchment panels with deckled hairline frames ([site interface guide](https://github.com/knowledgeislands/apps-knowledgeislands.info/blob/main/docs/guides/developer/site-interface.md#deckled-hairline-frame)) | Flat paper, single rules, washes for status |
 | Iconography | Engraved glyphs (compass, anchor, tower, tome, lantern) | Same glyph set at 16/20 px, line-only |
 | Motion | Calm ambient, scroll reveals | None beyond state change |
 | Theme | Light by default, night chart available | Follows OS; dark is first-class |
@@ -216,11 +216,11 @@ The site becomes a guided voyage: the homepage is the chart, each section is a p
 
 **Navigation:** Philosophy · Model · Arcadia · Landscapes · Docs · Projects, with **Enter Arcadia** as the brass call to action. Stable routes (`/install/ki`, `/harness/bootstrap`, `/specifications/…`) are untouched.
 
-**Two halves: the Voyage and the Atlas.** The site keeps its narrative order — the existing sequence from Philosophy to Model to Arcadia is deliberate and stays the spine — and adds a clearly separate reference half. The **Voyage** is read once, in order, to understand (Home → Philosophy → Model → Arcadia → Landscapes → Create). The **Atlas** is returned to, to look things up (Field Guide of symbols, structures, terrain and roles; Docs; Specifications; Projects). Every Voyage page links to the Atlas entries it mentions, and every Atlas entry links back to where the Voyage explains it.
+**Two halves: the Voyage and the Atlas.** The site keeps its narrative order — the existing sequence from Philosophy to Model to Arcadia is deliberate and stays the spine — and adds a clearly separate reference half. The **Voyage** is read once, in order, to understand (Home → Philosophy → Model → Arcadia → Landscapes → Create). The **Atlas** is returned to, to look things up (Field Guide of symbols, structures, terrain and roles; Docs; Specifications; Projects). Every Voyage page links to the Atlas entries it mentions, and every Atlas entry links back to where the Voyage explains it. (The patterns are now specified in the [site interface guide](https://github.com/knowledgeislands/apps-knowledgeislands.info/blob/main/docs/guides/developer/site-interface.md).)
 
 | Page | Purpose | Key components | Reference panel |
 | --- | --- | --- | --- |
-| Home | One-screen promise, then the journey | Full-bleed isometric Arcadia with district cartouches; headline (“Knowledge is a civilisation question.” stays); six-step journey rail (The Problem · A New Paradigm · The Islands · Stewardship · Landscapes · Create, each mapped to a section of the canon's reading order); the canon's six principles (Stewardship over extraction, Wisdom over noise, Navigation over consumption, Continuity over disruption, Interconnectedness over fragmentation, Augmentation over automation); “Tools change. Landscapes endure.” banner | Image 1 hero, Journey |
+| Home | One-screen promise, then the journey | Full-bleed isometric Arcadia with district cartouches; headline (“Knowledge is a civilisation question.” stays); six-step journey rail (The Problem · A New Paradigm · The Islands · Stewardship · Landscapes · Create, each mapped to a section of the canon's reading order); the canon's six principles (Stewardship over extraction, Wisdom over noise, Navigation over consumption, Continuity over disruption, Interconnectedness over fragmentation, Augmentation over automation); “Tools change. Landscapes endure.” banner | Image 1 hero, Journey (patterns: [site interface guide](https://github.com/knowledgeislands/apps-knowledgeislands.info/blob/main/docs/guides/developer/site-interface.md)) |
 | Philosophy | Information → Knowledge → Wisdom; the cycle | Three-layer cross-section of an island (terrain, inhabited, ancient forest); tide-cycle diagram for Capture/Connect/Reflect | New |
 | Model | Island, Capital, Territory, Archipelago, Agents | **Living Map** — interactive hex map with legend; click a structure to read its concept; zoom from island to archipelago | Living Map |
 | Arcadia | The reference island, live | Arcadia map rendered from real `ki` data at build time; districts link to their source repos | Arcadia panel |
@@ -298,7 +298,7 @@ The world enters the Observatory as one new instrument and a set of small marks,
 | Act | **Machine** | Rig; MCP servers; Automation's schedules | The host: tooling, drift, services, connections, jobs |
 | Extend | **Extensions** | Artifacts; the switchboard | Core and island extensions, on or off per scope |
 
-The shell's job switch (Observe · Attend · Act · Extend) shows only that job's instruments, so the tab bar shrinks from fifteen (sixteen with the chart) to two to five. Existing work items (KI-OBSERVA-VIS-021 to -024) carry over to the instrument that absorbs them; the change is a PDR in its own right.
+The shell's job switch (Observe · Attend · Act · Extend) shows only that job's instruments, so the tab bar shrinks from fifteen (sixteen with the chart) to two to five. Existing work items (KI-OBSERVA-VIS-021 to -024) carry over to the instrument that absorbs them; the change is a PDR in its own right. (The patterns are now specified in the [site interface guide](https://github.com/knowledgeislands/apps-knowledgeislands.info/blob/main/docs/guides/developer/site-interface.md).)
 
 ## Tooling and asset pipeline
 

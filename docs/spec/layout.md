@@ -1,7 +1,7 @@
 ---
 title: Space, shape and layout
 ki-status: draft
-ki-updated: 2026-10-19
+ki-updated: 2026-12-12
 ---
 
 # Space, shape and layout

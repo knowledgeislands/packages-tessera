@@ -1,7 +1,7 @@
 ---
 title: Components
 ki-status: draft
-ki-updated: 2026-11-14
+ki-updated: 2026-12-12
 ---
 
 # Components
