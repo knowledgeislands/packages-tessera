@@ -33,3 +33,13 @@ export function appearanceItems(fixed: Appearance | undefined): AppearanceItem[]
     { value: 'dark', title: 'Dark' }
   ]
 }
+
+/**
+ * The value the Appearance global should take when the current one is not offered (a stale URL or saved global,
+ * such as `light` on a dark-only palette), or `undefined` when it is already offered.
+ */
+export function correctedAppearance(chosen: string, fixed: Appearance | undefined): string | undefined {
+  const items = appearanceItems(fixed)
+  if (items.some((i) => i.value === chosen)) return undefined
+  return items[0]?.value ?? ''
+}

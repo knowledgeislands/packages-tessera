@@ -27,9 +27,9 @@ export type Appearance = 'light' | 'dark'
 export type AppearancePreference = Appearance | 'system'
 
 /**
- * The appearances a colour theme supports, as the colour theme declares them (tokens.json, `uk.knowledgeislands.appearances`). A
- * colour theme is the palette only; this palette supports both. A colour theme that supports one appearance fixes the appearance
- * setting to it (`fixedAppearance`).
+ * The appearances a colour theme supports, as the colour theme declares them (tokens.json,
+ * `uk.knowledgeislands.appearances`). A colour theme is the palette only; this palette supports both. A colour theme
+ * that supports one appearance fixes the appearance setting to it (`fixedAppearance`).
  */
 export const appearances: readonly Appearance[] = doc['$extensions']['uk.knowledgeislands.appearances'] as Appearance[]
 

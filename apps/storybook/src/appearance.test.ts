@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { appearanceItems, applyAppearance } from './appearance.ts'
+import { appearanceItems, applyAppearance, correctedAppearance } from './appearance.ts'
 
 test('a free palette follows the toolbar and sets no fixed marker', () => {
   const dataset: Record<string, string | undefined> = { appearanceFixed: 'dark' }
@@ -19,4 +19,13 @@ test('the toolbar offers System, Light and Dark when free, and only the fixed ap
   expect(appearanceItems(undefined).map((i) => i.title)).toEqual(['System', 'Light', 'Dark'])
   expect(appearanceItems('dark')).toEqual([{ value: 'dark', title: 'Dark' }])
   expect(appearanceItems('light')).toEqual([{ value: 'light', title: 'Light' }])
+})
+
+test('a stale global the toolbar does not offer is corrected, and an offered one is left', () => {
+  expect(correctedAppearance('light', 'dark')).toBe('dark')
+  expect(correctedAppearance('', 'dark')).toBe('dark')
+  expect(correctedAppearance('dark', 'dark')).toBeUndefined()
+  expect(correctedAppearance('light', undefined)).toBeUndefined()
+  expect(correctedAppearance('', undefined)).toBeUndefined()
+  expect(correctedAppearance('sepia', undefined)).toBe('')
 })

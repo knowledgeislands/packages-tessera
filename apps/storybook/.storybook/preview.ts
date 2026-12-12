@@ -7,9 +7,10 @@ import '../src/stage.css'
 import 'tessera'
 import type { Decorator, Preview } from '@storybook/web-components-vite'
 import { setCustomElementsManifest } from '@storybook/web-components-vite'
+import { useEffect, useGlobals } from 'storybook/preview-api'
 import manifest from 'tessera/custom-elements.json'
 import { fixedAppearance } from 'tessera-tokens'
-import { appearanceItems, applyAppearance } from '../src/appearance.ts'
+import { appearanceItems, applyAppearance, correctedAppearance } from '../src/appearance.ts'
 
 setCustomElementsManifest(manifest)
 
@@ -19,7 +20,14 @@ setCustomElementsManifest(manifest)
  * also carries `data-appearance-fixed` with that appearance.
  */
 const withAppearance: Decorator = (story, context) => {
-  applyAppearance(document.documentElement.dataset, String(context.globals['appearance'] ?? ''), fixedAppearance())
+  const chosen = String(context.globals['appearance'] ?? '')
+  const fixed = fixedAppearance()
+  const [, updateGlobals] = useGlobals()
+  const corrected = correctedAppearance(chosen, fixed)
+  useEffect(() => {
+    if (corrected !== undefined) updateGlobals({ appearance: corrected })
+  }, [corrected, updateGlobals])
+  applyAppearance(document.documentElement.dataset, chosen, fixed)
   return story()
 }
 
