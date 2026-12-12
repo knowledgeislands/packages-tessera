@@ -612,7 +612,7 @@
     "items": [
       {
         "id": "tokens-foundations-colour-roles",
-        "title": "Foundations: Colour roles",
+        "title": "Foundations: Colour Roles",
         "story": "tokens-foundations--colour-roles"
       },
       {
@@ -622,7 +622,7 @@
       },
       {
         "id": "tokens-foundations-terrain-and-sea",
-        "title": "Foundations: Terrain and sea",
+        "title": "Foundations: Terrain and Sea",
         "story": "tokens-foundations--terrain-and-sea"
       },
       {
@@ -632,7 +632,7 @@
       },
       {
         "id": "tokens-foundations-space-and-radius",
-        "title": "Foundations: Space and radius",
+        "title": "Foundations: Space and Radius",
         "story": "tokens-foundations--space-and-radius"
       },
       {

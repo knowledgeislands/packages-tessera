@@ -13,7 +13,7 @@ interface HexmapArgs {
 const logSelect = action('tessera-select')
 
 const meta: Meta<HexmapArgs> = {
-  title: 'Organisms/Hex map',
+  title: 'Organisms/Hex Map',
   component: 'tessera-hexmap',
   args: { size: 28, appearance: 'light' },
   argTypes: { appearance: { control: 'inline-radio', options: ['light', 'dark'] } },
@@ -39,7 +39,7 @@ type Story = StoryObj<HexmapArgs>
 export const Arcadia: Story = {}
 
 export const ArcadiaDark: Story = {
-  name: 'Arcadia, dark appearance',
+  name: 'Arcadia, Dark Appearance',
   args: { appearance: 'dark' },
   globals: { appearance: 'dark' }
 }

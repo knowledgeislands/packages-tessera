@@ -32,4 +32,4 @@ const meta: Meta<ArchipelagoArgs> = {
 }
 export default meta
 
-export const ArcadiaTerritory: StoryObj<ArchipelagoArgs> = { name: 'Arcadia territory' }
+export const ArcadiaTerritory: StoryObj<ArchipelagoArgs> = { name: 'Arcadia Territory' }

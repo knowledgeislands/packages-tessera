@@ -288,7 +288,7 @@ The world enters the Observatory as one new instrument and a set of small marks,
 | Job | Proposed instrument | Absorbs | Why |
 | --- | --- | --- | --- |
 | Attend | **Beacon** | Beacon; “what changed” from Activity | One place for what warrants notice |
-| Attend | **Waiting for you** | Review queue | A person's own inbox: open queries, records awaiting review, intake under `+/`, captures at Stage |
+| Attend | **Waiting for You** | Review queue | A person's own inbox: open queries, records awaiting review, intake under `+/`, captures at Stage |
 | Observe | **Known Lands** | Trade routes (as a layer); Activity's 7 / 14 / 30-day window (as a time control) | The map is the overview; routes and recent movement are layers on it |
 | Observe | **Library** | Knowledge Bases; Documents | Both read an island's canonical prose; one reader, two sources |
 | Observe | **Council** | Decisions | Governance records and how they layer |

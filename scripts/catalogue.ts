@@ -69,6 +69,41 @@ export function boardIds(): string[] {
   return index.pages.flatMap((page: any) => page.boards.map((board: any) => board.id as string))
 }
 
+const smallWords = new Set([
+  'a',
+  'an',
+  'the',
+  'and',
+  'but',
+  'for',
+  'nor',
+  'or',
+  'so',
+  'yet',
+  'as',
+  'at',
+  'by',
+  'in',
+  'of',
+  'off',
+  'on',
+  'per',
+  'to',
+  'up',
+  'via'
+])
+/** Canon's Title Case for a page title: small words lower case unless first or last. */
+const titleCase = (text: string): string => {
+  const words = text.split(' ')
+  return words
+    .map((word, i) => {
+      const bare = word.replace(/[^A-Za-z]/g, '').toLowerCase()
+      const small = smallWords.has(bare) && i !== 0 && i !== words.length - 1
+      return small ? word.toLowerCase() : word.charAt(0).toUpperCase() + word.slice(1)
+    })
+    .join(' ')
+}
+
 const sentenceCase = (id: string): string => {
   const words = id.replace(/-/g, ' ')
   return words.charAt(0).toUpperCase() + words.slice(1)
@@ -121,7 +156,7 @@ function stories(): Story[] {
       const name = /^\{\s*name: '([^']+)'/.exec(match[2] as string)?.[1]
       found.push({
         id: `${kebab(title)}--${kebab(match[1] as string)}`,
-        title: `${group}: ${name ?? sentenceCase(kebab(match[1] as string))}`,
+        title: `${group}: ${titleCase(name ?? sentenceCase(kebab(match[1] as string)))}`,
         package: owner as PackageName,
         component: tag,
         group

@@ -26,4 +26,4 @@ const meta: Meta = {
 }
 export default meta
 
-export const SampleEstate: StoryObj = { name: 'Sample estate' }
+export const SampleEstate: StoryObj = { name: 'Sample Estate' }

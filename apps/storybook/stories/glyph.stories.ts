@@ -25,7 +25,7 @@ export const Default: Story = {}
 export const Labelled: Story = { args: { name: 'capital', size: 48, label: 'The Capital' } }
 
 export const InText: Story = {
-  name: 'In running text',
+  name: 'In Running Text',
   render: () =>
     html`<p style="font-size:18px">
       Ships leave the <tessera-glyph name="port" size="18"></tessera-glyph> Port and steer by the

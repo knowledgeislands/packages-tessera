@@ -51,7 +51,7 @@ This file is the entry point. It holds the essence, the principles, the world in
 - **Non-combative.** The symbol language never fortifies: no citadels, keeps, battlements or fortified towers, and no walls around the Capital. The Capital is a civic square, never a fortress. The Lighthouse keeps its tall form because it guides, not guards. Civic towers (a clock tower, a cloister tower) may stand as architecture, never fortified and never on the Capital ([GDR-KI-DESIGN-008](docs/decisions/GDR-KI-DESIGN-008-the-capital-and-the-non-combative-principle.md), [GDR-KI-DESIGN-021](docs/decisions/GDR-KI-DESIGN-021-civic-towers-in-the-architectural-families.md)).
 - **The painting is the legend; the chart is the map.** The painted Arcadia leads, as the home and `/arcadia/` hero. The engraved Modern chart follows it: on the site below the painting, in diagrams and in the local app ([GDR-KI-DESIGN-014](docs/decisions/GDR-KI-DESIGN-014-the-painting-as-the-home-hero.md)). Ancient is the only isometric tile set; the engraved treatment stays for flat top-down charts ([GDR-KI-DESIGN-038](docs/decisions/GDR-KI-DESIGN-038-ancient-is-the-only-isometric-tile-set-the-flat-chart-keeps-its-engraved-treatment.md)).
 - **Hex for logic, isometric for life.** The hex grid is the truth; the isometric painting is how that truth is shown. Every tile is data first and scenery second ([GDR-KI-DESIGN-003](docs/decisions/GDR-KI-DESIGN-003-hex-grid-geometry.md)).
-- **Dark is the reference rendering.** Judge dark first, then light. Dark is the same chart by lantern-light, not a separate colour theme: a colour theme is the palette only, and dark is an appearance of it ([GDR-KI-DESIGN-010](docs/decisions/GDR-KI-DESIGN-010-night-as-the-reference-rendering.md)).
+- **Dark is the reference rendering.** Judge dark first, then light. Dark is the same chart by lantern-light, not a separate palette: a palette is the colours only, and dark is an appearance of it ([GDR-KI-DESIGN-010](docs/decisions/GDR-KI-DESIGN-010-night-as-the-reference-rendering.md)).
 - **Beauty meets truth.** Condition comes from evidence: a stale repository's workshop visibly weathers, so the map reports health without a chart. Condition is never a score.
 - **70 % infographic clarity, 30 % illustrative warmth.** The home hero is the one place the painting leads; the local app is all clarity.
 - **AI is infrastructure.** Show AI work as the things it moves and tends: vessels, lanterns, a turning waterwheel, an airship at its mast. Never a humanoid.
@@ -82,7 +82,7 @@ The full world is in [world.md](docs/spec/world.md); every symbol is in [meaning
 10. **The clock:** 12 fps, a 48-frame cycle, loops of 4, 6, 8, 12, 16, 24 or 48 frames. Frame 0 is the still, used under reduced motion, in print and in the local app.
 11. **Only two shared components:** `<tessera-glyph>` and `<tessera-hexmap>`. Everything else is a pattern each surface builds from tokens.
 12. **Every map has a text equivalent** rendered in the page, and is keyboard-operable along axial neighbours.
-13. **No emoji, no hype, British English.** Sentence case; dates `YYYY-MM-DD`; times `YYYY-MM-DD HH:MM`.
+13. **No emoji, no hype, British English.** Page titles and navigation take Title Case; sentences and control labels stay in sentence case ([voice](docs/spec/voice.md#sentence-style)); dates `YYYY-MM-DD`; times `YYYY-MM-DD HH:MM`.
 14. **Never draw** humanoid robots, neon, cyberpunk, crystals, magic glow, monsters, weapons, game UI or scores, text baked into art, or walls and towers around the Capital ([illustration](docs/spec/illustration.md#never-draw)).
 15. **The art is Kris Brown's:** reference images and generated art are all rights reserved, outside the MIT licence, and reused only with his permission ([GDR-KI-DESIGN-039](docs/decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md)).
 
@@ -132,7 +132,7 @@ The labels were Canon and Decided before 18 October 2026. The data keys are `off
 | Tiles | Pointy-top hex, 2:1 dimetric, top-left light, hex plinth | Square plinths on the hex map; rotated painted art |
 | Ancient forest | Leave it untouched | Build on it |
 | Retired work | Ruins, honoured | Hide or delete it from the map |
-| Copy | British English, calm declaratives, sentence case | Hype, exclamation marks, US spelling |
+| Copy | British English, calm declaratives; Title Case for page titles and navigation, sentence case for sentences and control labels | Hype, exclamation marks, US spelling |
 | Maps | Text equivalent, keyboard along neighbours, patterns | Map-only information |
 
 ## Where everything lives

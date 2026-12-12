@@ -16,7 +16,7 @@ The words of the Knowledge Islands design system, in one list. Each definition i
 | Arcadia | Knowledge Islands Principal as the origin island and reference Capital |
 | Archipelago | How a territory is drawn and named: its islands in one sea region |
 | Atlas | The reference half of the site: Field Guide, Docs, Specifications, Projects |
-| Attend | The local app's job of noticing: Beacon, Waiting for you |
+| Attend | The local app's job of noticing: Beacon, Waiting for You |
 | Beacon | The ranked list of what warrants notice; the Observatory's lamp; glyph `beacon` |
 | Boundary | The 3:1 colour role for control edges |
 | Bridge | The local app's command path for Act (plan / confirm / receipt). Not a symbol, and never drawn ([GDR-KI-DESIGN-018](../decisions/GDR-KI-DESIGN-018-the-causeway-is-the-translation-symbol-bridge-names-the-act-command.md)) |

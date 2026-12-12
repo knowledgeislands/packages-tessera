@@ -36,7 +36,9 @@ Confident statements, plain words, one idea per sentence. Never breathless, neve
 
 ## Sentence style
 
-- Sentence case for headings, buttons and labels. Title Case only for proper names (Council Hall, Map of Known Lands).
+- Title Case for page titles and navigation: a menu item, a tab, a breadcrumb, a side menu entry, a header link, a command bar group name, and the title of a page wherever it is listed (Background Jobs, Recent Activity, Waiting for You). Canon's casing rule sets the small words: lower-case a, an, the, and, but, for, nor, or, so, yet, as, at, by, in, of, off, on, per, to, up and via unless first or last.
+- Sentence case for everything else: running text, helper text, notices, empty and failed states, the titles of cards and sections inside a page, and control labels (buttons, field labels, toggles, select options, action menu commands).
+- Proper names and acronyms keep their capitals under both rules (Council Hall, Map of Known Lands).
 - Cartouche and map labels are set in small caps by the typeface, not typed in capitals.
 - Headlines: one short declarative sentence ending in a full stop. Subheads: one sentence, under 20 words.
 - Microcopy: verb first, under six words. Errors say what happened and what to do.

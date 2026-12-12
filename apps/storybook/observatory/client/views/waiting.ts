@@ -17,13 +17,13 @@ const kind = (k: string) => KINDS[k] ?? { label: k, tone: 'muted' as Tone, order
 export const waiting: Instrument = {
   id: 'waiting',
   job: 'attend',
-  title: 'Waiting for you',
+  title: 'Waiting for You',
   glyph: 'hourglass',
   summary: 'Open queries, records awaiting review, intake, and captures at Stage',
   filters: true,
   async render(context) {
     const read = await api.review(context.state.scope)
-    const header = (summary: string) => viewHeader('hourglass', 'Waiting for you', summary)
+    const header = (summary: string) => viewHeader('hourglass', 'Waiting for You', summary)
     if (!read.ok)
       return h(
         'div',

@@ -79,13 +79,13 @@
     "items": [
       {
         "id": "organisms-hex-map-arcadia",
-        "title": "Hex map: Arcadia",
+        "title": "Hex Map: Arcadia",
         "components": ["tessera-hexmap"],
         "story": "organisms-hex-map--arcadia"
       },
       {
         "id": "organisms-hex-map-arcadia-dark",
-        "title": "Hex map: Arcadia dark",
+        "title": "Hex Map: Arcadia Dark",
         "components": ["tessera-hexmap"],
         "story": "organisms-hex-map--arcadia-dark"
       },
@@ -103,7 +103,7 @@
       },
       {
         "id": "atoms-glyph-in-text",
-        "title": "Glyph: In text",
+        "title": "Glyph: In Text",
         "components": ["tessera-glyph"],
         "story": "atoms-glyph--in-text"
       }

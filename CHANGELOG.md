@@ -2,6 +2,17 @@
 
 Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`. Every package is released at the same version and tagged `v<version>`; a consumer re-vendors each package it uses. A breaking change is marked **Breaking**, with what a consumer must change.
 
+## 0.7.0
+
+Tessera follows Canon's casing rule: page titles and navigation take Title Case, and sentences and control labels stay in sentence case. Only words change; no export, attribute, token or story id is renamed.
+
+- **Breaking** only for an app that asserts the old default words. The generated catalogue demo titles in `packages/tessera/catalogue.json` and `packages/tessera-icons/catalogue.json` are Title Case: "Hex map: Arcadia", "Hex map: Arcadia dark", "Glyph: In text", "Foundations: Colour roles", "Foundations: Terrain and sea", "Foundations: Space and radius" and "Archipelago: Arcadia territory" are now "Hex Map: Arcadia", "Hex Map: Arcadia Dark", "Glyph: In Text", "Foundations: Colour Roles", "Foundations: Terrain and Sea", "Foundations: Space and Radius" and "Archipelago: Arcadia Territory". `scripts/catalogue.ts` applies Title Case to a demo's title when it writes the catalogue. Remedy: update the strings your tests or pages compare against, and re-vendor `tessera` and `tessera-icons`. The demo ids and story ids are unchanged.
+- Docs: `docs/spec/voice.md` states the rule (Title Case for page titles and navigation, sentence case for the rest, small words lower case), and `DESIGN.md` hard rule 13 and the copy row no longer carve out sentence case for everything. Names of places and products keep their capitals as before.
+- Storybook: sidebar entries and story names are Title Case ("Pages/Site Preview", "Organisms/Hex Map", "Voyage Home", "Arcadia, Dark Appearance", "Arcadia Territory", "In Running Text", "Terrain and Sea", "Space and Radius", "Glyph Set", "Symbol Library", "Sample Estate"). Story ids derive from the kebab-cased title, so they do not change.
+- Retired Observatory preview, changed only for the rule: the instrument tab and page title "Waiting for you" is "Waiting for You"; the job switch (Observe, Attend, Act, Extend) and the other tabs were already in Title Case. The design-review boards and decision records keep their wording.
+- The user-facing word for the colours-only setting is **palette**, in `DESIGN.md`, `docs/spec/colour.md` (the section is "Appearance and palette"), the tokens and tiles READMEs, the modern tile brief and the comments and test name in `tessera-tokens`. Themes are the whole settings area, the full set of choices, of which appearance (light, dark, system) and palette are two. Nothing breaks: no export, attribute or token is renamed, and nothing is deprecated. Remedy for an app that quotes the old wording in its own docs or tests: say palette where it said the earlier two-word term.
+- The site preview's header, footer and breadcrumb links were already in Title Case and are unchanged.
+
 ## 0.6.1
 
 A theme may change any design token; a **colour theme** changes colour only, and the bundled themes are colour themes. Tessera's palette is a colour theme, and its docs and comments now say so. Nothing breaks: no export, attribute or token is renamed.

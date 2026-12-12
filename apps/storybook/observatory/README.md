@@ -31,7 +31,7 @@ The shell has a top bar (compass mark, _Knowledge Islands_, _Observatory_ with i
 | Job | Instrument | Reads | Notes |
 | --- | --- | --- | --- |
 | Attend | Beacon | `/api/beacon` | Ranked blocking › attention › note, then most recently changed. Group by severity, category or instrument; filter chips; _new_ tag; unobserved contributors and their reasons in the foot. |
-| Attend | Waiting for you | `/api/review` | Queries, records, captures, intake. |
+| Attend | Waiting for You | `/api/review` | Queries, records, captures, intake. |
 | Observe | Known Lands | `/preview/lands`, `/api/repositories`, `/api/activity`, `/api/beacon`, `/api/trade-routes` | The chart (below). |
 | Observe | Library | `/api/knowledge-bases`, `/api/documents` | Lists only; zones and notes stay in the Observatory. |
 | Observe | Council | `/api/decisions` | Records by repository with status, type and date; dangling and not-current findings above. |

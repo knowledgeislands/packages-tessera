@@ -42,7 +42,7 @@ The map has vertical meaning. Elevation reads as maturity. Sea floor and sky are
 
 | Step | Meaning | Place | Local app |
 | --- | --- | --- | --- |
-| **Capture** | Information arrives without immediate judgement; routing, not filtering | The **Port** | Review queue / "Waiting for you" |
+| **Capture** | Information arrives without immediate judgement; routing, not filtering | The **Port** | Review queue / "Waiting for You" |
 | **Connect** | Material is contextualised and linked; received information becomes owned knowledge | Routes, Streams | Trade routes, Roadmap |
 | **Reflect** | Periodic review surfaces what is stale, changed or obsolete | The Observatory | Beacon, Activity |
 

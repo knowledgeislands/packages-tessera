@@ -48,7 +48,7 @@ The twelve terrain ids are the whole terrain contract. Each has a flat fill ([co
 
 | Terrain | Notes |
 | --- | --- |
-| `ocean` | Includes a deep variant; animated shimmer. The flat chart paints it in the colour theme's `sea`; isometric tiles paint their water in `color.tile.water` (`--tile-water`) |
+| `ocean` | Includes a deep variant; animated shimmer. The flat chart paints it in the palette's `sea`; isometric tiles paint their water in `color.tile.water` (`--tile-water`) |
 | `coastal` | Beach and shallows; the water edge is auto-tiled |
 | `grassland` | Default inhabited ground |
 | `forest` | Ordinary woodland. Jungle (emerging knowledge) is a forest variant in tropical palettes, not a separate id |

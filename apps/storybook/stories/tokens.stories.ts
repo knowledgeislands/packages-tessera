@@ -53,6 +53,7 @@ export const Washes: Story = {
 }
 
 export const TerrainAndSea: Story = {
+  name: 'Terrain and Sea',
   render: () =>
     `${section('Terrain', `<div class="stage-grid">${terrainNames.map((t) => swatch(t, tokens.terrain[t])).join('')}</div>`)}${appearances
       .map((appearance) =>
@@ -75,6 +76,7 @@ export const Type: Story = {
 }
 
 export const SpaceAndRadius: Story = {
+  name: 'Space and Radius',
   render: () =>
     `${section(
       'Space',
@@ -96,7 +98,7 @@ export const SpaceAndRadius: Story = {
 }
 
 export const Glyphs: Story = {
-  name: 'Glyph set',
+  name: 'Glyph Set',
   render: () =>
     `<p>${iconNames.length} line glyphs from <code>tessera-icons</code>, drawn in <code>currentColor</code> on a 24 px grid.</p><div class="stage-grid">${iconNames
       .map(
@@ -106,7 +108,7 @@ export const Glyphs: Story = {
 }
 
 export const Symbols: Story = {
-  name: 'Symbol library',
+  name: 'Symbol Library',
   render: () =>
     symbolCategories
       .map((category) =>

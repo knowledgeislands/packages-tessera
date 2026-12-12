@@ -6,7 +6,7 @@ const page = (file: string, title: string): StoryObj => ({
 })
 
 const meta: Meta = {
-  title: 'Pages/Site preview',
+  title: 'Pages/Site Preview',
   parameters: {
     layout: 'fullscreen',
     docs: {
@@ -19,6 +19,6 @@ const meta: Meta = {
 }
 export default meta
 
-export const VoyageHome: StoryObj = { name: 'Voyage home', ...page('index.html', 'The Voyage home') }
+export const VoyageHome: StoryObj = { name: 'Voyage Home', ...page('index.html', 'The Voyage home') }
 
 export const FieldGuide: StoryObj = { name: 'Field Guide', ...page('field-guide.html', 'The Field Guide') }
