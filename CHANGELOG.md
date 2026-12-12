@@ -2,7 +2,7 @@
 
 Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`. Every package is released at the same version and tagged `v<version>`; a consumer re-vendors each package it uses. A breaking change is marked **Breaking**, with what a consumer must change.
 
-## Unreleased
+## 0.5.0
 
 The setting is **appearance** everywhere, with the values `light`, `dark` and `system`, and the toggle attribute is `data-appearance` (12 December 2026). It replaces "mode", "day" and "night". A **theme** is the palette only and declares the appearances it supports. Nothing visual changes: only names, attributes and words.
 
