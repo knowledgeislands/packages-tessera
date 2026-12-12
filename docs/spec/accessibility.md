@@ -14,7 +14,7 @@ These are the floors every surface holds, in light and night, in both dialects. 
 | Large display text (site, 24 px and above) | Still at least 4.5:1: Cormorant's thin strokes do not earn the large-text allowance |
 | Control boundaries | At least **3:1** (`--boundary`) |
 | Focus | Visible on every focusable element: a 2 px `--accent` outline with a 2 px offset (on gold buttons, a 2 px ink outline); on hexes, the hex outline; never removed |
-| Keyboard | Everything operable by keyboard; logical tab order; a skip link on the site; maps use a roving tabindex with axial-neighbour arrows; the job switch and tabs follow the ARIA tabs pattern |
+| Keyboard | Everything operable by keyboard; logical tab order; a skip link on the site; maps use a roving tabindex with axial-neighbour arrows |
 | Motion | `prefers-reduced-motion` gives frame 0 everywhere and instant transitions; no motion is ever required to understand state; nothing flashes more than 3 times a second |
 | Images | Meaningful art has alt text describing what it shows _and_ means ("Arcadia: the Capital above the Port, ancient forest at the heart"); decorative art has `alt=""` |
 | Language | `lang="en-GB"`; plain language; abbreviations expanded on first use |

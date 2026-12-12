@@ -159,12 +159,12 @@ The labels were Canon and Decided before 18 October 2026. The data keys are `off
 | Tone, words, examples, naming | [voice.md](docs/spec/voice.md) |
 | Palette use, roles, washes, sea, terrain, island palettes | [colour.md](docs/spec/colour.md) |
 | Two dialects, type scales, figures and dates | [typography.md](docs/spec/typography.md) |
-| Spacing, radii, borders, grids, density, the Voyage and the Atlas | [layout.md](docs/spec/layout.md) |
+| Spacing, radii, borders, grids, density, responsive rules | [layout.md](docs/spec/layout.md) |
 | Glyph rules, roundels, value icons | [iconography.md](docs/spec/iconography.md) |
 | The three directions, 70 / 30, agents, never draw | [illustration.md](docs/spec/illustration.md) |
 | Geometry, footprints, decals, layering, building standards, budgets | [tiles-and-buildings.md](docs/spec/tiles-and-buildings.md) |
 | The clock, what moves, UI motion | [motion.md](docs/spec/motion.md) |
-| The two components; site and app patterns | [components.md](docs/spec/components.md) |
+| The two components; the cartouche and app patterns | [components.md](docs/spec/components.md) |
 | Three maps, layers, keyboard, the IslandMap model | [maps.md](docs/spec/maps.md) |
 | Floors | [accessibility.md](docs/spec/accessibility.md) |
 | Canon and this repository, decisions, versioning, judging | [governance.md](docs/spec/governance.md) |

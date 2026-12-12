@@ -2,6 +2,12 @@
 
 Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`. Every package is released at the same version and tagged `v<version>`; a consumer re-vendors each package it uses. A breaking change is marked **Breaking**, with what a consumer must change.
 
+## Unreleased
+
+Tessera is a rendering kit only (decision TESSERA-EXTRACT a, 12 December 2026): the hex map, tiles, symbols, icons, art and ready-made renderings. The part that is the Knowledge Islands website's interface moves to the site repository, `apps-knowledgeislands.info`. No package changes, so no lock or vendored copy is affected.
+
+- Moved to the site's [site interface guide](https://github.com/knowledgeislands/apps-knowledgeislands.info/blob/main/docs/guides/developer/site-interface.md): the site patterns in `docs/spec/components.md` (journey rail, archetype card, principle strip, painted hero, parchment panel, buttons, night toggle), the job switch and instrument tabs, the Voyage and the Atlas site structure and the phone-width rule in `docs/spec/layout.md`, and the deckled hairline frame. The cartouche stays, as a map label. **Breaking** only for a document or agent brief that links to the moved sections of `docs/spec/components.md` or `docs/spec/layout.md` (`#site-structure-the-voyage-and-the-atlas`): follow the link in the new pointer to the site's guide.
+
 ## 0.4.0
 
 A minor release: the new `tessera-assets` layer, the tile lattice, a toolkit catalogue for every package and a safer `sync`. Nothing breaks, but a consumer that vendors `tessera-hexmap` must now vendor `tessera-tiles` too (correction, 7 December 2026: this line first said no consumer must change anything).

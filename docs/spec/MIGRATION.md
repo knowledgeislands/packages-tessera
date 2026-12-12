@@ -43,7 +43,7 @@ On 18 October 2026 the single-file DESIGN.md (about 17,400 words, sections 1–1
 | 7.4 Grids and widths | [layout.md](layout.md#grids-and-widths) |
 | 7.5 Density targets | [layout.md](layout.md#density-targets-app) |
 | 7.6 Responsive rules | [layout.md](layout.md#responsive-rules) |
-| 7.7 Site structure: the Voyage and the Atlas | [layout.md](layout.md#site-structure-the-voyage-and-the-atlas); [GDR-KI-DESIGN-011](../decisions/GDR-KI-DESIGN-011-voyage-and-atlas-site-navigation.md) |
+| 7.7 Site structure: the Voyage and the Atlas | now in the site repository's [site interface guide](https://github.com/knowledgeislands/apps-knowledgeislands.info/blob/main/docs/guides/developer/site-interface.md) (since 12 December 2026); [GDR-KI-DESIGN-011](../decisions/GDR-KI-DESIGN-011-voyage-and-atlas-site-navigation.md) |
 | 8.1 The line-glyph specification | [iconography.md](iconography.md#the-line-glyph-specification); the enforced parts in the icons README |
 | 8.1 Roundels | [iconography.md](iconography.md#roundels) |
 | 8.2 Glyph inventory | The glyphs: `packages/tessera-icons/svg/`. The one-line drawing briefs: [docs/briefs/glyph-briefs.md](../briefs/glyph-briefs.md). Rules: [iconography.md](iconography.md#rules-for-the-inventory) |
@@ -66,8 +66,8 @@ On 18 October 2026 the single-file DESIGN.md (about 17,400 words, sections 1–1
 | 11.2 What moves | [motion.md](motion.md#what-moves) |
 | 11.3 UI motion | [motion.md](motion.md#ui-motion) |
 | 12.1 The web components toolkit | [components.md](components.md#the-toolkit); the v0 interface in the elements README; [GDR-KI-DESIGN-012](../decisions/GDR-KI-DESIGN-012-only-two-shared-web-components.md), [GDR-KI-DESIGN-013](../decisions/GDR-KI-DESIGN-013-dtcg-tokens-vendored-by-digest.md) |
-| 12.2 Site patterns | [components.md](components.md#site-patterns-chart) |
-| 12.3 App patterns | [components.md](components.md#app-patterns-instrument); [GDR-KI-DESIGN-016](../decisions/GDR-KI-DESIGN-016-the-local-app-s-four-jobs.md) |
+| 12.2 Site patterns | The site's patterns moved to the site repository's [site interface guide](https://github.com/knowledgeislands/apps-knowledgeislands.info/blob/main/docs/guides/developer/site-interface.md) on 12 December 2026; the cartouche stays in [components.md](components.md#site-patterns-chart) |
+| 12.3 App patterns | [components.md](components.md#app-patterns-instrument), except the job switch and instrument tabs, now in the [site interface guide](https://github.com/knowledgeislands/apps-knowledgeislands.info/blob/main/docs/guides/developer/site-interface.md); [GDR-KI-DESIGN-016](../decisions/GDR-KI-DESIGN-016-the-local-app-s-four-jobs.md) |
 | 13.1 Three maps | [maps.md](maps.md#three-maps) |
 | 13.2 Layers | [maps.md](maps.md#layers) |
 | 13.3 How islands are typed | [maps.md](maps.md#how-islands-are-typed-app) |
