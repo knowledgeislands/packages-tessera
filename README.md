@@ -58,7 +58,7 @@ bun run self:storybook:build    # writes apps/storybook/dist/
 bun run self:manifest           # regenerates packages/tessera/custom-elements.json
 ```
 
-Renders worth opening: `packages/tessera-tiles/sets/modern/arcadia-iso.png`, `packages/tessera-tiles/sets/modern/contact-sheet.png`, `packages/tessera-hexmap/examples/arcadia.png` and `arcadia-night.png`, `packages/tessera-icons/contact-sheet.png`.
+Renders worth opening: `packages/tessera-tiles/sets/modern/arcadia-iso.png`, `packages/tessera-tiles/sets/modern/contact-sheet.png`, `packages/tessera-hexmap/examples/arcadia.png` and `arcadia-dark.png`, `packages/tessera-icons/contact-sheet.png`.
 
 ## Living sources while in draft
 

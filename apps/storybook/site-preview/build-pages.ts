@@ -68,7 +68,7 @@ const navList = (items: typeof voyage, current: string): string =>
     .join('')}</ul>`
 
 function header(current: string): string {
-  return `<header class="site-header" data-theme="night">
+  return `<header class="site-header" data-appearance="dark">
   <div class="wrap">
     <a class="brand" href="index.html"${current === 'Home' ? ' aria-current="page"' : ''}><img src="assets/logo-roundel.png" width="44" height="44" alt=""><span>Knowledge Islands</span></a>
     <nav class="nav" aria-label="Main">
@@ -91,13 +91,13 @@ function header(current: string): string {
 function footer(): string {
   const list = (items: typeof voyage): string =>
     `<ul>${items.map((i) => `<li><a href="${i.href}">${i.label}</a></li>`).join('')}</ul>`
-  return `<footer class="site-footer" data-theme="night">
+  return `<footer class="site-footer" data-appearance="dark">
   <div class="wrap">
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html"><img src="assets/logo-roundel.png" width="44" height="44" alt=""><span>Knowledge Islands</span></a>
         <p>A model for building, governing, and evolving knowledge — across individuals, teams, and generations.</p>
-        <p class="meta" style="color:var(--night-muted)">Tools change. Landscapes endure.</p>
+        <p class="meta" style="color:var(--dark-muted)">Tools change. Landscapes endure.</p>
       </div>
       <nav aria-labelledby="foot-voyage">
         <h2 id="foot-voyage">The Voyage</h2>
@@ -276,7 +276,7 @@ function howMap(): string {
   const iso = (glyphs: boolean, id: string): string =>
     renderIso(arcadia, {
       w: 64,
-      theme: 'day',
+      appearance: 'light',
       glyphs,
       routes: glyphs,
       lamps: false,
@@ -315,7 +315,7 @@ index = splice(
   'arcadia',
   renderIso(arcadia, {
     w: 70,
-    theme: 'day',
+    appearance: 'light',
     lamps: false,
     lanes: true,
     pad: [36, 70, 30, 70],
@@ -326,7 +326,7 @@ index = splice(
 index = splice(
   index,
   'banner',
-  renderIso(arcadia, { w: 58, theme: 'night', lamps: true, lanes: true, pad: [20, 120, 10, 60], id: 'banner', title: 'Arcadia at night' })
+  renderIso(arcadia, { w: 58, appearance: 'dark', lamps: true, lanes: true, pad: [20, 120, 10, 60], id: 'banner', title: 'Arcadia at night' })
 )
 writeFileSync(indexPath, index)
 

@@ -6,43 +6,47 @@ ki-updated: 2026-10-19
 
 # Colour
 
-One palette, two papers: light is the printed chart and night is the same chart by lantern-light. The values live in [`packages/tessera-tokens/tokens.json`](../../packages/tessera-tokens/tokens.json) (DTCG) and the token build turns them into CSS custom properties, a typed module and a digest; the measured contrast ratios are in the [tokens README](../../packages/tessera-tokens/README.md#contrast-floors), held by its tests. This file holds what the values cannot say: what each colour is for, how roles, washes, edges, sea and terrain are used, the per-island palettes, and the usage rules.
+One palette, two papers: light is the printed chart and dark is the same chart by lantern-light. The values live in [`packages/tessera-tokens/tokens.json`](../../packages/tessera-tokens/tokens.json) (DTCG) and the token build turns them into CSS custom properties, a typed module and a digest; the measured contrast ratios are in the [tokens README](../../packages/tessera-tokens/README.md#contrast-floors), held by its tests. This file holds what the values cannot say: what each colour is for, how roles, washes, edges, sea and terrain are used, the per-island palettes, and the usage rules.
+
+## Appearance and theme
+
+The setting is **appearance**, with the values `light`, `dark` and `system` (follow the operating system). It is set with `data-appearance` on any element, and it replaces "mode", "day" and "night". A **theme** is the palette only (this one is the Tessera chart palette); it declares the appearances it supports in `tokens.json` (`uk.knowledgeislands.appearances`, read as `supportedAppearances`). A theme that supports only one appearance fixes the setting: the appearance control is shown disabled with that value while the theme is chosen (`fixedAppearance()` returns it). The Tessera palette supports both.
 
 ## Where the values live
 
 | Group | In `tokens.json` | Emitted as |
 | --- | --- | --- |
 | Core palette (15 colours) | `color.core` | `--color-<name>` (Tailwind v4 `@theme`) |
-| Semantic roles, light and night | `color.role.light`, `color.role.night` | Bare roles: `--paper`, `--ink`, `--muted`, `--accent`, `--ok`, `--teal`, `--warn`, `--bad`, `--rule`, `--boundary` |
-| Washes | `color.wash.light`, `color.wash.night` | `--wash-ok`, `--wash-warn`, `--wash-bad` |
+| Semantic roles, light and dark | `color.role.light`, `color.role.dark` | Bare roles: `--paper`, `--ink`, `--muted`, `--accent`, `--ok`, `--teal`, `--warn`, `--bad`, `--rule`, `--boundary` |
+| Washes | `color.wash.light`, `color.wash.dark` | `--wash-ok`, `--wash-warn`, `--wash-bad` |
 | Terrain fills (12) | `color.terrain` | `--color-terrain-<name>` |
-| Sea fills, light and night | `color.sea.light`, `color.sea.night` | The typed module (`tokens.sea`), used by the hex map renderer |
+| Sea fills, light and dark | `color.sea.light`, `color.sea.dark` | The typed module (`tokens.sea`), used by the hex map renderer |
 
-Night roles are emitted under `@media (prefers-color-scheme: dark)` (unless the page sets `data-theme="light"`) and under `[data-theme="night"]`.
+Dark roles are emitted under `@media (prefers-color-scheme: dark)` (unless the page sets `data-appearance="light"`) and under `[data-appearance="dark"]`.
 
 ## The core palette: what each colour is for
 
 The site's palette is kept verbatim and the local app's derived values are promoted to core.
 
-- **Sea and sky.** Navy is night paper, deep sea and hero ground. Ocean is the light accent, links and open sea. Teal is shallows, currents and a secondary accent. Mist is a cool alternate surface.
+- **Sea and sky.** Navy is dark paper, deep sea and hero ground. Ocean is the light accent, links and open sea. Teal is shallows, currents and a secondary accent. Mist is a cool alternate surface.
 - **Land.** Forest is the light ok role and forests. Moss is secondary land and growth. Sandstone is limestone, sand and warm rules on the hero.
-- **Paper and ink.** Parchment is light paper and night ink. Ink is light text, never pure black. Ink light is muted text in light. Border is the light rule. Border light is faint internal division, site only.
+- **Paper and ink.** Parchment is light paper and dark ink. Ink is light text, never pure black. Ink light is muted text in light. Border is the light rule. Border light is faint internal division, site only.
 - **Brass.** Gold is brass fills, calls to action, lanterns and gold on navy. Text gold is **brass text on parchment**.
 - **Hazard.** Rust is blocking and reefs.
 
 ## Semantic roles
 
-Each role maps to a core colour in light (ink, muted, accent = ocean, ok = forest, teal, warn = text gold, bad = rust) and has its own night value. Every foreground role holds 4.5:1 on its paper in both themes. The values match PDR-KI-OBSERVA-002, which calls night "dark": when the Observatory re-vendored them from this repository (PDR-KI-OBSERVA-008), its role colours and washes matched the values it had derived and holds by test, hex for hex, so the move changed where the values come from, not what the screen shows. The app's recorded contrast ratios in [PDR-KI-OBSERVA-002](https://github.com/knowledgeislands/apps-observatory.local/blob/main/docs/decisions/PDR-KI-OBSERVA-002-observatory-design-language.md) and its tests are the evidence.
+Each role maps to a core colour in light (ink, muted, accent = ocean, ok = forest, teal, warn = text gold, bad = rust) and has its own dark value. Every foreground role holds 4.5:1 on its paper in both appearances. The values match PDR-KI-OBSERVA-002, which already called this appearance "dark": when the Observatory re-vendored them from this repository (PDR-KI-OBSERVA-008), its role colours and washes matched the values it had derived and holds by test, hex for hex, so the move changed where the values come from, not what the screen shows. The app's recorded contrast ratios in [PDR-KI-OBSERVA-002](https://github.com/knowledgeislands/apps-observatory.local/blob/main/docs/decisions/PDR-KI-OBSERVA-002-observatory-design-language.md) and its tests are the evidence.
 
-- **Night is the reference rendering** ([GDR-KI-DESIGN-010](../decisions/GDR-KI-DESIGN-010-night-as-the-reference-rendering.md)). Mock up and judge night first, then check light.
-- The app shell follows the OS theme (`prefers-color-scheme`). The site follows it too, with a small manual toggle that sets `data-theme` ([GDR-KI-DESIGN-025](../decisions/GDR-KI-DESIGN-025-night-on-the-public-site-follow-the-os-with-a-manual-toggle.md)).
-- Night muted is a cool neutral on purpose. Sandstone shares gold's hue, so metadata in sandstone would read as warning. Gold means attention, alone.
+- **Dark is the reference rendering** ([GDR-KI-DESIGN-010](../decisions/GDR-KI-DESIGN-010-night-as-the-reference-rendering.md)). Mock up and judge dark first, then check light.
+- The app shell follows the OS appearance (`prefers-color-scheme`). The site follows it too, with a small manual toggle that sets `data-appearance` ([GDR-KI-DESIGN-025](../decisions/GDR-KI-DESIGN-025-night-on-the-public-site-follow-the-os-with-a-manual-toggle.md)).
+- Dark muted is a cool neutral on purpose. Sandstone shares gold's hue, so metadata in sandstone would read as warning. Gold means attention, alone.
 
 ## Washes
 
 A wash is a role mixed into the paper. Status chips and the Beacon's severity column are drawn on it, and each wash keeps its own role's text at 4.5:1 or better.
 
-- The mix is the source of truth: ok and bad at 12 %, decorative gold for warn at 8 %, into the theme's paper (`washSource`, `washAmount` in the token package). Night uses the same rule with night values.
+- The mix is the source of truth: ok and bad at 12 %, decorative gold for warn at 8 %, into the paper of the appearance (`washSource`, `washAmount` in the token package). Dark uses the same rule with dark values.
 - The hex values in `tokens.json` are computed from the mixes, and a test checks them.
 
 ## Rule and boundary
@@ -56,22 +60,22 @@ Never draw a control's edge in the rule colour.
 
 ## Sea fills (maps)
 
-`color.sea` holds five fills per theme: `deep` for open ocean far from land, `sea` for default water, `shallow` for water within one hex of land, `current` for current lines and `lane` for trade-route lanes. Night `sea` is the night paper.
+`color.sea` holds five fills per appearance: `deep` for open ocean far from land, `sea` for default water, `shallow` for water within one hex of land, `current` for current lines and `lane` for trade-route lanes. Dark `sea` is the dark paper.
 
-**On the flat chart, ocean hexes take the theme's `sea`.** The renderer paints them so unless a caller supplies its own ocean colour. `color.tile.water` (a deeper blue) is the water of the isometric tiles only; it is never the flat chart's sea. `color.terrain.ocean` is its deprecated alias ([GDR-KI-DESIGN-023](../decisions/GDR-KI-DESIGN-023-token-additions-and-the-isometric-water-token-tokens-0-2-0.md)).
+**On the flat chart, ocean hexes take the appearance's `sea`.** The renderer paints them so unless a caller supplies its own ocean colour. `color.tile.water` (a deeper blue) is the water of the isometric tiles only; it is never the flat chart's sea. `color.terrain.ocean` is its deprecated alias ([GDR-KI-DESIGN-023](../decisions/GDR-KI-DESIGN-023-token-additions-and-the-isometric-water-token-tokens-0-2-0.md)).
 
 ## Terrain fills (flat)
 
 `color.terrain` holds twelve fills for the flat renderer, one per terrain id. Isometric art is painted to match. The values are _proposed_, chosen to sit inside the palette and to keep a pattern or label legible.
 
 - **Every terrain also carries a pattern**, so colour is never the only carrier. The patterns are drawn in [`packages/tessera-hexmap/src/patterns.ts`](../../packages/tessera-hexmap/src/patterns.ts), each in ink or parchment (whichever reads better on the fill), with gold embers on volcanic.
-- **Night fills are derived, not stored.** Each night fill is its day fill mixed 45 % into navy by `nightTerrain()` in the token package (`nightTerrainAmount`). Night ocean is the night `sea`, not a mix.
+- **Dark fills are derived, not stored.** Each dark fill is its light fill mixed 45 % into navy by `darkTerrain()` in the token package (`darkTerrainAmount`). Dark ocean is the dark `sea`, not a mix.
 - **Map labels never sit bare on a fill.** Forest and mountain fall just under 4.5:1 for text set directly on them, so map labels always carry a paper halo ([maps.md](maps.md#layers)).
 - Ruins and ancient forest are **structures** standing on grassland or forest. There is no ruins or uncharted terrain fill.
 
 ### Fog
 
-**Fog is a map state, not a terrain.** It is a diagonal hatch laid over whatever lies beneath, marking uncharted or unobserved hexes. Its colour is the token `color.fog`: `#cfd3d6` in light (ink on it 10.78:1) and `#657384` at night, as `--fog` ([GDR-KI-DESIGN-023](../decisions/GDR-KI-DESIGN-023-token-additions-and-the-isometric-water-token-tokens-0-2-0.md)).
+**Fog is a map state, not a terrain.** It is a diagonal hatch laid over whatever lies beneath, marking uncharted or unobserved hexes. Its colour is the token `color.fog`: `#cfd3d6` in light (ink on it 10.78:1) and `#657384` in the dark appearance, as `--fog` ([GDR-KI-DESIGN-023](../decisions/GDR-KI-DESIGN-023-token-additions-and-the-isometric-water-token-tokens-0-2-0.md)).
 
 ## Per-island palettes
 
@@ -93,5 +97,5 @@ A palette recolours terrain and buildings in the art. It never changes semantic 
 3. **Colour is never the only carrier of meaning.** Every status has a word; every terrain has a pattern; every signal has a shape (lantern, reef, fog).
 4. One brass call to action per view. Gold elsewhere means attention.
 5. No neon, no saturated RGB, no gradients beyond soft atmospheric ones in illustration. UI surfaces are flat.
-6. Night is the same chart by lantern-light, not a separate "gamer" theme: same hues, adjusted lightness.
-7. Every colour role keeps its contrast floor in light and night ([accessibility.md](accessibility.md)). A change that drops a pair below its floor fails review.
+6. Dark is the same chart by lantern-light, not a separate "gamer" theme: same hues, adjusted lightness.
+7. Every colour role keeps its contrast floor in light and dark ([accessibility.md](accessibility.md)). A change that drops a pair below its floor fails review.

@@ -42,6 +42,7 @@ contrastRatio(tokens.roles.light.warn, tokens.roles.light.paper) // 5.15
 
 - `tokens`: every value, resolved and typed; `tokenDocument` is the raw DTCG tree.
 - Name lists and unions: `coreNames`, `roleNames`, `textRoles`, `appearances`, `washNames`, `terrainNames`, `seaNames`, `fontNames`, `spaceSteps`, `radiusNames`, `loopLengths`, `durationNames`.
+- `supportedAppearances`, `fixedAppearance(supported?)`: the appearances the palette declares it supports (`light` and `dark`), and the one appearance a palette that supports only one fixes the setting to, if any. A theme is the palette only; the appearance is `light`, `dark` or `system`, set with `data-appearance`.
 - `resolveValue(value)`: follows a DTCG alias to its value.
 - Colour: `parseHex`, `toHex`, `mix(a, b, t)` (sRGB, as CSS `color-mix(in srgb, …)`).
 - `darkTerrain(fills?)`: the dark chart's terrain fills, each light fill mixed 45 % into navy (`darkTerrainAmount`).

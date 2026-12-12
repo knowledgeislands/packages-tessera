@@ -14,6 +14,7 @@
   --wash-ok: #ddddcc;
   --wash-warn: #f1e8d3;
   --wash-bad: #ead8c8;
+  --fog: #cfd3d6;
   --color-navy: #0f2440;
   --color-ocean: #1b3a5c;
   --color-forest: #2d5a3d;
@@ -40,6 +41,8 @@
   --color-wash-ok: var(--wash-ok);
   --color-wash-warn: var(--wash-warn);
   --color-wash-bad: var(--wash-bad);
+  --color-fog: var(--fog);
+  --color-tile-water: #2f5878;
   --color-terrain-grassland: #a9b97c;
   --color-terrain-forest: #4f7a57;
   --color-terrain-hills: #b9a56f;
@@ -51,7 +54,7 @@
   --color-terrain-marsh: #7f9070;
   --color-terrain-snow: #eef1f5;
   --color-terrain-volcanic: #5b4743;
-  --color-terrain-ocean: #2f5878;
+  --color-terrain-ocean: var(--color-tile-water);
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-smallcaps: 'Cormorant SC', 'Cormorant Garamond', Georgia, serif;
   --font-body: Inter, system-ui, sans-serif;
@@ -67,16 +70,22 @@
   --space-32: 32px;
   --space-48: 48px;
   --space-64: 64px;
+  --space-96: 96px;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
+  --radius-round: 999px;
   --motion-fps: 12;
   --motion-cycle: 48;
   --motion-frame: 83.333ms;
+  --motion-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-duration-state: 160ms;
+  --motion-duration-panel: 240ms;
+  --motion-duration-map: 400ms;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-appearance="light"]) {
     color-scheme: dark;
     --paper: #0f2440;
     --ink: #f5efe0;
@@ -91,10 +100,11 @@
     --wash-ok: #1e374c;
     --wash-warn: #1e2d40;
     --wash-bad: #2a3147;
+    --fog: #657384;
   }
 }
 
-[data-theme="night"] {
+[data-appearance="dark"] {
   color-scheme: dark;
   --paper: #0f2440;
   --ink: #f5efe0;
@@ -109,9 +119,10 @@
   --wash-ok: #1e374c;
   --wash-warn: #1e2d40;
   --wash-bad: #2a3147;
+  --fog: #657384;
 }
 
-[data-theme="light"] {
+[data-appearance="light"] {
   color-scheme: light;
   --paper: #f5efe0;
   --ink: #1a2030;
@@ -126,4 +137,5 @@
   --wash-ok: #ddddcc;
   --wash-warn: #f1e8d3;
   --wash-bad: #ead8c8;
+  --fog: #cfd3d6;
 }

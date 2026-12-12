@@ -172,4 +172,4 @@ These are _proposed_; a tile set need not cover them, and the contract does not 
 | Living Map atlas | 1.5 MB or less, lazy-loaded after first paint |
 | Local app | Flat SVG only; any isometric view drawn in Canvas 2D from the same atlas; no PixiJS; everything inlined into one document |
 | A single flat glyph-tile SVG | 4 KB or less after SVGO |
-| Night | A tint layer (the one place a filter is allowed), not separate art |
+| Dark | A tint layer (the one place a filter is allowed), not separate art |

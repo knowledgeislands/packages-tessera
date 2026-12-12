@@ -1,7 +1,7 @@
 import {
   type Axial,
+  type FlatAppearance,
   type FlatLayout,
-  type FlatTheme,
   fmt,
   hexCorners,
   hexKey,
@@ -108,10 +108,10 @@ export function nearestToward(from: Point, direction: Point, others: { at: Point
 }
 
 /** The lane colour for the chart's theme (docs/spec/colour.md `--lane`). */
-const laneColour = (theme: FlatTheme): string => tokens.sea[theme === 'day' ? 'light' : 'night'].lane
+const laneColour = (theme: FlatAppearance): string => tokens.sea[theme].lane
 
 interface DrawOptions {
-  theme: FlatTheme
+  theme: FlatAppearance
   /** A territory to keep bright while the others dim. */
   highlight: string | null
   /** The repository the shell is filtered to, if any. */
@@ -145,7 +145,7 @@ class KnownLands extends HTMLElement {
     const chosen = model.islands.find((i) => i.identity === options.filtered)
     const layout = layoutFlat(islandMap(model, options.lanes), {
       size: SIZE,
-      theme: options.theme,
+      appearance: options.theme,
       glyph: glyphBody,
       labelFont: fontStack(tokens.fonts.mono),
       highlight: laneColour(options.theme),
@@ -591,7 +591,7 @@ export const lands: Instrument = {
     const bearingSlot = h('div', {}, watchList(model, context))
     const element = document.createElement('ki-known-lands') as KnownLands
     element.draw(model, {
-      theme: effectiveTheme() === 'night' ? 'night' : 'day',
+      theme: effectiveTheme() === 'night' ? 'dark' : 'light',
       highlight,
       filtered: context.state.repository,
       lanes,

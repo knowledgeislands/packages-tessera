@@ -15,7 +15,7 @@ Glyphs are engraved, cartographic line drawings on a 24 px grid, in `currentColo
 | Grid | 24 × 24 px artboard, `viewBox="0 0 24 24"`; a 2 px safe margin on every side, so the live area is 20 × 20 (enforced by `lintIcon`) |
 | Stroke | 1.5 px at 24 px, round caps and round joins; the stroke scales with the glyph (enforced by `lintIcon`) |
 | Optical sizes | **16, 20 and 24 px**. At 16 px redraw with fewer details (drop windows and inner lines) and stroke 1.25 px, snapped to the pixel grid; at 20 px stroke 1.5 px; never scale a 24 px drawing below 20 px, except in the app shell: the Observatory draws the 24 px drawings at **14 px** before each tab title and Beacon subject ([PDR-KI-OBSERVA-008](https://github.com/knowledgeislands/apps-observatory.local/blob/main/docs/decisions/PDR-KI-OBSERVA-008-line-glyphs-beside-tabs-and-subjects.md)) until small-size redraws exist. Only the 24 px drawings exist today |
-| Colour | `currentColor`: **ink on paper** in light; **parchment on navy** at night |
+| Colour | `currentColor`: **ink on paper** in light; **parchment on navy** in the dark appearance |
 | Fills | **None** in the glyph files (enforced by `lintIcon`): glyphs stay single-colour. Where a brass accent matters (the Beacon's flame, a lamp, a star point; up to 10 % of the live area), the **consumer** applies it, never the glyph file ([GDR-KI-DESIGN-024](../decisions/GDR-KI-DESIGN-024-glyphs-stay-single-colour.md)) |
 | Style | Engraved, cartographic: straight sides and gentle arcs. Perspective is front elevation or slight three-quarter, never isometric. No gradients, no shading, no outline-plus-fill duotone |
 | Forbidden | Emoji; brand logos of third parties in the glyph set; weapons; faces with expressions; robot heads |

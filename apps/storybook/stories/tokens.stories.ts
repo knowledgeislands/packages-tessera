@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { iconNames, iconSvg } from 'tessera-icons'
 import { byCategory, symbolCategories } from 'tessera-symbols'
-import { roleNames, seaNames, spaceSteps, terrainNames, themes, tokens } from 'tessera-tokens'
+import { appearances, roleNames, seaNames, spaceSteps, terrainNames, tokens } from 'tessera-tokens'
 
 /** Escapes text for HTML content and attribute values. */
 const text = (value: string): string =>
@@ -18,7 +18,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          'The design tokens of `tessera-tokens`: colour roles by theme, washes, terrain and sea, type, space and radius. Sites and apps read them as CSS custom properties from `tessera-tokens/tokens.css`; switch the toolbar Theme to see the chart at night.'
+          'The design tokens of `tessera-tokens`: colour roles by appearance, washes, terrain and sea, type, space and radius. Sites and apps read them as CSS custom properties from `tessera-tokens/tokens.css`; switch the toolbar Appearance to Dark to see the dark appearance.'
       }
     }
   }
@@ -28,11 +28,11 @@ type Story = StoryObj
 
 export const ColourRoles: Story = {
   render: () =>
-    `${section('On this page', `<div class="stage-grid">${roleNames.map((r) => swatch(r, `var(--${r})`, `--${r}`)).join('')}</div>`)}${themes
-      .map((theme) =>
+    `${section('On this page', `<div class="stage-grid">${roleNames.map((r) => swatch(r, `var(--${r})`, `--${r}`)).join('')}</div>`)}${appearances
+      .map((appearance) =>
         section(
-          `${theme[0]?.toUpperCase()}${theme.slice(1)}`,
-          `<div class="stage-grid">${roleNames.map((r) => swatch(r, tokens.roles[theme][r])).join('')}</div>`
+          `${appearance[0]?.toUpperCase()}${appearance.slice(1)}`,
+          `<div class="stage-grid">${roleNames.map((r) => swatch(r, tokens.roles[appearance][r])).join('')}</div>`
         )
       )
       .join('')}`
@@ -40,11 +40,11 @@ export const ColourRoles: Story = {
 
 export const Washes: Story = {
   render: () =>
-    themes
-      .map((theme) =>
+    appearances
+      .map((appearance) =>
         section(
-          theme,
-          `<div class="stage-grid">${Object.entries(tokens.washes[theme])
+          appearance,
+          `<div class="stage-grid">${Object.entries(tokens.washes[appearance])
             .map(([name, value]) => swatch(`wash ${name}`, value))
             .join('')}</div>`
         )
@@ -54,11 +54,11 @@ export const Washes: Story = {
 
 export const TerrainAndSea: Story = {
   render: () =>
-    `${section('Terrain', `<div class="stage-grid">${terrainNames.map((t) => swatch(t, tokens.terrain[t])).join('')}</div>`)}${themes
-      .map((theme) =>
+    `${section('Terrain', `<div class="stage-grid">${terrainNames.map((t) => swatch(t, tokens.terrain[t])).join('')}</div>`)}${appearances
+      .map((appearance) =>
         section(
-          `Sea, ${theme}`,
-          `<div class="stage-grid">${seaNames.map((s) => swatch(s, tokens.sea[theme][s])).join('')}</div>`
+          `Sea, ${appearance}`,
+          `<div class="stage-grid">${seaNames.map((s) => swatch(s, tokens.sea[appearance][s])).join('')}</div>`
         )
       )
       .join('')}`

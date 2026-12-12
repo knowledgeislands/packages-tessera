@@ -117,13 +117,23 @@ describe('<tessera-hexmap> chart', () => {
     expect(map.shadowRoot?.querySelector('.ki-coast')).not.toBeNull()
   })
 
-  test('takes another glyph resolver and the night theme', async () => {
-    const map = await mount<TesseraHexmap>('<tessera-hexmap theme="night"></tessera-hexmap>')
+  test('takes another glyph resolver and the dark appearance', async () => {
+    const map = await mount<TesseraHexmap>('<tessera-hexmap appearance="dark"></tessera-hexmap>')
     map.glyph = (id) => (id === 'port' ? '<circle cx="12" cy="12" r="4"/>' : undefined)
     map.map = arcadia as IslandMap
     await map.updateComplete
     expect(map.shadowRoot?.querySelectorAll('.ki-structure g[transform]')).toHaveLength(1)
-    expect(map.shadowRoot?.querySelector('.ki-paper')?.getAttribute('fill')).toBe(tokens.roles.night.paper)
+    expect(map.shadowRoot?.querySelector('.ki-paper')?.getAttribute('fill')).toBe(tokens.roles.dark.paper)
+  })
+})
+
+describe('appearance attribute', () => {
+  test('the old theme attribute no longer picks the dark chart', async () => {
+    const map = await mount<TesseraHexmap>('<tessera-hexmap theme="night"></tessera-hexmap>')
+    map.map = arcadia as IslandMap
+    await map.updateComplete
+    expect(map.appearance).toBe('light')
+    expect(map.shadowRoot?.querySelector('.ki-paper')?.getAttribute('fill')).toBe(tokens.roles.light.paper)
   })
 })
 

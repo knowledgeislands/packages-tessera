@@ -35,7 +35,7 @@ Both surfaces already share a cartographic palette, but neither shows the world:
 **Observatory today**
 
 - 14 instruments in one shell: Beacon, Trade routes, Roadmap, Sessions, Review queue, Decisions, Knowledge Bases, Documents, Artifacts, Repositories, Activity, MCP servers, Automation, Rig.
-- PDR-KI-OBSERVA-002 is a mature design language: light = printed chart, dark = chart at night; meaning roles (`--accent`, `--ok`, `--warn`, `--bad`) with washes; WCAG floors held by test; 12 Beacon rows at 800 px height; 720 px half-screen width; tables never become cards.
+- PDR-KI-OBSERVA-002 is a mature design language: light = printed chart, dark = the same chart by lantern-light; meaning roles (`--accent`, `--ok`, `--warn`, `--bad`) with washes; WCAG floors held by test; 12 Beacon rows at 800 px height; 720 px half-screen width; tables never become cards.
 - It explicitly puts character in type, colour and metaphor, not ornament or animation. This brief keeps that rule and adds place without breaking density.
 - The Trade routes map is the one spatial instrument; it rendered empty for the estate at 03:27, so the map has no design to inherit yet.
 
@@ -92,7 +92,7 @@ Elevation therefore reads as maturity, as canon already says, and the sea floor 
 | Labels as cartouches on the map | Floating tooltips everywhere |
 | Calm motion: tide shimmer, drifting cloud, lantern flicker (all respect `prefers-reduced-motion`) | Particle effects, auto-playing animation in tools |
 | Diverse, grounded steward figures | Fantasy armour, weapons, monsters, crystals, magic glow, temples; game scores (“map completion 34%”, “96% harmony”), XP or progress bars |
-| Night palette as the same chart by lantern-light | A separate “gamer” dark mode |
+| Dark palette as the same chart by lantern-light | A separate “gamer” dark mode |
 
 ## Design system
 
@@ -108,7 +108,7 @@ One core, two dialects. The core owns values; each surface owns its rendering �
 | Brass | gold `#c8963c` (+ text-gold `#8a5a12` from the Observatory) | Promote the Observatory's derived value to core; the site's gold text on parchment is 2.32:1 today and fails the floor, so the site adopts text-gold |
 | Hazard | rust `#9b2c1c` | Promote from the Observatory |
 | Terrain (new) | `--terrain-forest`, `-meadow`, `-hills`, `-mountain`, `-coast`, `-river`, `-marsh`, `-snow`, `-desert`, `-volcanic`, `-ruins`, `-uncharted` | Flat-render fills; isometric art is painted to match |
-| Night (new) | Dark values from PDR-KI-OBSERVA-002 | Promote to core so the public site gains a night chart too |
+| Dark (new) | Dark values from PDR-KI-OBSERVA-002 | Promote to core so the public site gains a dark appearance too |
 
 **Layer 2 — Semantic roles.** `--paper`, `--ink`, `--muted`, `--rule`, `--boundary`, `--accent`, `--ok`, `--warn`, `--bad` and washes, with the contrast table from PDR-KI-OBSERVA-002 as the floor for both surfaces.
 
@@ -122,7 +122,7 @@ One core, two dialects. The core owns values; each surface owns its rendering �
 | Surfaces | Full-bleed painted maps, parchment panels with deckled hairline frames ([site interface guide](https://github.com/knowledgeislands/apps-knowledgeislands.info/blob/main/docs/guides/developer/site-interface.md#deckled-hairline-frame)) | Flat paper, single rules, washes for status |
 | Iconography | Engraved glyphs (compass, anchor, tower, tome, lantern) | Same glyph set at 16/20 px, line-only |
 | Motion | Calm ambient, scroll reveals | None beyond state change |
-| Theme | Light by default, night chart available | Follows OS; dark is first-class |
+| Appearance | Light by default, dark available | Follows OS (System); dark is first-class |
 
 **Glyph set.** One set of \~40 line glyphs drawn on a 24 px grid with a 1.5 px stroke, covering the canonical symbols (listed in the Field Guide), the eight value icons on the Symbol Library sheet (Library, Governance, Trust, Community, Growth, Exploration, Creation, Sustainability), steward roles and instrument tabs. Used as SVG sprites on both surfaces; replaces emoji on the site.
 
@@ -183,7 +183,7 @@ The four canonical palettes on the basic sheet (Archipelago, Savanna, Natural Co
 
 Condition states are where beauty meets truth: a stale repository's workshop visibly weathers, so the map reports estate health without a chart.
 
-**Art budget.** The full matrix (about 20 structures × 3 variants × 4 conditions × 6 families, plus terrain) is over 1,400 sprites — too much to paint and too heavy to ship. So: condition states are alpha decal overlays (cracks, ivy, moss, a fallen roof piece) under the same light, not full variants; night is a tint layer (the one place a filter is allowed); architectural families apply only to the five hero structures (Capital compound, Library, Council Hall, Port, Lighthouse). Budgets: hero ≤ 400 KB at 1440 px (AVIF), Living Map atlas ≤ 1.5 MB lazy-loaded; the local app uses flat SVG only, with any isometric view drawn in Canvas 2D from the same atlas (no PixiJS, since the app inlines everything into one document).
+**Art budget.** The full matrix (about 20 structures × 3 variants × 4 conditions × 6 families, plus terrain) is over 1,400 sprites — too much to paint and too heavy to ship. So: condition states are alpha decal overlays (cracks, ivy, moss, a fallen roof piece) under the same light, not full variants; dark is a tint layer (the one place a filter is allowed); architectural families apply only to the five hero structures (Capital compound, Library, Council Hall, Port, Lighthouse). Budgets: hero ≤ 400 KB at 1440 px (AVIF), Living Map atlas ≤ 1.5 MB lazy-loaded; the local app uses flat SVG only, with any isometric view drawn in Canvas 2D from the same atlas (no PixiJS, since the app inlines everything into one document).
 
 **Tile sets: one map, several skins.** Because the hex data never changes with the drawing, a tile set is a skin over the same manifest ids (every terrain, structure, condition and Port mode exists in each set). Two sets to start, more later:
 
@@ -192,7 +192,7 @@ Condition states are where beauty meets truth: a stale repository's workshop vis
 | **Modern** | Clean engraved linework, flat fills from the tokens, crisp at any size; the style of the Hex tile kit board | The local app, docs, diagrams, print, small sizes, the flat twin of everything |
 | **Ancient** | Painted, dusk-lit atlas art: layered terrain, lamp-lit settlements, cloud banks; the style of the mood boards | The public hero, the Living Map, Arcadia, posters |
 
-The canon's four palettes (Archipelago, Savanna, Natural Colours, Glass and Stone) apply within a set, so an island chooses a set and a palette as part of its local character. A viewer can switch sets on the Living Map; the local app defaults to Modern. Adding a set later (say, a blueprint or a night-only set) is only new art against the same manifest.
+The canon's four palettes (Archipelago, Savanna, Natural Colours, Glass and Stone) apply within a set, so an island chooses a set and a palette as part of its local character. A viewer can switch sets on the Living Map; the local app defaults to Modern. Adding a set later (say, a blueprint or a dark-only set) is only new art against the same manifest.
 
 **Three art directions, from Kit's favourite references.**
 
@@ -274,12 +274,12 @@ The world enters the Observatory as one new instrument and a set of small marks,
 - The chart is the Map of Known Lands: the Knowledge Islands Realm, its territories as archipelagos in mostly contiguous sea regions (an island may sit apart from its territory, as an exclave), and islands within them. “Estate” stays a local word for the places you visit often; the display term is realm.
 - Condition state comes from evidence freshness; Beacon signals appear on the structure they concern: a gold lantern for attention, a reef in rust for blocking.
 - Trade routes draw as sea lanes from the existing Trade routes data; dashed while awaiting reciprocity, as today.
-- Renders as flat SVG by default (fast, crisp, theme-aware); an isometric view is a toggle. Selecting an island applies the shell's filter (a filter, not a scope) for that repository, so it holds across instruments.
+- Renders as flat SVG by default (fast, crisp, appearance-aware); an isometric view is a toggle. Selecting an island applies the shell's filter (a filter, not a scope) for that repository, so it holds across instruments.
 - Layout is deterministic: hex positions are stored, so a repository stays where the operator learnt it was.
 
 **2. Small marks in the shell.** A compass glyph and wordmark in the header; one line glyph per instrument tab (lighthouse for Beacon, sea lane for Trade routes, council hall for Decisions, library for Knowledge Bases, forge for Repositories, bridge for MCP servers, engine house for Automation and Rig, port for Review queue, streams for Roadmap, vessel for Sessions, scroll for Documents, workbench for Artifacts, tide gauge for Activity; the Observatory is the app's own mark); the structure glyph in the subject column of the Beacon. All sized to the existing row height, so the density model is unchanged. Glyphs on tabs change a decided element (PDR-002: tabs are text), so the Observatory's next decision record updates the tab-width model in the same change (it became PDR-KI-OBSERVA-008, since 007 was taken); map labels in the app stay monospace, and cartouches are for the site.
 
-**3. Night is the reference rendering.** Dark stays first-class: navy paper with lantern-gold attention reads as the chart at night, which is where an operator beside an editor usually is.
+**3. Dark is the reference rendering.** Dark stays first-class: navy paper with lantern-gold attention reads as the chart by lantern-light, which is where an operator beside an editor usually is.
 
 **4. Governance of the change.** Record it in an Observatory decision record of its own (the chart is not yet recorded; PDR-KI-OBSERVA-008 records the tokens and glyphs, and 007 was taken), refresh the vendored tokens from the shared kit with a new digest, add the map container to the no-horizontal-scroll test, and add a density check that the shell glyphs cost zero rows.
 
@@ -310,13 +310,13 @@ Four pieces of tooling make the world repeatable: a token build, a glyph sprite,
 | **Glyph sprite** | SVG sources on a 24 px grid → SVGO → one sprite + typed name union | `ki-design` | Site, Observatory |
 | **Hex map engine** — `tessera-hexmap` | Axial/cube maths, layout, neighbour masks for auto-tiling, pathing for routes; a `IslandMap` JSON model; two renderers: flat SVG and isometric Canvas (PixiJS if needed) | `ki-design` | Living Map, Arcadia page, Known Lands chart |
 | **Tile atlas** | Sliced PNG/AVIF tiles packed into atlases, with a manifest of anchor, footprint, variants and condition states per asset | `ki-design`, built from sources in `ki-principal/Pillars/Aesthetics` | Isometric renderer |
-| **Cartographer** (workbench) | A local page to paint terrain, place structures, preview condition states and night mode, and export `IslandMap` JSON | A standalone local dev page (authoring writes map data, so it is neither a read-only Instrument nor a Bridge aspect; the local app only reads the result) in `ki-design` | Whoever draws maps — you, or an agent |
+| **Cartographer** (workbench) | A local page to paint terrain, place structures, preview condition states and the dark appearance, and export `IslandMap` JSON | A standalone local dev page (authoring writes map data, so it is neither a read-only Instrument nor a Bridge aspect; the local app only reads the result) in `ki-design` | Whoever draws maps — you, or an agent |
 
 **Component layer — Web Components, built with Lit.** Components are framework-neutral standard Custom Elements, so the static site and the framework-free Observatory consume the same thing as plain HTML. Rendering never depends on the component:
 
 | Layer | Package | What it is | Site (Eleventy, static) | Observatory (app) |
 | --- | --- | --- | --- | --- |
-| 1 | `tessera-tokens` | CSS custom properties from DTCG JSON; they pierce Shadow DOM, so light and night theming reach inside every component | Tailwind `@theme` + `:root` vars | Vendored module + digest (PDR-KI-OBSERVA-002) |
+| 1 | `tessera-tokens` | CSS custom properties from DTCG JSON; they pierce Shadow DOM, so light and dark theming reach inside every component | Tailwind `@theme` + `:root` vars | Vendored module + digest (PDR-KI-OBSERVA-002) |
 | 2 | `tessera-hexmap` | Pure TypeScript: geometry, layout, data in → SVG string out; no DOM, no Lit | Called at build time; maps ship as static SVG | Called server- or client-side |
 | 3 | `tessera` | Thin Lit wrappers adding interaction: `<tessera-hexmap>`, `<tessera-glyph>`, `<ki-cartouche>`, `<ki-status-chip>`, `<ki-journey>` | Server-rendered via `@lit-labs/eleventy-plugin-lit` with Declarative Shadow DOM; works without JS, enhances where it loads | Used directly. This is shared rendering, which PDR-KI-OBSERVA-002 rules out (“shared values, never shared rendering”), so a later Observatory decision record, not yet written, explicitly supersedes that sentence for these elements only; each exports its stylesheet as a string so the density, contrast and scale tests read it, and packages are pinned by exact version and lockfile integrity, inlined into the single document |
 
@@ -385,7 +385,7 @@ The Observatory ships value before the tile kit, the website or any painted art 
 | 3 | **Known Lands chart v0 (flat SVG)** | See the whole estate at a glance: territories as islands, repos as structures, health as condition, Beacon signals as lanterns and reefs | Repository, Beacon and Trade-route evidence | First use of `hexmap` and the structure glyphs; no art needed |
 | 4 | **Who is working** | See which people and agent runs are touching which repos and records | Sessions instrument, Automation, Activity | A steward-role column and markers, shared across instruments |
 | 5 | **Extensions switchboard** | Turn core and island live artifacts on or off per scope | Artifacts host (`KI-OBSERVA-INT-002`) | Makes “Extend” visible; registry for later extensions |
-| 6 | **Tokens and glyphs from `ki-design` v0** | The app looks like Knowledge Islands, in light and night | PDR-KI-OBSERVA-002 digest vendoring | First consumer of the shared kit |
+| 6 | **Tokens and glyphs from `ki-design` v0** | The app looks like Knowledge Islands, in light and dark | PDR-KI-OBSERVA-002 digest vendoring | First consumer of the shared kit |
 
 Slices 1 and 2 need no design decisions still open; 3 and 6 need only the grid and kit-home decisions already taken (Gate A is effectively passed). Each slice goes through the Observatory's own roadmap as a `KI-OBSERVA` work item. Slice 1 is Observatory roadmap rather than design; slice 3 is Phase 1's exit test.
 
@@ -407,7 +407,7 @@ Phases 2 and 3 can run in parallel once Gate B passes; no dates are set until Ga
 **Still open**
 
 - [ ] **Display face:** keep Playfair Display, or move to an engraved serif (Cormorant or EB Garamond) for cartouches and headlines?
-- [ ] **Night chart on the public site:** a theme toggle, or follow the OS only?
+- [ ] **Dark appearance on the public site:** an appearance toggle, or follow the OS only? (decided: GDR-KI-DESIGN-025)
 - [ ] **Arcadia page from live data:** publish the territory roster and freshness at build time, or keep it illustrative?
 - [ ] **Engine house:** right name and symbol for operational systems, now that Port means entry?
 - [ ] **Further references:** the extra isometric building images — into `Pillars/Aesthetics/Isometric Tiles`.

@@ -29,7 +29,7 @@ This file is the entry point. It holds the essence, the principles, the world in
 
 **What it is.** Knowledge Islands is a conceptual model for organising knowledge as a natural, evolving system. An **island** is a discrete, self-contained body of knowledge with boundaries and internal geography: in practice, a repository. Islands are governed together in **territories**, drawn as archipelagos, and all of them lie within the **Knowledge Islands Realm**. At the heart of each island is its **Capital**, the civic heart, holding the Library (canonical knowledge) and the Council Hall (governance). Knowledge Islands Principal, the island called **Arcadia**, is the Knowledge Island of Knowledge Islands: the legendary origin that holds the canonical model every other island derives its baseline from.
 
-**Brand posture: calm intelligent infrastructure.** A navigable ecology of meaning, not a software product or a database. A modern atlas with environmental harmony in the manner of hand-painted animation backgrounds, and the gravity of the ancient library of Alexandria. Moss, slate, sea-glass and brass; soft daylight on warm paper; lantern-light at night. Settlements look grown rather than placed.
+**Brand posture: calm intelligent infrastructure.** A navigable ecology of meaning, not a software product or a database. A modern atlas with environmental harmony in the manner of hand-painted animation backgrounds, and the gravity of the ancient library of Alexandria. Moss, slate, sea-glass and brass; soft daylight on warm paper; lantern-light in the dark appearance. Settlements look grown rather than placed.
 
 **The six canon principles** (use these exact words, in this order):
 
@@ -51,7 +51,7 @@ This file is the entry point. It holds the essence, the principles, the world in
 - **Non-combative.** The symbol language never fortifies: no citadels, keeps, battlements or fortified towers, and no walls around the Capital. The Capital is a civic square, never a fortress. The Lighthouse keeps its tall form because it guides, not guards. Civic towers (a clock tower, a cloister tower) may stand as architecture, never fortified and never on the Capital ([GDR-KI-DESIGN-008](docs/decisions/GDR-KI-DESIGN-008-the-capital-and-the-non-combative-principle.md), [GDR-KI-DESIGN-021](docs/decisions/GDR-KI-DESIGN-021-civic-towers-in-the-architectural-families.md)).
 - **The painting is the legend; the chart is the map.** The painted Arcadia leads, as the home and `/arcadia/` hero. The engraved Modern chart follows it: on the site below the painting, in diagrams and in the local app ([GDR-KI-DESIGN-014](docs/decisions/GDR-KI-DESIGN-014-the-painting-as-the-home-hero.md)). Ancient is the only isometric tile set; the engraved treatment stays for flat top-down charts ([GDR-KI-DESIGN-038](docs/decisions/GDR-KI-DESIGN-038-ancient-is-the-only-isometric-tile-set-the-flat-chart-keeps-its-engraved-treatment.md)).
 - **Hex for logic, isometric for life.** The hex grid is the truth; the isometric painting is how that truth is shown. Every tile is data first and scenery second ([GDR-KI-DESIGN-003](docs/decisions/GDR-KI-DESIGN-003-hex-grid-geometry.md)).
-- **Night is the reference rendering.** Judge night first, then light. Night is the same chart by lantern-light, not a separate theme ([GDR-KI-DESIGN-010](docs/decisions/GDR-KI-DESIGN-010-night-as-the-reference-rendering.md)).
+- **Dark is the reference rendering.** Judge dark first, then light. Dark is the same chart by lantern-light, not a separate theme: a theme is the palette only, and dark is an appearance of it ([GDR-KI-DESIGN-010](docs/decisions/GDR-KI-DESIGN-010-night-as-the-reference-rendering.md)).
 - **Beauty meets truth.** Condition comes from evidence: a stale repository's workshop visibly weathers, so the map reports health without a chart. Condition is never a score.
 - **70 % infographic clarity, 30 % illustrative warmth.** The home hero is the one place the painting leads; the local app is all clarity.
 - **AI is infrastructure.** Show AI work as the things it moves and tends: vessels, lanterns, a turning waterwheel, an airship at its mast. Never a humanoid.
@@ -72,7 +72,7 @@ The full world is in [world.md](docs/spec/world.md); every symbol is in [meaning
 
 1. **Meaning is canon.** It changes in `ki-principal` first, through its Enactment Process; this repository follows ([governance](docs/spec/governance.md)).
 2. **Tokens only.** Every colour, space and radius is a token. Never pure black (`#000`) or pure white (`#fff`).
-3. **Contrast floors** in light and night: text at least 4.5:1 on its paper and its wash, even for large display text; control boundaries at least 3:1. Brass text on parchment is text gold, never gold.
+3. **Contrast floors** in light and dark: text at least 4.5:1 on its paper and its wash, even for large display text; control boundaries at least 3:1. Brass text on parchment is text gold, never gold.
 4. **Colour is never the only carrier.** Every status has a word, every terrain a pattern, every signal a shape.
 5. **One brass call to action per view.** Gold elsewhere means attention.
 6. **No horizontal page scroll**, ever. **Tables never become cards**: columns drop and cells wrap.

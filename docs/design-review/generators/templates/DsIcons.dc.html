@@ -46,7 +46,7 @@
       <div style="display:flex;align-items:center;gap:8px">
         <span style="font-size:12px;font-weight:600;color:#4a5568;letter-spacing:0.04em">Paper</span>
         <div style="display:flex;border:1px solid #d4c9b4;border-radius:6px;overflow:hidden">
-          <sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+          <sc-for list="{{appearances}}" as="t" hint-placeholder-count="2">
             <button type="button" aria-pressed="{{t.pressed}}" onClick="{{ t.pick }}" style="{{t.style}}">{{t.label}}</button>
           </sc-for>
         </div>
@@ -163,10 +163,10 @@ class Component extends DCLogic {
     const names = Object.keys(D);
     const q = (s.q || '').trim().toLowerCase();
     const size = s.size || 24;
-    const night = s.theme === 'night';
+    const dark = s.appearance === 'dark';
     const grp = s.group || 'All';
     const sel = D[s.sel] ? s.sel : 'capital';
-    const ink = night ? '#f5efe0' : '#1a2030';
+    const ink = dark ? '#f5efe0' : '#1a2030';
 
     const match = n => {
       const d = D[n];
@@ -179,14 +179,14 @@ class Component extends DCLogic {
 
     const tiles = list.map(n => {
       const on = n === sel;
-      const bg = night ? (on ? '#1b3a5c' : '#132c4d') : (on ? '#f1e8d3' : '#fffaf0');
-      const bd = on ? '#c8963c' : (night ? '#24476e' : '#e8e0d0');
+      const bg = dark ? (on ? '#1b3a5c' : '#132c4d') : (on ? '#f1e8d3' : '#fffaf0');
+      const bd = on ? '#c8963c' : (dark ? '#24476e' : '#e8e0d0');
       return {
         n: n, px: size, src: this.uri(D[n].svg, ink),
         pressed: on ? 'true' : 'false',
         pick: () => this.setState({ sel: n }),
         style: 'display:flex;flex-direction:column;align-items:stretch;gap:2px;box-sizing:border-box;padding:6px 4px 5px;min-width:0;cursor:pointer;border-radius:6px;background:' + bg + ';border:1px solid ' + bd + ';',
-        labelStyle: 'font:10px/1.2 Inter,sans-serif;text-align:center;color:' + (night ? '#c7d2e0' : '#4a5568') + ';'
+        labelStyle: 'font:10px/1.2 Inter,sans-serif;text-align:center;color:' + (dark ? '#c7d2e0' : '#4a5568') + ';'
       };
     });
 
@@ -201,9 +201,9 @@ class Component extends DCLogic {
     });
 
     const sizes = [16, 20, 24, 48].map(z => ({ label: z + ' px', pressed: z === size ? 'true' : 'false', pick: () => this.setState({ size: z }), style: this.seg(z === size) }));
-    const themes = [['light', 'Light'], ['night', 'Night']].map(t => {
-      const on = (t[0] === 'night') === night;
-      return { label: t[1], pressed: on ? 'true' : 'false', pick: () => this.setState({ theme: t[0] }), style: this.seg(on) };
+    const appearances = [['light', 'Light'], ['dark', 'Dark']].map(t => {
+      const on = (t[0] === 'dark') === dark;
+      return { label: t[1], pressed: on ? 'true' : 'false', pick: () => this.setState({ appearance: t[0] }), style: this.seg(on) };
     });
 
     const rules = this.ruleList();
@@ -215,8 +215,8 @@ class Component extends DCLogic {
     const det = {
       n: sel, g: d.g, st: dc.label, chip: dc.style, sc: d.sc, d: d.d,
       src: this.uri(d.svg, ink),
-      gridInk: night ? '#9fbbd8' : '#4a5568',
-      stage: 'position:relative;width:144px;height:144px;flex:none;border-radius:6px;overflow:hidden;background:' + (night ? '#0f2440' : '#f5efe0') + ';border:1px solid ' + (night ? '#24476e' : '#d4c9b4') + ';',
+      gridInk: dark ? '#9fbbd8' : '#4a5568',
+      stage: 'position:relative;width:144px;height:144px;flex:none;border-radius:6px;overflow:hidden;background:' + (dark ? '#0f2440' : '#f5efe0') + ';border:1px solid ' + (dark ? '#24476e' : '#d4c9b4') + ';',
       opt: [16, 20, 24].map(p => ({ px: p, src: this.uri(d.svg, '#1a2030') })),
       mean: d.mean.map(m => { const c = this.chip(m.st); return { n: m.n, m: m.m, st: c.label, chip: c.style, note: m.note }; }),
       noMeanStyle: d.mean.length ? 'display:none' : 'font-size:12.5px;line-height:1.4;color:#4a5568',
@@ -227,10 +227,10 @@ class Component extends DCLogic {
       q: s.q || '',
       onSearch: (e) => this.setState({ q: e.target.value }),
       foot: this.foot(),
-      sizes: sizes, themes: themes, groups: groups, rules: rules, tiles: tiles, det: det,
+      sizes: sizes, appearances: appearances, groups: groups, rules: rules, tiles: tiles, det: det,
       shown: list.length + ' of ' + names.length + ' shown',
-      gridPanel: 'flex:1;min-width:0;box-sizing:border-box;border-radius:8px;padding:14px;overflow:hidden;background:' + (night ? '#0f2440' : '#f5efe0') + ';border:1px solid ' + (night ? '#0f2440' : '#d4c9b4') + ';',
-      emptyStyle: list.length ? 'display:none' : 'padding:40px;text-align:center;font-size:14px;color:' + (night ? '#c7d2e0' : '#4a5568')
+      gridPanel: 'flex:1;min-width:0;box-sizing:border-box;border-radius:8px;padding:14px;overflow:hidden;background:' + (dark ? '#0f2440' : '#f5efe0') + ';border:1px solid ' + (dark ? '#0f2440' : '#d4c9b4') + ';',
+      emptyStyle: list.length ? 'display:none' : 'padding:40px;text-align:center;font-size:14px;color:' + (dark ? '#c7d2e0' : '#4a5568')
     };
   }
 }

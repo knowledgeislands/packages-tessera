@@ -1,5 +1,5 @@
 // The preview: Tessera's token CSS, both elements defined, the manifest that gives each element its controls and
-// docs, and a Theme toolbar that sets the light chart or the chart at night. The sidebar follows the atomic levels of
+// docs, and an Appearance toolbar that sets the light or the dark appearance. The sidebar follows the atomic levels of
 // docs/spec/components.md.
 
 import 'tessera-tokens/tokens.css'
@@ -8,20 +8,24 @@ import 'tessera'
 import type { Decorator, Preview } from '@storybook/web-components-vite'
 import { setCustomElementsManifest } from '@storybook/web-components-vite'
 import manifest from 'tessera/custom-elements.json'
+import { fixedAppearance } from 'tessera-tokens'
 
 setCustomElementsManifest(manifest)
 
-/** Sets `data-theme` on the preview's page, as a site's theme switch would; empty follows the system. */
-const withTheme: Decorator = (story, context) => {
-  const theme = String(context.globals['theme'] ?? '')
-  if (theme) document.documentElement.dataset['theme'] = theme
-  else delete document.documentElement.dataset['theme']
+/**
+ * Sets `data-appearance` on the preview's page, as a site's appearance switch would; empty follows the system. A
+ * palette that supports one appearance fixes it (`fixedAppearance`), whatever the toolbar says.
+ */
+const withAppearance: Decorator = (story, context) => {
+  const appearance = fixedAppearance() ?? String(context.globals['appearance'] ?? '')
+  if (appearance) document.documentElement.dataset['appearance'] = appearance
+  else delete document.documentElement.dataset['appearance']
   return story()
 }
 
 const preview: Preview = {
   tags: ['autodocs'],
-  decorators: [withTheme],
+  decorators: [withAppearance],
   parameters: {
     layout: 'padded',
     controls: { expanded: true, sort: 'requiredFirst' },
@@ -30,21 +34,21 @@ const preview: Preview = {
     }
   },
   globalTypes: {
-    theme: {
-      description: 'The light chart or the chart at night',
+    appearance: {
+      description: 'The light or the dark appearance',
       toolbar: {
-        title: 'Theme',
+        title: 'Appearance',
         icon: 'mirror',
         items: [
           { value: '', title: 'System' },
           { value: 'light', title: 'Light' },
-          { value: 'night', title: 'Night' }
+          { value: 'dark', title: 'Dark' }
         ],
         dynamicTitle: true
       }
     }
   },
-  initialGlobals: { theme: '' }
+  initialGlobals: { appearance: '' }
 }
 
 export default preview

@@ -9,6 +9,8 @@ ki-decision-type-url: https://knowledgeislands.info/specifications/decision-reco
 
 # GDR-KI-DESIGN-010: Night as the reference rendering
 
+> **Naming note (12 December 2026).** This record is kept as written. The setting is now called **appearance** (`light`, `dark`, `system`), set with `data-appearance`, and the token role `night` is `dark` (CHOICE-APPEARANCE a). Read "night", "day" and `data-theme` below as dark, light and `data-appearance`.
+
 ## Context
 
 The palette has two papers: parchment by day and navy by night. Designs need one rendering to judge first. An operator beside an editor usually works with a dark screen, and the design brief kept dark first-class: navy paper with lantern-gold attention reads as the chart at night.

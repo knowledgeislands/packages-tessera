@@ -23,7 +23,7 @@ import {
 import type { KiSymbol } from '../../../packages/tessera-symbols/src/types.ts'
 import { requiredInventory, tileGeometry, tileKinds } from '../../../packages/tessera-tiles/src/contract.ts'
 import { contrastRatio } from '../../../packages/tessera-tokens/src/contrast.ts'
-import { nightTerrain, resolveValue, terrainNames, tokenDocument } from '../../../packages/tessera-tokens/src/tokens.ts'
+import { darkTerrain, resolveValue, terrainNames, tokenDocument } from '../../../packages/tessera-tokens/src/tokens.ts'
 
 const root = resolve(import.meta.dir, '../../..')
 const templateDir = join(import.meta.dir, 'templates')
@@ -179,7 +179,7 @@ const stack = (path: string): string => {
   return value.map((name: string) => (/\s/.test(name) ? `'${name}'` : name)).join(', ')
 }
 
-const night = nightTerrain()
+const dark = darkTerrain()
 
 export interface Decision {
   readonly id: string
@@ -660,7 +660,7 @@ const boards: readonly Board[] = [
     height: 1100,
     data: meaningData
   },
-  { file: 'DsColour.dc.html', n: 3, title: 'Colour — day and night', refs: 'colour.md', height: 1100 },
+  { file: 'DsColour.dc.html', n: 3, title: 'Colour — light and dark', refs: 'colour.md', height: 1100 },
   {
     file: 'DsType.dc.html',
     n: 4,
@@ -768,8 +768,8 @@ function render(board: Board, template: string): string {
         return token(arg)
       case 'stack':
         return stack(arg)
-      case 'night':
-        return need(night[arg as keyof typeof night], `night terrain "${arg}"`)
+      case 'dark':
+        return need(dark[arg as keyof typeof dark], `dark terrain "${arg}"`)
       case 'ratio': {
         const [a, b] = arg.split(',')
         return contrastRatio(token(need(a, 'ratio colour')), token(need(b, 'ratio colour'))).toFixed(2)

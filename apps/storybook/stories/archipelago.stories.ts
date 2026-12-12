@@ -4,7 +4,7 @@ import territory from 'tessera-hexmap/examples/arcadia-territory.archipelago.jso
 import { iconBodies, isIconName } from 'tessera-icons'
 
 interface ArchipelagoArgs {
-  theme: 'day' | 'night' | 'auto'
+  appearance: 'light' | 'dark' | 'system'
   spacing: number
   aspect: number
 }
@@ -13,9 +13,9 @@ const glyph: GlyphResolver = (id) => (isIconName(id) ? iconBodies[id] : undefine
 
 const meta: Meta<ArchipelagoArgs> = {
   title: 'Organisms/Archipelago',
-  args: { theme: 'day', spacing: 4, aspect: 1 },
+  args: { appearance: 'light', spacing: 4, aspect: 1 },
   argTypes: {
-    theme: { control: 'inline-radio', options: ['day', 'night', 'auto'] },
+    appearance: { control: 'inline-radio', options: ['light', 'dark', 'system'] },
     spacing: { control: { type: 'range', min: 3, max: 8, step: 1 } },
     aspect: { control: { type: 'range', min: 0.5, max: 2, step: 0.1 } }
   },
@@ -27,8 +27,8 @@ const meta: Meta<ArchipelagoArgs> = {
       }
     }
   },
-  render: ({ theme, spacing, aspect }) =>
-    renderArchipelagoSvg(territory as unknown as Archipelago, { theme, spacing, aspect, glyph })
+  render: ({ appearance, spacing, aspect }) =>
+    renderArchipelagoSvg(territory as unknown as Archipelago, { appearance, spacing, aspect, glyph })
 }
 export default meta
 

@@ -7,7 +7,7 @@ import arcadia from 'tessera-hexmap/examples/arcadia.islandmap.json'
 
 interface HexmapArgs {
   size: number
-  theme: 'day' | 'night'
+  appearance: 'light' | 'dark'
 }
 
 const logSelect = action('tessera-select')
@@ -15,8 +15,8 @@ const logSelect = action('tessera-select')
 const meta: Meta<HexmapArgs> = {
   title: 'Organisms/Hex map',
   component: 'tessera-hexmap',
-  args: { size: 28, theme: 'day' },
-  argTypes: { theme: { control: 'inline-radio', options: ['day', 'night'] } },
+  args: { size: 28, appearance: 'light' },
+  argTypes: { appearance: { control: 'inline-radio', options: ['light', 'dark'] } },
   parameters: {
     docs: {
       description: {
@@ -25,11 +25,11 @@ const meta: Meta<HexmapArgs> = {
       }
     }
   },
-  render: ({ size, theme }) =>
+  render: ({ size, appearance }) =>
     html`<tessera-hexmap
       .map=${arcadia as unknown as IslandMap}
       size=${size}
-      theme=${theme}
+      appearance=${appearance}
       @tessera-select=${(event: CustomEvent<TesseraSelectDetail>) => logSelect(event.detail)}
     ></tessera-hexmap>`
 }
@@ -38,8 +38,8 @@ type Story = StoryObj<HexmapArgs>
 
 export const Arcadia: Story = {}
 
-export const ArcadiaAtNight: Story = {
-  name: 'Arcadia at night',
-  args: { theme: 'night' },
-  globals: { theme: 'night' }
+export const ArcadiaDark: Story = {
+  name: 'Arcadia, dark appearance',
+  args: { appearance: 'dark' },
+  globals: { appearance: 'dark' }
 }

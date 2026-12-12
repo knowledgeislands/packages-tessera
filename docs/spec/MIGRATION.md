@@ -30,7 +30,7 @@ On 18 October 2026 the single-file DESIGN.md (about 17,400 words, sections 1–1
 | 5.3 Washes | Values: `color.wash`. Rule: [colour.md](colour.md#washes) |
 | 5.4 Rule vs boundary | [colour.md](colour.md#rule-and-boundary) |
 | 5.5 Sea fills | Values: `color.sea`. Use: [colour.md](colour.md#sea-fills-maps) |
-| 5.6 Terrain palette | Values: `color.terrain`; night: `nightTerrain()`; patterns: `packages/tessera-hexmap/src/patterns.ts`. Rules and fog: [colour.md](colour.md#terrain-fills-flat) |
+| 5.6 Terrain palette | Values: `color.terrain`; dark: `darkTerrain()`; patterns: `packages/tessera-hexmap/src/patterns.ts`. Rules and fog: [colour.md](colour.md#terrain-fills-flat) |
 | 5.7 Per-island palettes | [colour.md](colour.md#per-island-palettes) (not yet tokens) |
 | 5.8 Usage rules | [colour.md](colour.md#usage-rules); summary in [DESIGN.md](../../DESIGN.md#hard-rules) |
 | 6.1 Two dialects | [typography.md](typography.md#two-dialects); [GDR-KI-DESIGN-006](../decisions/GDR-KI-DESIGN-006-fonts-per-dialect.md) |
@@ -91,8 +91,8 @@ Data won, except where noted.
 
 | Item | Old DESIGN.md | Data | Now |
 | --- | --- | --- | --- |
-| Night terrain fills | A column of hand-written night values | `nightTerrain()`: each day fill mixed 45 % into navy | The formula; the column is gone |
-| Terrain ocean | `--terrain-ocean` = `--sea` | `color.terrain.ocean` = `#2f5878`; the flat renderer paints ocean in the theme's `sea` | Both stated: flat ocean is `sea`, `#2f5878` is the Modern isometric water. Renamed `color.tile.water`, with `color.terrain.ocean` as its alias ([GDR-KI-DESIGN-023](../decisions/GDR-KI-DESIGN-023-token-additions-and-the-isometric-water-token-tokens-0-2-0.md)) |
+| Dark terrain fills | A column of hand-written dark values | `darkTerrain()`: each light fill mixed 45 % into navy | The formula; the column is gone |
+| Terrain ocean | `--terrain-ocean` = `--sea` | `color.terrain.ocean` = `#2f5878`; the flat renderer paints ocean in the appearance's `sea` | Both stated: flat ocean is `sea`, `#2f5878` is the Modern isometric water. Renamed `color.tile.water`, with `color.terrain.ocean` as its alias ([GDR-KI-DESIGN-023](../decisions/GDR-KI-DESIGN-023-token-additions-and-the-isometric-water-token-tokens-0-2-0.md)) |
 | Spacing names | `--space-0` to `--space-10` | `--space-2` to `--space-64`, named by pixels | Pixel names. `space-0` dropped; the 96 px hero step is `space-96` ([GDR-KI-DESIGN-023](../decisions/GDR-KI-DESIGN-023-token-additions-and-the-isometric-water-token-tokens-0-2-0.md)) |
 | Radius round | `--radius-round` (999) | Not a token | `radius-round` ([GDR-KI-DESIGN-023](../decisions/GDR-KI-DESIGN-023-token-additions-and-the-isometric-water-token-tokens-0-2-0.md)) |
 | Fog colour | `--fog` | Not a token | `color.fog` ([GDR-KI-DESIGN-023](../decisions/GDR-KI-DESIGN-023-token-additions-and-the-isometric-water-token-tokens-0-2-0.md)) |
@@ -109,7 +109,7 @@ Data won, except where noted.
 | Footprints | Council Hall and Workshop pairs; Library, Port and ancient forest with options | Modern: all single except Port (pair) and Capital (flower); contract fixes only the Capital | Footprints are per set, apart from the Capital ([GDR-KI-DESIGN-022](../decisions/GDR-KI-DESIGN-022-tile-loops-follow-the-animation-standard-footprints-are-each-set-s-choice.md)) |
 | Manifest fields | `flat`, `family`, `palette`, `fps`, `edge`, anchor as hex + px | The contract's `TileEntry` | The contract; the extra fields are listed as proposed |
 | Loop lengths | Lighthouse 24, mill 12 (as the animation standard) | Manifest: lighthouse 12, mill 16 | The manifest now says 24 and 12 ([GDR-KI-DESIGN-022](../decisions/GDR-KI-DESIGN-022-tile-loops-follow-the-animation-standard-footprints-are-each-set-s-choice.md)) |
-| `<tessera-hexmap>` interface | Attributes `renderer`, `tileset`, `layers`, `window`, `static`; event `ki-hex-select` | v0: `.map`, `src`, `size`, `.selected`, `theme`; event `tessera-select` | v0 from the README; the rest listed as proposed |
+| `<tessera-hexmap>` interface | Attributes `renderer`, `tileset`, `layers`, `window`, `static`; event `ki-hex-select` | v0: `.map`, `src`, `size`, `.selected`, `appearance`; event `tessera-select` | v0 from the README; the rest listed as proposed |
 | IslandMap model | Territories, islands, cells, structures, workers | v0: id, name, hexes, routes, labels | v0 from `model.ts`; the fuller model kept as proposed |
 | Map keyboard | Home, Escape and Shift-selection | v0: arrows along neighbours, Enter, Space, click | Both stated; the missing keys noted as not yet built |
 | Home hero | Cartographic hero (painting) | Live site: the painting, then the chart | Recorded as [GDR-KI-DESIGN-014](../decisions/GDR-KI-DESIGN-014-the-painting-as-the-home-hero.md) |

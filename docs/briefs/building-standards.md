@@ -28,7 +28,7 @@ Every tile in every tile set follows these rules, so tiles from different sets, 
 
 - Every structure has 4 condition states: **thriving · quiet · weathered · ruined**. Terrain and the five hero structures have 3 variants; other structures have 1. Condition reports evidence freshness: a stale repository visibly weathers.
 - States are decal overlays (ivy, cracks, moss, a fallen roof piece) painted under the same light, not separate full drawings; thriving adds smoke and lit windows, quiet removes them.
-- Night is a tint layer over the same art (the one place a filter is allowed).
+- Dark is a tint layer over the same art (the one place a filter is allowed).
 - Every structure has a flat SVG twin for UI, print and small sizes.
 
 ## Architectural families

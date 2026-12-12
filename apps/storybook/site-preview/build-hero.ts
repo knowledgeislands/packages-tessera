@@ -54,7 +54,7 @@ const C = {
   sandstone: core('sandstone'),
   forest: core('forest'),
   moss: core('moss'),
-  muted: '#a9b4c4' // night muted (docs/spec/colour.md)
+  muted: '#a9b4c4' // dark muted (docs/spec/colour.md)
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -111,8 +111,8 @@ const elevationOf: Record<string, number> = {
 export interface IsoOptions {
   /** Tile width in px; geometry scales from the 256 reference. */
   w?: number
-  /** Sea colours and theme for the frame. */
-  theme?: 'night' | 'day'
+  /** Sea colours and appearance for the frame. */
+  appearance?: 'dark' | 'light'
   glyphs?: boolean
   lamps?: boolean
   routes?: boolean
@@ -173,17 +173,17 @@ const structureGlyph: Record<string, IconName> = {
 export function renderIso(map: IslandMap, opts: IsoOptions = {}): string {
   const w = opts.w ?? 88
   const k = w / iso.width
-  const night = (opts.theme ?? 'night') === 'night'
+  const dark = (opts.appearance ?? 'dark') === 'dark'
   const id = opts.id ?? 'arc'
   const lift = 13 * (w / 88) // px per elevation level: 13 px at w = 88
   const plinth = 48 * k
   const top = (iso.height * k) / 2
   const shoulder = top - iso.shoulder * k
 
-  const sea = night ? C.navy : '#d6e3e1'
-  const seaShallow = night ? '#17345a' : '#e4ece4'
-  const seaLine = night ? C.parchment : C.ocean
-  const outline = mix(C.ink, night ? C.navy : C.ink, 0.3)
+  const sea = dark ? C.navy : '#d6e3e1'
+  const seaShallow = dark ? '#17345a' : '#e4ece4'
+  const seaLine = dark ? C.parchment : C.ocean
+  const outline = mix(C.ink, dark ? C.navy : C.ink, 0.3)
 
   const byKey = new Map(map.hexes.map((h) => [hexKey(h), h]))
   const isLand = (h: Axial): boolean => {
@@ -237,8 +237,8 @@ export function renderIso(map: IslandMap, opts: IsoOptions = {}): string {
   out.push('<defs>')
   for (const name of used) out.push(`<symbol id="${id}-g-${name}" viewBox="0 0 24 24">${iconBodies[name]}</symbol>`)
   out.push(
-    `<radialGradient id="${id}-moon" cx="0.42" cy="0.4" r="0.62"><stop offset="0" stop-color="${night ? C.ocean : '#e4ece4'}" stop-opacity="${night ? 0.95 : 1}"/><stop offset="1" stop-color="${sea}" stop-opacity="0"/></radialGradient>`,
-    `<radialGradient id="${id}-fog" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="${night ? '#657384' : '#cfd3d6'}" stop-opacity="0.32"/><stop offset="1" stop-color="${night ? '#657384' : '#cfd3d6'}" stop-opacity="0"/></radialGradient>`
+    `<radialGradient id="${id}-moon" cx="0.42" cy="0.4" r="0.62"><stop offset="0" stop-color="${dark ? C.ocean : '#e4ece4'}" stop-opacity="${dark ? 0.95 : 1}"/><stop offset="1" stop-color="${sea}" stop-opacity="0"/></radialGradient>`,
+    `<radialGradient id="${id}-fog" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="${dark ? '#657384' : '#cfd3d6'}" stop-opacity="0.32"/><stop offset="1" stop-color="${dark ? '#657384' : '#cfd3d6'}" stop-opacity="0"/></radialGradient>`
   )
   out.push('</defs>')
 
@@ -280,7 +280,7 @@ export function renderIso(map: IslandMap, opts: IsoOptions = {}): string {
       g.push(`<path d="M${f(x)} ${f(y)} q${f(l / 2)} -3 ${f(l)} 0" />`)
     }
     out.push(
-      `<g class="waves" fill="none" stroke="${seaLine}" stroke-opacity="${night ? 0.16 : 0.22}" stroke-width="1" stroke-linecap="round">${g.join('')}</g>`
+      `<g class="waves" fill="none" stroke="${seaLine}" stroke-opacity="${dark ? 0.16 : 0.22}" stroke-width="1" stroke-linecap="round">${g.join('')}</g>`
     )
   }
 
@@ -306,7 +306,7 @@ export function renderIso(map: IslandMap, opts: IsoOptions = {}): string {
     ]
     for (const v of vessels)
       g.push(
-        `<use href="#${id}-g-vessel" x="${f(v.x - 9)}" y="${f(v.y - 15)}" width="18" height="18" fill="none" stroke="${night ? C.parchment : C.ink}" stroke-opacity="0.75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`
+        `<use href="#${id}-g-vessel" x="${f(v.x - 9)}" y="${f(v.y - 15)}" width="18" height="18" fill="none" stroke="${dark ? C.parchment : C.ink}" stroke-opacity="0.75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`
       )
     out.push(`<g class="lanes">${g.join('')}</g>`)
   }
@@ -346,7 +346,7 @@ export function renderIso(map: IslandMap, opts: IsoOptions = {}): string {
     const coast = neighbours(h).some((n) => !isLand(n))
     if (coast)
       g.push(
-        `<path d="M${f(ll.x - 2)} ${f(ll.y + depth + 1)} L${f(bt.x)} ${f(bt.y + depth + 1)} L${f(lr.x + 2)} ${f(lr.y + depth + 1)}" fill="none" stroke="${night ? '#9fbbd8' : C.parchment}" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>`
+        `<path d="M${f(ll.x - 2)} ${f(ll.y + depth + 1)} L${f(bt.x)} ${f(bt.y + depth + 1)} L${f(lr.x + 2)} ${f(lr.y + depth + 1)}" fill="none" stroke="${dark ? '#9fbbd8' : C.parchment}" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>`
       )
     // Top face, faceted for light from the top-left.
     const c = topCentre(h)
@@ -375,7 +375,7 @@ export function renderIso(map: IslandMap, opts: IsoOptions = {}): string {
       const mx = (p.x + q.x) / 2 + (q.y - p.y) * 0.18
       const my = (p.y + q.y) / 2 - (q.x - p.x) * 0.12
       r.push(
-        `<path d="M${f(p.x)} ${f(p.y)} Q${f(mx)} ${f(my)} ${f(q.x)} ${f(q.y)}" fill="none" stroke="${night ? C.gold : C.textGold}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="${route.kind === 'active' ? '0.1 4.5' : '5 4'}"/>`
+        `<path d="M${f(p.x)} ${f(p.y)} Q${f(mx)} ${f(my)} ${f(q.x)} ${f(q.y)}" fill="none" stroke="${dark ? C.gold : C.textGold}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="${route.kind === 'active' ? '0.1 4.5' : '5 4'}"/>`
       )
     }
     out.push(`<g class="routes">${r.join('')}</g>`)
@@ -600,7 +600,7 @@ export function splice(html: string, marker: string, content: string): string {
 if (import.meta.main) {
   const svg = renderIso(arcadia, {
     w: 88,
-    theme: 'night',
+    appearance: 'dark',
     lamps: true,
     lanes: true,
     cartouches: true,

@@ -3,8 +3,8 @@ import { unsafeSVG } from 'lit/directives/unsafe-svg.js'
 import {
   type Axial,
   axialToOffset,
+  type FlatAppearance,
   type FlatLayout,
-  type FlatTheme,
   type GlyphResolver,
   type IslandMap,
   type LaidOutHex,
@@ -107,7 +107,7 @@ export class TesseraHexmap extends LitElement {
     map: { attribute: false },
     src: { type: String },
     size: { type: Number },
-    theme: { type: String, reflect: true },
+    appearance: { type: String, reflect: true },
     glyph: { attribute: false },
     selected: { attribute: false },
     focusKey: { state: true },
@@ -122,8 +122,8 @@ export class TesseraHexmap extends LitElement {
   declare src: string
   /** The hex radius in user units. */
   declare size: number
-  /** `day` (parchment) or `night` (navy). */
-  declare theme: FlatTheme
+  /** `light` (parchment) or `dark` (navy). */
+  declare appearance: FlatAppearance
   /** Structure glyphs; defaults to the icons package. */
   declare glyph: GlyphResolver
   /** The hex ringed as selected, `{ q, r }`. */
@@ -141,7 +141,7 @@ export class TesseraHexmap extends LitElement {
     this.map = undefined
     this.src = ''
     this.size = 32
-    this.theme = 'day'
+    this.appearance = 'light'
     this.glyph = iconGlyph
     this.selected = undefined
     this.focusKey = undefined
@@ -156,7 +156,7 @@ export class TesseraHexmap extends LitElement {
     }
     this.#layout = layoutFlat(this.map, {
       size: this.size,
-      theme: this.theme === 'night' ? 'night' : 'day',
+      appearance: this.appearance === 'dark' ? 'dark' : 'light',
       glyph: this.glyph,
       ...(this.selected ? { selected: this.selected } : {})
     })

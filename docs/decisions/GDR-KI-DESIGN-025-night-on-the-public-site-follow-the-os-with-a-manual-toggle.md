@@ -9,6 +9,8 @@ ki-decision-type-url: https://knowledgeislands.info/specifications/decision-reco
 
 # GDR-KI-DESIGN-025: Night on the public site: follow the OS, with a manual toggle
 
+> **Naming note (12 December 2026).** This record is kept as written. The setting is now called **appearance** (`light`, `dark`, `system`), set with `data-appearance`, and the token role `night` is `dark` (CHOICE-APPEARANCE a). Read "night", "day" and `data-theme` below as dark, light and `data-appearance`.
+
 ## Context
 
 Night is the reference rendering ([GDR-KI-DESIGN-010](GDR-KI-DESIGN-010-night-as-the-reference-rendering.md)), and the app shell follows the operating system's theme. The public site is where most people first meet night, and a `theme` glyph already exists. The question was whether the site follows the OS alone or adds a manual toggle. On 19 October 2026 Kit chose the toggle and confirmed it explicitly.

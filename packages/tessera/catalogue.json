@@ -84,10 +84,10 @@
         "story": "organisms-hex-map--arcadia"
       },
       {
-        "id": "organisms-hex-map-arcadia-at-night",
-        "title": "Hex map: Arcadia at night",
+        "id": "organisms-hex-map-arcadia-dark",
+        "title": "Hex map: Arcadia dark",
         "components": ["tessera-hexmap"],
-        "story": "organisms-hex-map--arcadia-at-night"
+        "story": "organisms-hex-map--arcadia-dark"
       },
       {
         "id": "atoms-glyph-default",

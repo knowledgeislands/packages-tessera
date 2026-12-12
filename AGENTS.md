@@ -18,7 +18,7 @@
 - One decision, one record in `docs/decisions/`. Open questions are not records; they live in `OPEN.md` until answered. Records keep the `KI-DESIGN` scope from before the rename.
 - Values and drawings are authoritative here. Token values, glyph drawings, tile manifests and component behaviour are changed here and released; consumers take a tagged release.
 - Keep the charter: things both surfaces render with. No app code, no data access, no instruments, no network calls at runtime.
-- Every colour role keeps the contrast floor recorded in [docs/spec/accessibility.md](docs/spec/accessibility.md) (text 4.5:1, including large display text; control boundaries 3:1) in light and night. A change that drops a pair below its floor fails review.
+- Every colour role keeps the contrast floor recorded in [docs/spec/accessibility.md](docs/spec/accessibility.md) (text 4.5:1, including large display text; control boundaries 3:1) in light and dark. A change that drops a pair below its floor fails review.
 - The tile-set contract is complete or it is nothing: a tile set is valid only when it covers every id in the inventory, in every condition state, at 1× and 2×.
 - Animation follows the clock: 12 fps, a 48-frame master cycle, loops of 4, 6, 8, 12, 16, 24 or 48 frames; frame 0 is the still image.
 - Web components exist only for elements both surfaces use. Each exports its stylesheet as a string so consumers' density and contrast tests can read it. Tags begin `tessera-`.

@@ -18,7 +18,7 @@ The boards are built from the repository's data and decision records, so the rev
 | Icons | Every glyph in `packages/tessera-icons/svg/`; groups and briefs from `docs/briefs/glyph-briefs.md`; meanings and statuses from `symbols.ts`; value icons and the glyph rules from `docs/spec/iconography.md` | The layout and controls |
 | Meaning | Every symbol in `symbols.ts` (meaning, status, category, glyph, site, app, notes) and its retired ids; "Drawn as" from the tables in `docs/spec/meaning.md` | The layout and controls |
 | Decisions | Agreed: each `docs/decisions/GDR-KI-DESIGN-*.md` (title, summary, decision, date, path). Open: each question in `docs/OPEN.md` (question, recommendation, meanwhile, affects) | The layout and controls |
-| Colour | Every role, wash, sea, core and terrain value from `tokens.json`; night terrain from `nightTerrain()`; contrast ratios | The notes on each colour, fog and the island palettes |
+| Colour | Every role, wash, sea, core and terrain value from `tokens.json`; dark terrain from `darkTerrain()`; contrast ratios | The notes on each colour, fog and the island palettes |
 | Type and voice | Font stacks from `tokens.json`; both type scales from `docs/spec/typography.md` | Specimens, voice rules and the do and don't pairs |
 | Tiles | The Modern manifest (tiles, footprints, loops, conditions, aliases); contract counts from `packages/tessera-tiles`; what moves from `docs/spec/motion.md`; families from `docs/spec/tiles-and-buildings.md` | Geometry and building drawings, the standards |
 | Overview | Symbol statuses for the layers, the realm-to-island chain and the zones; the board list | Essence, principles, how to read |
@@ -27,7 +27,7 @@ The boards are built from the repository's data and decision records, so the rev
 
 `canvas.json` keeps every board's position and the canvas order; the generator sets only each generated board's title and height.
 
-A template is the board's own markup and logic with every value from data written as a marker, `@@kind:argument@@`: for example `@@token:color.role.night.warn@@`, `@@status:capital@@`, `@@json:symbols@@` or `@@gdr-title:018@@`. The generator fails on a marker it cannot resolve, so a renamed token, a removed symbol or an answered open question breaks the build instead of leaving a stale board.
+A template is the board's own markup and logic with every value from data written as a marker, `@@kind:argument@@`: for example `@@token:color.role.dark.warn@@`, `@@status:capital@@`, `@@json:symbols@@` or `@@gdr-title:018@@`. The generator fails on a marker it cannot resolve, so a renamed token, a removed symbol or an answered open question breaks the build instead of leaving a stale board.
 
 ## Regenerate and check
 

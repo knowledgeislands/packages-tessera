@@ -281,14 +281,14 @@
             },
             {
               "kind": "field",
-              "name": "theme",
+              "name": "appearance",
               "privacy": "public",
               "type": {
-                "text": "FlatTheme"
+                "text": "FlatAppearance"
               },
-              "description": "`day` (parchment) or `night` (navy).",
-              "default": "'day'",
-              "attribute": "theme",
+              "description": "`light` (parchment) or `dark` (navy).",
+              "default": "'light'",
+              "attribute": "appearance",
               "reflects": true
             },
             {
@@ -436,13 +436,13 @@
               "fieldName": "size"
             },
             {
-              "name": "theme",
+              "name": "appearance",
               "type": {
-                "text": "FlatTheme"
+                "text": "FlatAppearance"
               },
-              "description": "`day` (parchment) or `night` (navy).",
-              "default": "'day'",
-              "fieldName": "theme"
+              "description": "`light` (parchment) or `dark` (navy).",
+              "default": "'light'",
+              "fieldName": "appearance"
             }
           ],
           "superclass": {

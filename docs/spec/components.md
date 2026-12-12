@@ -14,20 +14,20 @@ One row per component (COMPONENT-LIBRARY). Each package is vendored and locked o
 
 | Component | Level | Signature | Owns | Does not own | Hand-offs |
 | --- | --- | --- | --- | --- | --- |
-| Design tokens | Tokens | `tessera-tokens`: `tokens.json` (DTCG); `tokens.css`, `theme.css`; `tokens`, `renderCss()`, `contrastRatio()` | Colour roles in light and night, washes, terrain and sea, type, space, radius, motion; the contrast floors | Meaning, which is canon in `ki-principal`; any rendering | Every other package reads its values; surfaces take `tokens.css` or the Tailwind theme |
+| Design tokens | Tokens | `tessera-tokens`: `tokens.json` (DTCG); `tokens.css`, `theme.css`; `tokens`, `renderCss()`, `contrastRatio()` | Colour roles in light and dark, washes, terrain and sea, type, space, radius, motion; the contrast floors | Meaning, which is canon in `ki-principal`; any rendering | Every other package reads its values; surfaces take `tokens.css` or the Tailwind theme |
 | Glyph set | Tokens | `tessera-icons`: `iconNames`, `iconBodies`, `iconSvg(name, { size, label })`, `sprite()`; `svg/*.svg` | Line glyphs on the 24 grid at 1.5 stroke, single-colour, and their lint | Which glyph stands for which symbol (`tessera-symbols`); colour, which the consumer gives | `<tessera-glyph>` and the hex map draw its bodies; the symbol library names them |
 | Symbol library | Tokens | `tessera-symbols`: `symbols`, `byId`, `byCategory`, `resolveSymbol(id)` | Every canonical symbol as data: id, name, meaning mirrored from canon, status, category, glyph | The meaning itself (canon in `ki-principal`); drawings | The site's Field Guide and the app's legends read it |
 | Tile sets | Tokens | `tessera-tiles`: `validateTileSet(manifest)`, the required inventory; `sets/modern/*` | The tile-set contract and the drawn sets: every id, in every condition state, at 1× and 2× | Map layout and projection (`tessera-hexmap`) | The isometric renderers and the site's plates draw from a valid set |
 | Glyph | Atom | `<tessera-glyph name size label>` | One glyph at its optical size, in `currentColor`; decorative without `label` | The drawing (`tessera-icons`); colour and tone | Sites and apps place it inline; the Observatory draws its tabs and subjects with the same bodies |
 | — | Molecule | None yet | — | — | — |
-| Hex map | Organism | `<tessera-hexmap .map src size theme .glyph .selected>`, event `tessera-select` (`{ q, r, structure }`), CSS `--ink`, `--paper`, `--accent`, `--font-body` | A flat, keyboard-navigable chart of one `islandmap/v1` map: roving focus, selection, the text equivalent | Geometry and SVG (`tessera-hexmap`); what selection means to the page | Hands selection to its page through `tessera-select`; the glyph resolver is injected |
+| Hex map | Organism | `<tessera-hexmap .map src size appearance .glyph .selected>`, event `tessera-select` (`{ q, r, structure }`), CSS `--ink`, `--paper`, `--accent`, `--font-body` | A flat, keyboard-navigable chart of one `islandmap/v1` map: roving focus, selection, the text equivalent | Geometry and SVG (`tessera-hexmap`); what selection means to the page | Hands selection to its page through `tessera-select`; the glyph resolver is injected |
 | Hex map engine | Organism (renderer) | `tessera-hexmap`: `layoutFlat`, `renderFlatSvg`, `renderFlatLayers`, `layoutArchipelago`, `renderArchipelagoSvg`, `validateIslandMap`; axial and dimetric geometry | Hex maths, the `islandmap/v1` model, deterministic SVG for flat charts and archipelagos, with no DOM | Glyph drawings (injected), interaction (`<tessera-hexmap>`) | Sites render at build time; `<tessera-hexmap>` and the Observatory's Known Lands draw with it |
 | Observatory preview | Template | `<observatory-preview>` in `apps/storybook/observatory/`, reading through `useReader(reader)` | The shell of the local app in Tessera: the four jobs, instruments and the Map of Known Lands, read-only | The Observatory's data and its actions; it is a template, never vendored | Shows the app patterns below on an invented sample estate; the Observatory itself owns its build |
 | Site preview | Page | `apps/storybook/site-preview/index.html` and `field-guide.html` | The Voyage home and the Atlas Field Guide drawn with Tessera: the hero chart, plates and marks | The live site and its copy | The site vendors the hero, the Arcadia plate, the logo roundel and the favicon from here |
 
 ## The toolkit
 
-- The two components are framework-neutral Custom Elements, built with **Lit** (_proposed_; spike KI-DESIGN-ELE-001), styled from tokens only. Custom properties pierce Shadow DOM, so light and night reach inside.
+- The two components are framework-neutral Custom Elements, built with **Lit** (_proposed_; spike KI-DESIGN-ELE-001), styled from tokens only. Custom properties pierce Shadow DOM, so light and dark reach inside.
 - On the site they are server-rendered with Declarative Shadow DOM, so every page reads without JavaScript.
 - Each element exports its stylesheet as a string (`tesseraGlyphStyles`, `tesseraHexmapStyles`) so the app's density and contrast tests can read it.
 - The components make no network calls.
@@ -35,7 +35,7 @@ One row per component (COMPONENT-LIBRARY). Each package is vendored and locked o
 
 ### The shared elements
 
-The v0 interface is in the elements README: `<tessera-glyph name size label>`, and `<tessera-hexmap>` taking a map through `.map` or inline `src` JSON, with `size`, `.selected`, `theme` and a `tessera-select` event. The rules:
+The v0 interface is in the elements README: `<tessera-glyph name size label>`, and `<tessera-hexmap>` taking a map through `.map` or inline `src` JSON, with `size`, `.selected`, `appearance` and a `tessera-select` event. The rules:
 
 - `<tessera-glyph>` renders the optical size, not a scaled drawing, and inherits `currentColor` by default. Without `label` it is decorative (`aria-hidden`).
 - `<tessera-hexmap>` renders static SVG first; enhancement adds a roving tabindex and selection; a text equivalent is always rendered ([maps.md](maps.md#accessibility)).
@@ -53,11 +53,11 @@ Proposed beyond v0, not yet built:
 
 ## Site patterns (Chart)
 
-The site's own interface patterns (journey rail, archetype card, principle strip, painted hero, parchment panel, buttons, night toggle) are specified in the site repository's [site interface guide](https://github.com/knowledgeislands/apps-knowledgeislands.info/blob/main/docs/guides/developer/site-interface.md). Tessera keeps the one pattern that draws a place on a map.
+The site's own interface patterns (journey rail, archetype card, principle strip, painted hero, parchment panel, buttons, appearance toggle) are specified in the site repository's [site interface guide](https://github.com/knowledgeislands/apps-knowledgeislands.info/blob/main/docs/guides/developer/site-interface.md). Tessera keeps the one pattern that draws a place on a map.
 
 | Pattern | Anatomy | Rules |
 | --- | --- | --- |
-| **Cartouche** | Translucent navy panel (navy at 82 %), 1 px gold hairline, `--radius-sm`; Cormorant SC `label` title in parchment; Inter `meta` subtitle in night muted; a 6 px gold dot on a leader line to its place | Labels a place on a map; at most 3 words plus a subtitle of at most 4 words; never floats free of a place; collapses to a list on phones |
+| **Cartouche** | Translucent navy panel (navy at 82 %), 1 px gold hairline, `--radius-sm`; Cormorant SC `label` title in parchment; Inter `meta` subtitle in dark muted; a 6 px gold dot on a leader line to its place | Labels a place on a map; at most 3 words plus a subtitle of at most 4 words; never floats free of a place; collapses to a list on phones |
 
 ## App patterns (Instrument)
 

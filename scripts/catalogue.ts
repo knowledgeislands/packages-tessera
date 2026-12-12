@@ -15,7 +15,7 @@ import Ajv2020 from 'ajv/dist/2020.js'
 import { iconNames, symbolPrefix } from '../packages/tessera-icons/src/index.ts'
 import { symbols } from '../packages/tessera-symbols/src/index.ts'
 import { lattice, tileSetSchema } from '../packages/tessera-tiles/src/index.ts'
-import { themes } from '../packages/tessera-tokens/src/index.ts'
+import { appearances } from '../packages/tessera-tokens/src/index.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const at = (...parts: string[]): string => join(root, ...parts)
@@ -131,11 +131,11 @@ function stories(): Story[] {
   return found
 }
 
-/** DTCG tokens, flattened to name and group; a `light` or `night` segment becomes a theme of the same token. */
+/** DTCG tokens, flattened to name and group; a `light` or `dark` segment becomes a value of the same token, written in the schema's `themes` field (the schema, vendored from the catalogue standard, still calls the key themes). */
 function tokenItems(): any[] {
   const doc = readJson(at('packages/tessera-tokens/tokens.json'))
   const out = new Map<string, any>()
-  const walk = (node: any, path: string[], type: string | undefined, theme: string | undefined): void => {
+  const walk = (node: any, path: string[], type: string | undefined, appearance: string | undefined): void => {
     const t = node.$type ?? type
     if ('$value' in node) {
       const name = path.join('.')
@@ -143,15 +143,15 @@ function tokenItems(): any[] {
       if (t) item.$type = t
       if (node.$description) item.$description = node.$description
       if (node.$extensions) item.$extensions = node.$extensions
-      if (!theme || theme === themes[0]) item.$value = node.$value
-      else item.themes = { ...item.themes, [theme]: node.$value }
+      if (!appearance || appearance === appearances[0]) item.$value = node.$value
+      else item.themes = { ...item.themes, [appearance]: node.$value }
       out.set(name, item)
       return
     }
     for (const [key, child] of Object.entries<any>(node)) {
       if (key.startsWith('$') || typeof child !== 'object') continue
-      if ((themes as readonly string[]).includes(key)) walk(child, path, t, key)
-      else walk(child, [...path, key], t, theme)
+      if ((appearances as readonly string[]).includes(key)) walk(child, path, t, key)
+      else walk(child, [...path, key], t, appearance)
     }
   }
   walk({ ...doc, $description: undefined }, [], undefined, undefined)
@@ -244,8 +244,8 @@ export function build(name: PackageName): any {
   if (name === 'tessera-tokens') {
     catalogue.tokens = {
       files: [
-        { path: 'tokens.json', format: 'dtcg', themes: [...themes] },
-        { path: 'dist/tokens.css', format: 'css', themes: [...themes] },
+        { path: 'tokens.json', format: 'dtcg', themes: [...appearances] },
+        { path: 'dist/tokens.css', format: 'css', themes: [...appearances] },
         { path: 'dist/theme.css', format: 'css' },
         { path: 'dist/tokens.ts', format: 'ts' }
       ],

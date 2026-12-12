@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Colour — day and night</title>
+<title>Colour — light and dark</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -33,17 +33,17 @@ body{margin:0}
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;height:104px;flex:none">
     <div>
       <div class="dsc-kick">@@kicker@@</div>
-      <div class="dsc-h1">Colour — day and night</div>
-      <div class="dsc-lede">One palette, two papers. Night is the reference rendering: judge it first, then check day. Click any swatch for its token, both values and the rule behind it.</div>
+      <div class="dsc-h1">Colour — light and dark</div>
+      <div class="dsc-lede">One palette, two papers. Dark is the reference rendering: judge it first, then check light. Click any swatch for its token, both values and the rule behind it.</div>
     </div>
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none">
       <div role="group" aria-label="Rendering" style="display:flex;border:1px solid #9a8358;border-radius:999px;padding:3px;gap:2px;background:#fffaf0">
-        <button type="button" class="dsc-btn" aria-pressed="{{dayPressed}}" onClick="{{ toDay }}" style="{{dayBtn}}">Day</button>
-        <button type="button" class="dsc-btn" aria-pressed="{{nightPressed}}" onClick="{{ toNight }}" style="{{nightBtn}}">Night</button>
+        <button type="button" class="dsc-btn" aria-pressed="{{lightPressed}}" onClick="{{ toLight }}" style="{{lightBtn}}">Light</button>
+        <button type="button" class="dsc-btn" aria-pressed="{{darkPressed}}" onClick="{{ toDark }}" style="{{darkBtn}}">Dark</button>
       </div>
       <div style="display:flex;gap:6px;align-items:center;font-size:12px;color:#4a5568">
-        <span>Night is reference · @@gdr:010@@</span><span class="dsc-chip dsc-agreed">Agreed</span>
-        <span style="margin-left:8px">App follows the OS theme</span><span class="dsc-chip dsc-agreed">Agreed</span><span class="dsc-chip dsc-scope">App</span>
+        <span>Dark is reference · @@gdr:010@@</span><span class="dsc-chip dsc-agreed">Agreed</span>
+        <span style="margin-left:8px">App follows the OS appearance</span><span class="dsc-chip dsc-agreed">Agreed</span><span class="dsc-chip dsc-scope">App</span>
         <span style="margin-left:8px">Site follows the OS, with a toggle · @@gdr:025@@</span><span class="dsc-chip dsc-agreed">Agreed</span><span class="dsc-chip dsc-scope">Site</span>
       </div>
     </div>
@@ -58,7 +58,7 @@ body{margin:0}
       <div style="{{panelStyle}}">
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div style="font-family:'Cormorant SC',serif;font-size:15px;font-weight:600;letter-spacing:0.16em;color:{{m.warn}}">The journey</div>
-          <div class="dsc-mono" style="font-size:11px;color:{{m.muted}}">sample · {{modeName}}</div>
+          <div class="dsc-mono" style="font-size:11px;color:{{m.muted}}">sample · {{appearanceName}}</div>
         </div>
         <div style="height:1px;width:56px;background:{{m.warn}};margin-top:-6px"></div>
         <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;line-height:1.1;color:{{m.ink}}">The Port — Capture</div>
@@ -119,12 +119,12 @@ body{margin:0}
 
         <div style="display:{{detail.pairDisp}};gap:10px">
           <div style="flex:1;display:flex;gap:10px;align-items:center;border:1px solid #d4c9b4;border-radius:6px;padding:8px">
-            <span style="{{detail.daySw}}"></span>
-            <div><div style="font-size:11px;font-weight:600;color:#4a5568;letter-spacing:0.06em">DAY</div><div class="dsc-mono" style="font-size:13px">{{detail.day}}</div></div>
+            <span style="{{detail.lightSw}}"></span>
+            <div><div style="font-size:11px;font-weight:600;color:#4a5568;letter-spacing:0.06em">LIGHT</div><div class="dsc-mono" style="font-size:13px">{{detail.light}}</div></div>
           </div>
           <div style="flex:1;display:flex;gap:10px;align-items:center;border:1px solid #d4c9b4;border-radius:6px;padding:8px">
-            <span style="{{detail.nightSw}}"></span>
-            <div><div style="font-size:11px;font-weight:600;color:#4a5568;letter-spacing:0.06em">NIGHT</div><div class="dsc-mono" style="font-size:13px">{{detail.night}}</div></div>
+            <span style="{{detail.darkSw}}"></span>
+            <div><div style="font-size:11px;font-weight:600;color:#4a5568;letter-spacing:0.06em">DARK</div><div class="dsc-mono" style="font-size:13px">{{detail.dark}}</div></div>
           </div>
         </div>
         <div style="display:{{detail.stripDisp}};gap:6px">
@@ -140,7 +140,7 @@ body{margin:0}
         <div style="font-size:13.5px;line-height:1.5;color:#1a2030">{{detail.note}}</div>
         <div style="font-size:12px;color:#4a5568;margin-top:auto">Source · {{detail.src}}</div>
       </div>
-      <div style="font-size:11px;color:#4a5568;line-height:1.4">Values: packages/tessera-tokens/tokens.json; rules: docs/spec/colour.md. Roles, washes, sea and core are Agreed (changed only with Kit's approval); terrain fills, fog and island palettes are Proposed. Night terrain is nightTerrain(); fog is color.fog and isometric water is color.tile.water (@@gdr:023@@).</div>
+      <div style="font-size:11px;color:#4a5568;line-height:1.4">Values: packages/tessera-tokens/tokens.json; rules: docs/spec/colour.md. Roles, washes, sea and core are Agreed (changed only with Kit's approval); terrain fills, fog and island palettes are Proposed. Dark terrain is darkTerrain(); fog is color.fog and isometric water is color.tile.water (@@gdr:023@@).</div>
     </div>
 
     <!-- Right column -->
@@ -149,7 +149,7 @@ body{margin:0}
       <!-- Roles, washes, sea: on the current paper -->
       <div style="{{rolesCard}}">
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <div class="dsc-ch" style="color:{{m.ink}}">Semantic roles on {{modeName}} paper <span class="dsc-chip dsc-agreed">Agreed</span><span class="dsc-chip dsc-scope" style="color:{{m.muted}};border-color:{{m.boundary}}">Both</span></div>
+          <div class="dsc-ch" style="color:{{m.ink}}">Semantic roles on {{appearanceName}} paper <span class="dsc-chip dsc-agreed">Agreed</span><span class="dsc-chip dsc-scope" style="color:{{m.muted}};border-color:{{m.boundary}}">Both</span></div>
           <div style="font-size:12px;color:{{m.muted}}">WCAG ratio against {{m.paper}}, computed live · text ≥ 4.5 · controls ≥ 3</div>
         </div>
         <div class="dsc-g" style="grid-template-columns:repeat(5,1fr)">
@@ -184,7 +184,7 @@ body{margin:0}
       <div class="dsc-card" style="padding:12px 16px;display:flex;flex-direction:column;gap:9px">
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div class="dsc-ch" style="color:#0f2440">Core palette · @@count:core@@ <span class="dsc-chip dsc-agreed">Agreed</span><span class="dsc-chip dsc-scope">Both</span></div>
-          <div style="font-size:12px;color:#4a5568">Same in both themes. Never #000 or #fff. Gold is never text on parchment (@@ratio:color.core.gold,color.core.parchment@@:1).</div>
+          <div style="font-size:12px;color:#4a5568">Same in both appearances. Never #000 or #fff. Gold is never text on parchment (@@ratio:color.core.gold,color.core.parchment@@:1).</div>
         </div>
         <div class="dsc-g" style="grid-template-columns:repeat(8,1fr)">
           <sc-for list="{{core}}" as="c" hint-placeholder-count="15">
@@ -200,7 +200,7 @@ body{margin:0}
       <!-- Terrain -->
       <div class="dsc-card" style="padding:12px 16px;display:flex;flex-direction:column;gap:9px">
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <div class="dsc-ch" style="color:#0f2440">Terrain fills · {{modeName}} <span class="dsc-chip dsc-proposed">Proposed</span><span class="dsc-chip dsc-scope">Both</span></div>
+          <div class="dsc-ch" style="color:#0f2440">Terrain fills · {{appearanceName}} <span class="dsc-chip dsc-proposed">Proposed</span><span class="dsc-chip dsc-scope">Both</span></div>
           <div style="font-size:12px;color:#4a5568">Every terrain also carries a pattern. Labels always sit on a paper halo.</div>
         </div>
         <div class="dsc-g" style="grid-template-columns:repeat(7,1fr)">
@@ -239,7 +239,7 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":@@height@@}}'>
 class Component extends DCLogic {
-  constructor(props){ super(props); this.state = { mode: 'night', sel: 'role.warn' }; }
+  constructor(props){ super(props); this.state = { appearance: 'dark', sel: 'role.warn' }; }
 
   lum(h){
     const c = [1,3,5].map(i => parseInt(h.substr(i,2),16) / 255).map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
@@ -250,91 +250,91 @@ class Component extends DCLogic {
 
   data(){
     if (this._d) return this._d;
-    const P = { light:'@@token:color.role.light.paper@@', night:'@@token:color.role.night.paper@@' };
+    const P = { light:'@@token:color.role.light.paper@@', dark:'@@token:color.role.dark.paper@@' };
     const roles = [
-      ['paper','@@token:color.role.light.paper@@','@@token:color.role.night.paper@@','bg','Page background: parchment by day, navy by night. Every ratio on this board is measured against it.'],
-      ['ink','@@token:color.role.light.ink@@','@@token:color.role.night.ink@@','text','Body text. Never pure black or white. Held at 4.5:1 or more by test in the app.'],
-      ['muted','@@token:color.role.light.muted@@','@@token:color.role.night.muted@@','text','Secondary text and metadata. Night muted is a cool neutral on purpose: sandstone shares gold’s hue, so metadata would read as warning.'],
-      ['accent','@@token:color.role.light.accent@@','@@token:color.role.night.accent@@','text','Links and primary actions (ocean by day). Also the 2 px focus outline, 2 px offset.'],
-      ['ok','@@token:color.role.light.ok@@','@@token:color.role.night.ok@@','text','Healthy state (forest by day). Always paired with a word: colour is never the only carrier.'],
-      ['teal','@@token:color.role.light.teal@@','@@token:color.role.night.teal@@','text','Informational highlight: color.role.teal.'],
-      ['warn','@@token:color.role.light.warn@@','@@token:color.role.night.warn@@','text','Attention: the Lantern. Text gold by day, gold by night. Gold means attention, alone; one brass call to action per view.'],
-      ['bad','@@token:color.role.light.bad@@','@@token:color.role.night.bad@@','text','Blocking or failed: the Reef. Rust by day.'],
-      ['rule','@@token:color.role.light.rule@@','@@token:color.role.night.rule@@','rule','Decorative hairline: table rows, pane edges, frames. No floor; the ratio is recorded so a change is deliberate. Never a control’s edge.'],
-      ['boundary','@@token:color.role.light.boundary@@','@@token:color.role.night.boundary@@','ctrl','A control’s edge: inputs, selects, buttons, pickers, focusable hexes. Held to 3:1 (WCAG 1.4.11).']
+      ['paper','@@token:color.role.light.paper@@','@@token:color.role.dark.paper@@','bg','Page background: parchment in the light appearance, navy in the dark appearance. Every ratio on this board is measured against it.'],
+      ['ink','@@token:color.role.light.ink@@','@@token:color.role.dark.ink@@','text','Body text. Never pure black or white. Held at 4.5:1 or more by test in the app.'],
+      ['muted','@@token:color.role.light.muted@@','@@token:color.role.dark.muted@@','text','Secondary text and metadata. Dark muted is a cool neutral on purpose: sandstone shares gold’s hue, so metadata would read as warning.'],
+      ['accent','@@token:color.role.light.accent@@','@@token:color.role.dark.accent@@','text','Links and primary actions (ocean in the light appearance). Also the 2 px focus outline, 2 px offset.'],
+      ['ok','@@token:color.role.light.ok@@','@@token:color.role.dark.ok@@','text','Healthy state (forest in the light appearance). Always paired with a word: colour is never the only carrier.'],
+      ['teal','@@token:color.role.light.teal@@','@@token:color.role.dark.teal@@','text','Informational highlight: color.role.teal.'],
+      ['warn','@@token:color.role.light.warn@@','@@token:color.role.dark.warn@@','text','Attention: the Lantern. Text gold in the light appearance, gold in the dark appearance. Gold means attention, alone; one brass call to action per view.'],
+      ['bad','@@token:color.role.light.bad@@','@@token:color.role.dark.bad@@','text','Blocking or failed: the Reef. Rust in the light appearance.'],
+      ['rule','@@token:color.role.light.rule@@','@@token:color.role.dark.rule@@','rule','Decorative hairline: table rows, pane edges, frames. No floor; the ratio is recorded so a change is deliberate. Never a control’s edge.'],
+      ['boundary','@@token:color.role.light.boundary@@','@@token:color.role.dark.boundary@@','ctrl','A control’s edge: inputs, selects, buttons, pickers, focusable hexes. Held to 3:1 (WCAG 1.4.11).']
     ];
     const items = {};
     roles.forEach(r => {
       items['role.' + r[0]] = { id:'role.' + r[0], group:'Semantic role', name: r[0], cssVar: '--' + r[0],
-        path: 'color.role.light.' + r[0] + '  ·  color.role.night.' + r[0], day: r[1], night: r[2], kind: r[3], note: r[4],
+        path: 'color.role.light.' + r[0] + '  ·  color.role.dark.' + r[0], light: r[1], dark: r[2], kind: r[3], note: r[4],
         status:'Agreed', scope:'Both', src:'tokens.json color.role; docs/spec/colour.md (semantic roles, rule and boundary)' };
     });
     const washes = [
-      ['ok','@@token:color.wash.light.ok@@','@@token:color.wash.night.ok@@','Forest 12 % into paper','thriving'],
-      ['warn','@@token:color.wash.light.warn@@','@@token:color.wash.night.warn@@','Gold 8 % into paper','Lantern'],
-      ['bad','@@token:color.wash.light.bad@@','@@token:color.wash.night.bad@@','Rust 12 % into paper','Reef']
+      ['ok','@@token:color.wash.light.ok@@','@@token:color.wash.dark.ok@@','Forest 12 % into paper','thriving'],
+      ['warn','@@token:color.wash.light.warn@@','@@token:color.wash.dark.warn@@','Gold 8 % into paper','Lantern'],
+      ['bad','@@token:color.wash.light.bad@@','@@token:color.wash.dark.bad@@','Rust 12 % into paper','Reef']
     ];
     washes.forEach(w => {
-      items['wash.' + w[0]] = { id:'wash.' + w[0], group:'Wash', name: w[0] + ' wash', cssVar:'--' + w[0] + '-wash', path:'color.wash.light.' + w[0] + '  ·  color.wash.night.' + w[0],
-        day: w[1], night: w[2], kind:'wash', role: w[0], sample: w[4],
+      items['wash.' + w[0]] = { id:'wash.' + w[0], group:'Wash', name: w[0] + ' wash', cssVar:'--' + w[0] + '-wash', path:'color.wash.light.' + w[0] + '  ·  color.wash.dark.' + w[0],
+        light: w[1], dark: w[2], kind:'wash', role: w[0], sample: w[4],
         note: w[3] + '. Status chips and the Beacon’s severity column are drawn on it, with the role’s own text on top. The mix is the source of truth; the token build emits the hex.',
         status:'Agreed', scope:'Both', src:'tokens.json color.wash; docs/spec/colour.md (washes)' };
     });
     const sea = [
-      ['deep','--sea-deep','@@token:color.sea.light.deep@@','@@token:color.sea.night.deep@@','Open ocean far from land.'],
-      ['sea','--sea','@@token:color.sea.light.sea@@','@@token:color.sea.night.sea@@','Default water. By night it is the night paper itself.'],
-      ['shallow','--sea-shallow','@@token:color.sea.light.shallow@@','@@token:color.sea.night.shallow@@','Water within one hex of land.'],
-      ['current','--current','@@token:color.sea.light.current@@','@@token:color.sea.night.current@@','Current lines.'],
-      ['lane','--lane','@@token:color.sea.light.lane@@','@@token:color.sea.night.lane@@','Trade-route lanes: solid when active, dashed when awaiting reciprocity.']
+      ['deep','--sea-deep','@@token:color.sea.light.deep@@','@@token:color.sea.dark.deep@@','Open ocean far from land.'],
+      ['sea','--sea','@@token:color.sea.light.sea@@','@@token:color.sea.dark.sea@@','Default water. By dark it is the dark paper itself.'],
+      ['shallow','--sea-shallow','@@token:color.sea.light.shallow@@','@@token:color.sea.dark.shallow@@','Water within one hex of land.'],
+      ['current','--current','@@token:color.sea.light.current@@','@@token:color.sea.dark.current@@','Current lines.'],
+      ['lane','--lane','@@token:color.sea.light.lane@@','@@token:color.sea.dark.lane@@','Trade-route lanes: solid when active, dashed when awaiting reciprocity.']
     ];
     sea.forEach(s => {
-      items['sea.' + s[0]] = { id:'sea.' + s[0], group:'Sea fill', name: s[0], cssVar: s[1], path:'color.sea.light.' + s[0] + '  ·  color.sea.night.' + s[0],
-        day: s[2], night: s[3], kind:'fill', note: s[4], status:'Agreed', scope:'Both', src:'tokens.json color.sea; docs/spec/colour.md (sea fills)' };
+      items['sea.' + s[0]] = { id:'sea.' + s[0], group:'Sea fill', name: s[0], cssVar: s[1], path:'color.sea.light.' + s[0] + '  ·  color.sea.dark.' + s[0],
+        light: s[2], dark: s[3], kind:'fill', note: s[4], status:'Agreed', scope:'Both', src:'tokens.json color.sea; docs/spec/colour.md (sea fills)' };
     });
     const core = [
-      ['navy','@@token:color.core.navy@@','Night paper, deep sea, hero ground.'],
-      ['ocean','@@token:color.core.ocean@@','Accent and links by day; open sea.'],
+      ['navy','@@token:color.core.navy@@','Dark paper, deep sea, hero ground.'],
+      ['ocean','@@token:color.core.ocean@@','Accent and links in the light appearance; open sea.'],
       ['teal','@@token:color.core.teal@@','Shallows, currents, secondary accent.'],
       ['mist','@@token:color.core.mist@@','Cool alternate surface. Also the snow terrain.'],
-      ['forest','@@token:color.core.forest@@','OK by day; forests.'],
+      ['forest','@@token:color.core.forest@@','OK in the light appearance; forests.'],
       ['moss','@@token:color.core.moss@@','Secondary land; young growth.'],
-      ['sandstone','@@token:color.core.sandstone@@','Limestone, sand, warm rules on the hero. Shares gold’s hue, so never night metadata.'],
-      ['parchment','@@token:color.core.parchment@@','Light paper; night ink.'],
+      ['sandstone','@@token:color.core.sandstone@@','Limestone, sand, warm rules on the hero. Shares gold’s hue, so never dark metadata.'],
+      ['parchment','@@token:color.core.parchment@@','Light paper; dark ink.'],
       ['ink','@@token:color.core.ink@@','Light text. Never pure black.'],
-      ['ink-light','@@token:color.core.ink-light@@','Muted text by day.'],
-      ['border','@@token:color.core.border@@','The rule by day. Decorative only.'],
+      ['ink-light','@@token:color.core.ink-light@@','Muted text in the light appearance.'],
+      ['border','@@token:color.core.border@@','The rule in the light appearance. Decorative only.'],
       ['border-light','@@token:color.core.border-light@@','Faint internal divisions. Site only.'],
       ['gold','@@token:color.core.gold@@','Brass fills, CTAs, lanterns, gold on navy (@@ratio:color.core.gold,color.core.navy@@:1). On parchment it is @@ratio:color.core.gold,color.core.parchment@@:1 and fails: never text there. Ink on a gold button is @@ratio:color.core.ink,color.core.gold@@:1.'],
-      ['text-gold','@@token:color.core.text-gold@@','Brass text on parchment: the day warn role.'],
-      ['rust','@@token:color.core.rust@@','Blocking, reefs: the day bad role.']
+      ['text-gold','@@token:color.core.text-gold@@','Brass text on parchment: the light warn role.'],
+      ['rust','@@token:color.core.rust@@','Blocking, reefs: the light bad role.']
     ];
     core.forEach(c => {
       items['core.' + c[0]] = { id:'core.' + c[0], group:'Core palette', name: c[0], cssVar:'--color-' + c[0], path:'color.core.' + c[0],
-        day: c[1], night: c[1], kind:'core', note: c[2] + ' Core colours do not change with the theme; roles pick from them.',
+        light: c[1], dark: c[1], kind:'core', note: c[2] + ' Core colours do not change with the appearance; roles pick from them.',
         status:'Agreed', scope: c[0] === 'border-light' ? 'Site' : 'Both', src:'tokens.json color.core; docs/spec/colour.md (core palette, usage rules)' };
     });
     const terr = [
-      ['grassland','@@token:color.terrain.grassland@@','@@night:grassland@@','Sparse grass ticks (ink 40 %).'],
-      ['forest','@@token:color.terrain.forest@@','@@night:forest@@','Small pines (parchment). Parchment on fill is 4.30, just under 4.5, so labels sit on a paper halo.'],
-      ['hills','@@token:color.terrain.hills@@','@@night:hills@@','Contour ticks (ink).'],
-      ['mountain','@@token:color.terrain.mountain@@','@@night:mountain@@','Chevron peaks (ink). Ink on fill is 4.44, under 4.5: labels on a halo.'],
-      ['coastal','@@token:color.terrain.coastal@@','@@night:coastal@@','Stipple dots (ink 40 %).'],
-      ['cliffs','@@token:color.terrain.cliffs@@','@@night:cliffs@@','Vertical strata under a hard top edge (ink).'],
-      ['sand','@@token:color.terrain.sand@@','@@night:sand@@','Dune arcs (ink 40 %).'],
-      ['river','@@token:color.terrain.river@@','@@night:river@@','Two flowing lines (parchment).'],
-      ['marsh','@@token:color.terrain.marsh@@','@@night:marsh@@','Short horizontal dashes with reeds (ink).'],
-      ['snow','@@token:color.terrain.snow@@','@@night:snow@@','Sparse crosses (ink 30 %). Same as mist.'],
-      ['volcanic','@@token:color.terrain.volcanic@@','@@night:volcanic@@','Radiating cracks (gold).'],
-      ['ocean','@@token:color.tile.water@@','@@night:ocean@@','Short wave dashes (ink 30 %). The flat chart paints ocean hexes in the theme sea; this swatch is color.tile.water, the water of the isometric tiles only.']
+      ['grassland','@@token:color.terrain.grassland@@','@@dark:grassland@@','Sparse grass ticks (ink 40 %).'],
+      ['forest','@@token:color.terrain.forest@@','@@dark:forest@@','Small pines (parchment). Parchment on fill is 4.30, just under 4.5, so labels sit on a paper halo.'],
+      ['hills','@@token:color.terrain.hills@@','@@dark:hills@@','Contour ticks (ink).'],
+      ['mountain','@@token:color.terrain.mountain@@','@@dark:mountain@@','Chevron peaks (ink). Ink on fill is 4.44, under 4.5: labels on a halo.'],
+      ['coastal','@@token:color.terrain.coastal@@','@@dark:coastal@@','Stipple dots (ink 40 %).'],
+      ['cliffs','@@token:color.terrain.cliffs@@','@@dark:cliffs@@','Vertical strata under a hard top edge (ink).'],
+      ['sand','@@token:color.terrain.sand@@','@@dark:sand@@','Dune arcs (ink 40 %).'],
+      ['river','@@token:color.terrain.river@@','@@dark:river@@','Two flowing lines (parchment).'],
+      ['marsh','@@token:color.terrain.marsh@@','@@dark:marsh@@','Short horizontal dashes with reeds (ink).'],
+      ['snow','@@token:color.terrain.snow@@','@@dark:snow@@','Sparse crosses (ink 30 %). Same as mist.'],
+      ['volcanic','@@token:color.terrain.volcanic@@','@@dark:volcanic@@','Radiating cracks (gold).'],
+      ['ocean','@@token:color.tile.water@@','@@dark:ocean@@','Short wave dashes (ink 30 %). The flat chart paints ocean hexes in the appearance sea; this swatch is color.tile.water, the water of the isometric tiles only.']
     ];
     terr.forEach(t => {
-      items['terrain.' + t[0]] = { id:'terrain.' + t[0], group:'Terrain fill', name: t[0], cssVar:'--terrain-' + t[0], path:'color.terrain.' + t[0] + '  (night: nightTerrain())',
-        day: t[1], night: t[2], kind:'fill', note: 'Pattern: ' + t[3] + ' Night fill: nightTerrain(), the day fill mixed 45 % into navy.',
-        status:'Proposed', scope:'Both', src:'tokens.json color.terrain; nightTerrain() in packages/tessera-tokens; docs/spec/colour.md (terrain fills)' };
+      items['terrain.' + t[0]] = { id:'terrain.' + t[0], group:'Terrain fill', name: t[0], cssVar:'--terrain-' + t[0], path:'color.terrain.' + t[0] + '  (dark: darkTerrain())',
+        light: t[1], dark: t[2], kind:'fill', note: 'Pattern: ' + t[3] + ' Dark fill: darkTerrain(), the light fill mixed 45 % into navy.',
+        status:'Proposed', scope:'Both', src:'tokens.json color.terrain; darkTerrain() in packages/tessera-tokens; docs/spec/colour.md (terrain fills)' };
     });
     Object.assign(items['terrain.ocean'], { cssVar:'--color-tile-water', path:'color.tile.water  (color.terrain.ocean is its deprecated alias)',
       note: items['terrain.ocean'].note + ' Renamed by @@gdr:023@@.', src:'tokens.json color.tile.water; docs/spec/colour.md (sea and ocean); @@gdr:023@@' });
-    items['terrain.fog'] = { id:'terrain.fog', group:'Map state', name:'fog', cssVar:'--fog', path:'color.fog.light / color.fog.night', day:'@@token:color.fog.light@@', night:'@@token:color.fog.night@@', kind:'fill',
+    items['terrain.fog'] = { id:'terrain.fog', group:'Map state', name:'fog', cssVar:'--fog', path:'color.fog.light / color.fog.dark', light:'@@token:color.fog.light@@', dark:'@@token:color.fog.dark@@', kind:'fill',
       note:'Fog is a map state, not a terrain: a diagonal hatch over whatever lies beneath, marking uncharted or unobserved hexes. Its meaning is in docs/spec/meaning.md (signals); the symbol is proposed, the colour a token since tokens 0.2.0.',
       status:'Agreed', scope:'Both', src:'tokens.json color.fog; docs/spec/colour.md (fog); @@gdr:023@@' };
     const pal = [
@@ -362,16 +362,16 @@ class Component extends DCLogic {
 
   renderVals(){
     const s = this.state || {};
-    const mode = s.mode === 'light' ? 'light' : 'night';
+    const appearance = s.appearance === 'light' ? 'light' : 'dark';
     const D = this.data();
     const I = D.items;
     const sel = I[s.sel] ? s.sel : 'role.warn';
-    const day = mode === 'light';
-    const v = it => day ? it.day : it.night;
-    const paper = D.P[mode];
+    const light = appearance === 'light';
+    const v = it => light ? it.light : it.dark;
+    const paper = D.P[appearance];
     const m = {};
-    D.roles.forEach(r => { m[r[0]] = day ? r[1] : r[2]; });
-    D.washes.forEach(w => { m[w[0] + 'Wash'] = day ? w[1] : w[2]; });
+    D.roles.forEach(r => { m[r[0]] = light ? r[1] : r[2]; });
+    D.washes.forEach(w => { m[w[0] + 'Wash'] = light ? w[1] : w[2]; });
     const pick = id => () => this.setState({ sel: id });
     const ring = (on, onCol, offCol) => on ? 'outline:2px solid ' + onCol + ';outline-offset:1px;' : '';
 
@@ -416,7 +416,7 @@ class Component extends DCLogic {
     });
     const terrain = D.terr.map(t => t[0]).concat(['fog']).map(n => {
       const id = 'terrain.' + n; const it = I[id]; const hex = v(it);
-      const hatch = n === 'fog' ? 'background-image:repeating-linear-gradient(45deg,' + hex + ' 0 4px,' + (day ? '#1a2030' : '#f5efe0') + '33 4px 5px);' : '';
+      const hatch = n === 'fog' ? 'background-image:repeating-linear-gradient(45deg,' + hex + ' 0 4px,' + (light ? '#1a2030' : '#f5efe0') + '33 4px 5px);' : '';
       return { id: id, label: n, hex: hex, pressed: id === sel ? 'true' : 'false', aria: 'Terrain ' + n + ', ' + hex, pick: pick(id),
         block: 'height:26px;border-radius:4px;background:' + hex + ';' + hatch + 'border:1px solid ' + (n === 'ocean' ? '#9b2c1c' : '#d4c9b4') + ';box-sizing:border-box;', tile: tileLight(id === sel) };
     });
@@ -433,16 +433,16 @@ class Component extends DCLogic {
     let ratio = '';
     const lab = (k, r) => this.fx(r) + ':1 ' + this.verdict(k, r);
     if (it.kind === 'text' || it.kind === 'ctrl' || it.kind === 'rule') {
-      ratio = 'day ' + lab(it.kind, this.cr(it.day, D.P.light)) + ' on #f5efe0 · night ' + lab(it.kind, this.cr(it.night, D.P.night)) + ' on #0f2440';
+      ratio = 'light ' + lab(it.kind, this.cr(it.light, D.P.light)) + ' on #f5efe0 · dark ' + lab(it.kind, this.cr(it.dark, D.P.dark)) + ' on #0f2440';
     } else if (it.kind === 'bg') {
-      ratio = 'day ink @@ratio:color.role.light.ink,color.role.light.paper@@:1 · night ink @@ratio:color.role.night.ink,color.role.night.paper@@:1 (the reference pairs)';
+      ratio = 'light ink @@ratio:color.role.light.ink,color.role.light.paper@@:1 · dark ink @@ratio:color.role.dark.ink,color.role.dark.paper@@:1 (the reference pairs)';
     } else if (it.kind === 'wash') {
       const rr = D.roles.filter(r => r[0] === it.role)[0];
-      ratio = it.role + ' text on wash · day ' + lab('text', this.cr(rr[1], it.day)) + ' · night ' + lab('text', this.cr(rr[2], it.night));
+      ratio = it.role + ' text on wash · light ' + lab('text', this.cr(rr[1], it.light)) + ' · dark ' + lab('text', this.cr(rr[2], it.dark));
     } else if (it.kind === 'core') {
-      ratio = 'as text · ' + lab('text', this.cr(it.day, '#f5efe0')) + ' on parchment · ' + lab('text', this.cr(it.day, '#0f2440')) + ' on navy';
+      ratio = 'as text · ' + lab('text', this.cr(it.light, '#f5efe0')) + ' on parchment · ' + lab('text', this.cr(it.light, '#0f2440')) + ' on navy';
     } else if (it.kind === 'fill') {
-      ratio = 'day fill · ink ' + this.fx(this.cr('#1a2030', it.day)) + ':1 · parchment ' + this.fx(this.cr('#f5efe0', it.day)) + ':1';
+      ratio = 'light fill · ink ' + this.fx(this.cr('#1a2030', it.light)) + ':1 · parchment ' + this.fx(this.cr('#f5efe0', it.light)) + ':1';
     }
     const sw = h => 'width:34px;height:34px;border-radius:6px;flex:none;background:' + h + ';border:1px solid #9a8358;';
     const labels = ['sea','land','accent land','stone / built','brass'];
@@ -451,19 +451,19 @@ class Component extends DCLogic {
     const btn = on => 'font-size:13px;font-weight:600;padding:6px 18px;border-radius:999px;border:0;' + (on ? 'background:#0f2440;color:#f5efe0;' : 'background:transparent;color:#1a2030;');
 
     return {
-      modeName: day ? 'day' : 'night',
-      dayPressed: day ? 'true' : 'false', nightPressed: day ? 'false' : 'true',
-      dayBtn: btn(day), nightBtn: btn(!day),
-      toDay: () => this.setState({ mode: 'light' }),
-      toNight: () => this.setState({ mode: 'night' }),
+      appearanceName: light ? 'light' : 'dark',
+      lightPressed: light ? 'true' : 'false', darkPressed: light ? 'false' : 'true',
+      lightBtn: btn(light), darkBtn: btn(!light),
+      toLight: () => this.setState({ appearance: 'light' }),
+      toDark: () => this.setState({ appearance: 'dark' }),
       m: m,
-      panelStyle: 'height:452px;flex:none;box-sizing:border-box;border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;background:' + m.paper + ';border:1px solid ' + (day ? '#d4c9b4' : '#24476e') + ';',
-      rolesCard: 'border-radius:8px;padding:12px 16px;display:flex;flex-direction:column;gap:9px;box-sizing:border-box;background:' + m.paper + ';border:1px solid ' + (day ? '#d4c9b4' : '#24476e') + ';',
+      panelStyle: 'height:452px;flex:none;box-sizing:border-box;border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;background:' + m.paper + ';border:1px solid ' + (light ? '#d4c9b4' : '#24476e') + ';',
+      rolesCard: 'border-radius:8px;padding:12px 16px;display:flex;flex-direction:column;gap:9px;box-sizing:border-box;background:' + m.paper + ';border:1px solid ' + (light ? '#d4c9b4' : '#24476e') + ';',
       roles: roles, washSea: washSea, core: core, terrain: terrain, palettes: palettes,
       detail: {
         group: it.group, name: it.name, cssVar: it.cssVar, path: it.path,
-        day: it.day || '', night: it.night || '',
-        daySw: sw(it.day || '#f5efe0'), nightSw: sw(it.night || '#0f2440'),
+        light: it.light || '', dark: it.dark || '',
+        lightSw: sw(it.light || '#f5efe0'), darkSw: sw(it.dark || '#0f2440'),
         pairDisp: isPal ? 'none' : 'flex', stripDisp: isPal ? 'flex' : 'none',
         strip: isPal ? it.cols.map((h, i) => ({ hex: h, label: labels[i], st: 'height:30px;border-radius:4px;background:' + h + ';' })) : [],
         ratio: ratio, ratioDisp: ratio ? 'block' : 'none',

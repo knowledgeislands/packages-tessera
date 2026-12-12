@@ -1,15 +1,15 @@
 /*
  * Knowledge Islands site preview — the Chart dialect (DESIGN.md 6, 7, 12.2).
  * Values come from tokens.css (built from packages/tessera-tokens); this file only composes them.
- * Navy surfaces set data-theme="night" so the night roles (ink = parchment, muted = #a9b4c4) apply inside them.
+ * Navy surfaces set data-appearance="dark" so the dark roles (ink = parchment, muted = #a9b4c4) apply inside them.
  */
 
 :root {
   --gutter: 24px;
   --max: 1200px;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --sea-deep-night: #0b1b31;
-  --night-muted: #a9b4c4;
+  --sea-deep-dark: #0b1b31;
+  --dark-muted: #a9b4c4;
 }
 
 *,
@@ -255,7 +255,7 @@ a {
 .btn-brass:focus-visible {
   outline-color: var(--color-ink);
 }
-[data-theme='night'] .btn-brass:focus-visible {
+[data-appearance='dark'] .btn-brass:focus-visible {
   outline-color: var(--color-parchment);
 }
 .btn-outline {
@@ -463,11 +463,11 @@ a {
   border-top: 1px solid var(--rule);
 }
 
-[data-theme='night'] .kicker {
+[data-appearance='dark'] .kicker {
   color: var(--color-gold);
 }
-[data-theme='night'] .lead,
-[data-theme='night'] .muted {
+[data-appearance='dark'] .lead,
+[data-appearance='dark'] .muted {
   color: rgb(245 239 224 / 78%);
 }
 
@@ -561,7 +561,7 @@ a {
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  color: var(--night-muted);
+  color: var(--dark-muted);
   font-size: 13px;
   line-height: 1.5;
   max-width: 44ch;
@@ -599,7 +599,7 @@ a {
 
 .districts {
   border-top: 1px solid rgb(245 239 224 / 10%);
-  background: var(--sea-deep-night);
+  background: var(--sea-deep-dark);
   color: var(--ink);
 }
 .districts .wrap {
@@ -646,7 +646,7 @@ a {
 .districts span {
   display: block;
   font-size: 12.5px;
-  color: var(--night-muted);
+  color: var(--dark-muted);
 }
 
 /* Lamps flicker on the shared 8-frame loop (12 fps; DESIGN.md 11). Frame 0 under reduced motion. */
@@ -881,33 +881,33 @@ blockquote.quote p {
   gap: 20px;
   margin-bottom: 48px;
 }
-.card-night {
+.card-dark {
   border: 1px solid rgb(245 239 224 / 16%);
   border-radius: var(--radius-lg);
   padding: 28px;
   background: rgb(15 36 64 / 0.55);
 }
-.card-night .roundel {
+.card-dark .roundel {
   background: transparent;
   color: var(--color-parchment);
   margin-bottom: 20px;
 }
-.card-night h3 {
+.card-dark h3 {
   color: var(--color-parchment);
   margin-bottom: 10px;
 }
-.card-night p {
+.card-dark p {
   margin: 0;
   font-size: 15px;
   line-height: 1.6;
   color: rgb(245 239 224 / 78%);
 }
-.card-night .tag {
+.card-dark .tag {
   display: inline-block;
   margin-top: 16px;
   font-size: 12.5px;
   font-weight: 500;
-  color: var(--night-muted);
+  color: var(--dark-muted);
   border: 1px solid rgb(169 180 196 / 45%);
   border-radius: var(--radius-sm);
   padding: 2px 8px;
@@ -1134,7 +1134,7 @@ blockquote.quote p {
 /* ---------- Footer ---------- */
 
 .site-footer {
-  background: var(--sea-deep-night);
+  background: var(--sea-deep-dark);
   color: var(--ink);
   padding-block: 64px 40px;
   font-size: 15px;
@@ -1162,7 +1162,7 @@ blockquote.quote p {
   margin: 0 0 6px;
 }
 .site-footer h2 + .meta {
-  color: var(--night-muted);
+  color: var(--dark-muted);
   margin: 0 0 12px;
 }
 .site-footer ul {
@@ -1187,7 +1187,7 @@ blockquote.quote p {
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  color: var(--night-muted);
+  color: var(--dark-muted);
   font-size: 13px;
 }
 .foot-base code {
@@ -1212,7 +1212,7 @@ blockquote.quote p {
 }
 .crumbs {
   font-size: 13px;
-  color: var(--night-muted);
+  color: var(--dark-muted);
   margin: 0 0 20px;
 }
 .crumbs a {
@@ -1270,7 +1270,7 @@ blockquote.quote p {
   font-variant-numeric: tabular-nums;
 }
 .chip[aria-pressed='true'] .n {
-  color: var(--night-muted);
+  color: var(--dark-muted);
 }
 .guide-section {
   padding-block: 56px 8px;
@@ -1361,7 +1361,7 @@ blockquote.quote p {
   outline: 1px dashed var(--warn);
   outline-offset: -1px;
 }
-[data-theme='night'] .badge-agreed {
+[data-appearance='dark'] .badge-agreed {
   background: rgb(159 187 216 / 14%);
 }
 .sym-note {
