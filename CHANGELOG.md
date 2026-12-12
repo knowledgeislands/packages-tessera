@@ -2,7 +2,7 @@
 
 Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`. Every package is released at the same version and tagged `v<version>`; a consumer re-vendors each package it uses. A breaking change is marked **Breaking**, with what a consumer must change.
 
-## Unreleased
+## 0.4.1
 
 Tessera is a rendering kit only (decision TESSERA-EXTRACT a, 12 December 2026): the hex map, tiles, symbols, icons, art and ready-made renderings. The part that is the Knowledge Islands website's interface moves to the site repository, `apps-knowledgeislands.info`. No package changes, so no lock or vendored copy is affected.
 
