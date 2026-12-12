@@ -10,7 +10,7 @@ One palette, two papers: light is the printed chart and dark is the same chart b
 
 ## Appearance and theme
 
-The setting is **appearance**, with the values `light`, `dark` and `system` (follow the operating system). It is set with `data-appearance` on any element, and it replaces "mode", "day" and "night". A **theme** is the palette only (this one is the Tessera chart palette); it declares the appearances it supports in `tokens.json` (`uk.knowledgeislands.appearances`, read as `appearances`). A theme that supports only one appearance fixes the setting: the appearance control is shown disabled with that value while the theme is chosen (`fixedAppearance()` returns `'light'`, `'dark'` or `undefined`), and the root carries `data-appearance-fixed="light|dark"`. The types are `Appearance` (`light` or `dark`) and `AppearancePreference` (`Appearance` or `system`). This is the one appearance vocabulary shared with Stoa and Atrium. The Tessera palette supports both.
+The setting is **appearance**, with the values `light`, `dark` and `system` (follow the operating system). It is set with `data-appearance` on any element, and it replaces "mode", "day" and "night". A **theme** is the palette only (this one is the Tessera chart palette); it declares the appearances it supports in `tokens.json` (`uk.knowledgeislands.appearances`, read as `appearances`). A theme that supports only one appearance fixes the setting: the appearance control is shown disabled with that value while the theme is chosen (`fixedAppearance(appearances?)` takes the appearances list, because Tessera has no theme object, and returns `'light'`, `'dark'` or `undefined`), and the root carries `data-appearance-fixed="light|dark"`. The types are `Appearance` (`light` or `dark`) and `AppearancePreference` (`Appearance` or `system`). This is the one appearance vocabulary shared with Stoa and Atrium. The Tessera palette supports both.
 
 ## Where the values live
 
@@ -36,10 +36,10 @@ The site's palette is kept verbatim and the local app's derived values are promo
 
 ## Semantic roles
 
-Each role maps to a core colour in light (ink, muted, accent = ocean, ok = forest, teal, warn = text gold, bad = rust) and has its own dark value. Every foreground role holds 4.5:1 on its paper in both appearances. The values match PDR-KI-OBSERVA-002, which already called this appearance "dark": when the Observatory re-vendored them from this repository (PDR-KI-OBSERVA-008), its role colours and washes matched the values it had derived and holds by test, hex for hex, so the move changed where the values come from, not what the screen shows. The app's recorded contrast ratios in [PDR-KI-OBSERVA-002](https://github.com/knowledgeislands/apps-observatory.local/blob/main/docs/decisions/PDR-KI-OBSERVA-002-observatory-design-language.md) and its tests are the evidence.
+Each role maps to a core colour in light (ink, muted, accent = ocean, ok = forest, teal, warn = text gold, bad = rust) and has its own dark value. Every foreground role holds 4.5:1 on its paper in both appearances.
 
-- **Dark is the reference rendering** ([GDR-KI-DESIGN-010](../decisions/GDR-KI-DESIGN-010-night-as-the-reference-rendering.md)). Mock up and judge dark first, then check light.
-- The app shell follows the OS appearance (`prefers-color-scheme`). The site follows it too, with a small manual toggle that sets `data-appearance` ([GDR-KI-DESIGN-025](../decisions/GDR-KI-DESIGN-025-night-on-the-public-site-follow-the-os-with-a-manual-toggle.md)).
+- **Dark is the reference rendering**. Mock up and judge dark first, then check light.
+- The app shell follows the OS appearance (`prefers-color-scheme`). The site follows it too, with a small manual toggle that sets `data-appearance`.
 - Dark muted is a cool neutral on purpose. Sandstone shares gold's hue, so metadata in sandstone would read as warning. Gold means attention, alone.
 
 ## Washes
@@ -62,7 +62,7 @@ Never draw a control's edge in the rule colour.
 
 `color.sea` holds five fills per appearance: `deep` for open ocean far from land, `sea` for default water, `shallow` for water within one hex of land, `current` for current lines and `lane` for trade-route lanes. Dark `sea` is the dark paper.
 
-**On the flat chart, ocean hexes take the appearance's `sea`.** The renderer paints them so unless a caller supplies its own ocean colour. `color.tile.water` (a deeper blue) is the water of the isometric tiles only; it is never the flat chart's sea. `color.terrain.ocean` is its deprecated alias ([GDR-KI-DESIGN-023](../decisions/GDR-KI-DESIGN-023-token-additions-and-the-isometric-water-token-tokens-0-2-0.md)).
+**On the flat chart, ocean hexes take the appearance's `sea`.** The renderer paints them so unless a caller supplies its own ocean colour. `color.tile.water` (a deeper blue) is the water of the isometric tiles only; it is never the flat chart's sea. `color.terrain.ocean` is its deprecated alias.
 
 ## Terrain fills (flat)
 
@@ -75,7 +75,7 @@ Never draw a control's edge in the rule colour.
 
 ### Fog
 
-**Fog is a map state, not a terrain.** It is a diagonal hatch laid over whatever lies beneath, marking uncharted or unobserved hexes. Its colour is the token `color.fog`: `#cfd3d6` in light (ink on it 10.78:1) and `#657384` in the dark appearance, as `--fog` ([GDR-KI-DESIGN-023](../decisions/GDR-KI-DESIGN-023-token-additions-and-the-isometric-water-token-tokens-0-2-0.md)).
+**Fog is a map state, not a terrain.** It is a diagonal hatch laid over whatever lies beneath, marking uncharted or unobserved hexes. Its colour is the token `color.fog`: `#cfd3d6` in light (ink on it 10.78:1) and `#657384` in the dark appearance, as `--fog`.
 
 ## Per-island palettes
 

@@ -9,6 +9,7 @@ import type { Decorator, Preview } from '@storybook/web-components-vite'
 import { setCustomElementsManifest } from '@storybook/web-components-vite'
 import manifest from 'tessera/custom-elements.json'
 import { fixedAppearance } from 'tessera-tokens'
+import { applyAppearance } from '../src/appearance.ts'
 
 setCustomElementsManifest(manifest)
 
@@ -18,13 +19,7 @@ setCustomElementsManifest(manifest)
  * also carries `data-appearance-fixed` with that appearance.
  */
 const withAppearance: Decorator = (story, context) => {
-  const fixed = fixedAppearance()
-  const appearance = fixed ?? String(context.globals['appearance'] ?? '')
-  const root = document.documentElement
-  if (appearance) root.dataset['appearance'] = appearance
-  else delete root.dataset['appearance']
-  if (fixed) root.dataset['appearanceFixed'] = fixed
-  else delete root.dataset['appearanceFixed']
+  applyAppearance(document.documentElement.dataset, String(context.globals['appearance'] ?? ''), fixedAppearance())
   return story()
 }
 

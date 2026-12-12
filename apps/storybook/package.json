@@ -21,7 +21,7 @@
   "scripts": {
     "build": "storybook build --output-dir dist --quiet",
     "dev": "storybook dev --port 6006 --no-open",
-    "test": "bun test observatory",
+    "test": "bun test observatory src site-preview",
     "typecheck": "tsc --noEmit -p ."
   },
   "type": "module"
