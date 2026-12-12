@@ -42,7 +42,7 @@ contrastRatio(tokens.roles.light.warn, tokens.roles.light.paper) // 5.15
 
 - `tokens`: every value, resolved and typed; `tokenDocument` is the raw DTCG tree.
 - Name lists and unions: `coreNames`, `roleNames`, `textRoles`, `washNames`, `terrainNames`, `seaNames`, `fontNames`, `spaceSteps`, `radiusNames`, `loopLengths`, `durationNames`.
-- `appearances`, `fixedAppearance(appearances?)`: the appearances the palette declares it supports (`light` and `dark`), and, from the appearances list it is given (it defaults to the palette's, because Tessera has no theme object), the one appearance, `'light'`, `'dark'` or `undefined`, that a palette supporting only one fixes the setting to. A surface that is fixed carries `data-appearance-fixed="light|dark"` on its root. The types are `Appearance` (`'light' | 'dark'`) and `AppearancePreference` (`Appearance | 'system'`). A theme is the palette only; the appearance is `light`, `dark` or `system`, set with `data-appearance`.
+- `appearances`, `fixedAppearance(appearances?)`: the appearances the palette declares it supports (`light` and `dark`), and, from the appearances list it is given (it defaults to the palette's, because Tessera has no colour theme object), the one appearance, `'light'`, `'dark'` or `undefined`, that a palette supporting only one fixes the setting to. A surface that is fixed carries `data-appearance-fixed="light|dark"` on its root. The types are `Appearance` (`'light' | 'dark'`) and `AppearancePreference` (`Appearance | 'system'`). A theme is the palette only; the appearance is `light`, `dark` or `system`, set with `data-appearance`.
 - `resolveValue(value)`: follows a DTCG alias to its value.
 - Colour: `parseHex`, `toHex`, `mix(a, b, t)` (sRGB, as CSS `color-mix(in srgb, …)`).
 - `darkTerrain(fills?)`: the dark chart's terrain fills, each light fill mixed 45 % into navy (`darkTerrainAmount`).
@@ -58,7 +58,7 @@ contrastRatio(tokens.roles.light.warn, tokens.roles.light.paper) // 5.15
 
 The tests hold every text role at 4.5:1 on paper, the boundary at 3:1, and each role's text (and ink) at 4.5:1 on its own wash, in both appearances. Current values:
 
-| Theme | ink | muted | accent | ok | teal | warn | bad | boundary | ok wash | warn wash | bad wash |
+| Appearance | ink | muted | accent | ok | teal | warn | bad | boundary | ok wash | warn wash | bad wash |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | light | 14.16 | 6.56 | 10.13 | 6.93 | 4.97 | 5.15 | 6.61 | 3.18 | 5.79 | 4.85 | 5.47 |
 | dark | 13.59 | 7.43 | 7.85 | 7.85 | 7.71 | 5.85 | 6.85 | 3.43 | 6.20 | 5.24 | 5.66 |

@@ -10,7 +10,7 @@ These are the floors every surface holds, in light and dark, in both dialects. A
 
 | Area | Floor |
 | --- | --- |
-| Text contrast | At least **4.5:1** for every foreground role on its paper and on its wash, both themes, both dialects; held by test |
+| Text contrast | At least **4.5:1** for every foreground role on its paper and on its wash, both appearances, both dialects; held by test |
 | Large display text (site, 24 px and above) | Still at least 4.5:1: Cormorant's thin strokes do not earn the large-text allowance |
 | Control boundaries | At least **3:1** (`--boundary`) |
 | Focus | Visible on every focusable element: a 2 px `--accent` outline with a 2 px offset (on gold buttons, a 2 px ink outline); on hexes, the hex outline; never removed |

@@ -9,7 +9,7 @@ import type { Decorator, Preview } from '@storybook/web-components-vite'
 import { setCustomElementsManifest } from '@storybook/web-components-vite'
 import manifest from 'tessera/custom-elements.json'
 import { fixedAppearance } from 'tessera-tokens'
-import { applyAppearance } from '../src/appearance.ts'
+import { appearanceItems, applyAppearance } from '../src/appearance.ts'
 
 setCustomElementsManifest(manifest)
 
@@ -39,16 +39,12 @@ const preview: Preview = {
       toolbar: {
         title: 'Appearance',
         icon: 'mirror',
-        items: [
-          { value: '', title: 'System' },
-          { value: 'light', title: 'Light' },
-          { value: 'dark', title: 'Dark' }
-        ],
+        items: appearanceItems(fixedAppearance()),
         dynamicTitle: true
       }
     }
   },
-  initialGlobals: { appearance: '' }
+  initialGlobals: { appearance: fixedAppearance() ?? '' }
 }
 
 export default preview

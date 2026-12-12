@@ -8,9 +8,9 @@ ki-updated: 2026-10-19
 
 One palette, two papers: light is the printed chart and dark is the same chart by lantern-light. The values live in [`packages/tessera-tokens/tokens.json`](../../packages/tessera-tokens/tokens.json) (DTCG) and the token build turns them into CSS custom properties, a typed module and a digest; the measured contrast ratios are in the [tokens README](../../packages/tessera-tokens/README.md#contrast-floors), held by its tests. This file holds what the values cannot say: what each colour is for, how roles, washes, edges, sea and terrain are used, the per-island palettes, and the usage rules.
 
-## Appearance and theme
+## Appearance and colour theme
 
-The setting is **appearance**, with the values `light`, `dark` and `system` (follow the operating system). It is set with `data-appearance` on any element, and it replaces "mode", "day" and "night". A **theme** is the palette only (this one is the Tessera chart palette); it declares the appearances it supports in `tokens.json` (`uk.knowledgeislands.appearances`, read as `appearances`). A theme that supports only one appearance fixes the setting: the appearance control is shown disabled with that value while the theme is chosen (`fixedAppearance(appearances?)` takes the appearances list, because Tessera has no theme object, and returns `'light'`, `'dark'` or `undefined`), and the root carries `data-appearance-fixed="light|dark"`. The types are `Appearance` (`light` or `dark`) and `AppearancePreference` (`Appearance` or `system`). This is the one appearance vocabulary shared with Stoa and Atrium. The Tessera palette supports both.
+The setting is **appearance**, with the values `light`, `dark` and `system` (follow the operating system). It is set with `data-appearance` on any element, and it replaces "mode", "day" and "night". A **colour theme** is a theme that changes colour only; a theme may change any design token, and the bundled themes are colour themes. This one is the Tessera chart palette. A colour theme declares the appearances it supports in `tokens.json` (`uk.knowledgeislands.appearances`, read as `appearances`). A colour theme that supports only one appearance fixes the setting: the appearance control is shown disabled with that value while the colour theme is chosen (`fixedAppearance(appearances?)` takes the appearances list, because Tessera has no colour theme object, and returns `'light'`, `'dark'` or `undefined`), and the root carries `data-appearance-fixed="light|dark"`. The types are `Appearance` (`light` or `dark`) and `AppearancePreference` (`Appearance` or `system`). This is the one appearance vocabulary shared with Stoa and Atrium. The Tessera palette supports both.
 
 ## Where the values live
 
@@ -97,5 +97,5 @@ A palette recolours terrain and buildings in the art. It never changes semantic 
 3. **Colour is never the only carrier of meaning.** Every status has a word; every terrain has a pattern; every signal has a shape (lantern, reef, fog).
 4. One brass call to action per view. Gold elsewhere means attention.
 5. No neon, no saturated RGB, no gradients beyond soft atmospheric ones in illustration. UI surfaces are flat.
-6. Dark is the same chart by lantern-light, not a separate "gamer" theme: same hues, adjusted lightness.
+6. Dark is the same chart by lantern-light, not a separate "gamer" colour theme: same hues, adjusted lightness.
 7. Every colour role keeps its contrast floor in light and dark ([accessibility.md](accessibility.md)). A change that drops a pair below its floor fails review.

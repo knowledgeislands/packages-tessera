@@ -15,3 +15,21 @@ export function applyAppearance(
   if (fixed) dataset['appearanceFixed'] = fixed
   else delete dataset['appearanceFixed']
 }
+
+export interface AppearanceItem {
+  readonly value: string
+  readonly title: string
+}
+
+/**
+ * The Appearance toolbar's items: System, Light and Dark while the palette is free; only the fixed appearance when a
+ * palette fixes it, so the toolbar offers nothing else and shows that value.
+ */
+export function appearanceItems(fixed: Appearance | undefined): AppearanceItem[] {
+  if (fixed) return [{ value: fixed, title: fixed === 'dark' ? 'Dark' : 'Light' }]
+  return [
+    { value: '', title: 'System' },
+    { value: 'light', title: 'Light' },
+    { value: 'dark', title: 'Dark' }
+  ]
+}

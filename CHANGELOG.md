@@ -2,6 +2,14 @@
 
 Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`. Every package is released at the same version and tagged `v<version>`; a consumer re-vendors each package it uses. A breaking change is marked **Breaking**, with what a consumer must change.
 
+## Unreleased
+
+A theme may change any design token; a **colour theme** changes colour only, and the bundled themes are colour themes. Tessera's palette is a colour theme, and its docs and comments now say so. Nothing breaks: no export, attribute or token is renamed.
+
+- Docs and comments: `DESIGN.md`, `docs/spec/colour.md` (the section is now "Appearance and colour theme"), `accessibility.md`, `tiles-and-buildings.md`, the tokens and tiles READMEs, the modern tile brief and the `appearances` and `fixedAppearance` comments say colour theme where they said theme for the palette. The tokens README's contrast table is headed Appearance, not Theme.
+- Kept as they are, because renaming would break a schema, a tool or a published name: the catalogue `themes` key (the vendored catalogue schema names it), `theme.css` and `renderTailwindTheme` (Tailwind's `@theme`), the `theme` icon, the `themeNote` field in the tile manifest, and the retired `theme` attribute warning on `<tessera-hexmap>`. The decision records keep their wording.
+- Storybook: the Appearance toolbar lists only the fixed appearance, and starts on it, when a palette fixes the appearance; it still offers System, Light and Dark when the palette supports both. Checked in headless Chrome: each choice sets `data-appearance` on the preview, System follows the operating system, and a dark-only palette leaves one item, Dark.
+
 ## 0.6.0
 
 Tessera's appearance names now match the one vocabulary used across Stoa, Atrium and Tessera.

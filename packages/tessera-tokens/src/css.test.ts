@@ -87,7 +87,7 @@ describe('appearance declaration', () => {
     expect(fixedAppearance()).toBeUndefined()
   })
 
-  test('a theme supporting one appearance fixes the setting to it', () => {
+  test('a colour theme supporting one appearance fixes the setting to it', () => {
     expect(fixedAppearance(['dark'])).toBe('dark')
     expect(fixedAppearance(['light'])).toBe('light')
   })
