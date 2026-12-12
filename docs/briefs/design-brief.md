@@ -298,7 +298,7 @@ The world enters the Observatory as one new instrument and a set of small marks,
 | Act | **Machine** | Rig; MCP servers; Automation's schedules | The host: tooling, drift, services, connections, jobs |
 | Extend | **Extensions** | Artifacts; the switchboard | Core and island extensions, on or off per scope |
 
-The shell's job switch (Observe · Attend · Act · Extend) shows only that job's instruments, so the tab bar shrinks from fifteen (sixteen with the chart) to two to five. Existing work items (KI-OBSERVA-VIS-021 to -024) carry over to the instrument that absorbs them; the change is a PDR in its own right. (The patterns are now specified in the [site interface guide](https://github.com/knowledgeislands/apps-knowledgeislands.info/blob/main/docs/guides/developer/site-interface.md).)
+The shell's job switch (Observe · Attend · Act · Extend) shows only that job's instruments, so the tab bar shrinks from fifteen (sixteen with the chart) to two to five. Existing work items (KI-OBSERVA-VIS-021 to -024) carry over to the instrument that absorbs them; the change is a PDR in its own right. (The patterns are now specified in the [site interface guide](https://github.com/knowledgeislands/apps-knowledgeislands.info/blob/main/docs/guides/developer/site-interface.md).) Retired: kept as it was, not maintained.
 
 ## Tooling and asset pipeline
 

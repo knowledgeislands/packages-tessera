@@ -6,7 +6,7 @@
 
 - `packages/tessera`, `packages/tessera-assets`, `packages/tessera-tokens`, `packages/tessera-icons`, `packages/tessera-symbols`, `packages/tessera-tiles` and `packages/tessera-hexmap` are the exact trees consumers vendor, each copied and locked on its own (ELEMENTS-MULTI). Each holds its source, tests, data and the vendoring tools in `tooling/`, and its `tsconfig.json` stands alone. `packages/tessera` also ships `custom-elements.json`.
 - `packages/boundaries` (`tessera-boundaries`) proves the module boundaries `.dependency-cruiser.ts` states and the package rules, with the checker installed apart in `tooling/depcruise/`. It is never vendored.
-- `apps/storybook/` is Storybook for web components on Vite, built to static files: every part on its own by atomic level, with the Observatory preview as a template and the site preview as pages. It is the visual check before a release.
+- `apps/storybook/` is Storybook for web components on Vite, built to static files: every part on its own by atomic level, with the Observatory preview as a template (the preview is retired: kept as it was, not maintained) and the site preview as pages. It is the visual check before a release.
 - `packages/tessera-assets` holds Tessera's own brand art: the Arcadia painting, the logo roundel and favicon, and the site preview's hero and plate. `scripts/assets.ts` writes it from its sources in this repository, and `bun run test` fails when a copy is stale. It carries Tessera's brand only, never a consumer organisation's.
 - `scripts/manifest.ts` writes `packages/tessera/custom-elements.json` with the Custom Elements Manifest analyser; `bun run test` fails when it is stale.
 - `CHANGELOG.md` records each release, with breaking changes marked.
@@ -46,7 +46,7 @@ A consumer exposes the tools of each package it vendors as `self:<package>:<verb
 Run commands from the repository root.
 
 - `bun install` installs the tools and binds the commit hooks in `.githooks/`, which run lint-staged, Syncpack and Commitlint.
-- `bun run test` runs each workspace's tests through Turborepo, including the boundary proof and the Observatory helpers, then the design-review generators and the manifest check.
+- `bun run test` runs each workspace's tests through Turborepo, including the boundary proof and the Observatory helpers (retired: kept as it was, not maintained), then the design-review generators and the manifest check.
 - `bun run self:typecheck` type-checks every workspace.
 - `bun run self:lint` runs Biome; `bunx rumdl check .` checks the Markdown.
 - `bun run self:storybook` serves Storybook on <http://localhost:6006/>, and `bun run self:storybook:build` writes it to `apps/storybook/dist/`.

@@ -11,7 +11,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "A reskinned, read-only Observatory front end drawn with Tessera: the shell, the four jobs and their instruments, and the Map of Known Lands. Here it reads an invented sample estate, never a live Observatory; its styles are the template's own and live only while the story is open."
+          "Retired: kept as it was, not maintained. A reskinned, read-only Observatory front end drawn with Tessera: the shell, the four jobs and their instruments, and the Map of Known Lands. Here it reads an invented sample estate, never a live Observatory; its styles are the template's own and live only while the story is open."
       }
     }
   },

@@ -1,6 +1,6 @@
 # Observatory overhaul — design spec
 
-**Retired.** The Observatory is retired under its own change (ki.cairn change 35) and is frozen on point-in-time copies of its dependencies (CANON-STRUCTURE a, Kris, 12 December 2026). This is kept as it was and is not maintained; where it ends up is for change 35 to decide.
+**Retired: kept as it was, not maintained.**
 
 Draft for review, 18 October 2026; brought in line with the app on 19 October 2026, where the Observatory's build showed the app knew better (its design hand-off of that date). The seven boards in this folder show every rule below; this file states the rules once.
 

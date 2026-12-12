@@ -1,6 +1,6 @@
 # Observatory preview
 
-**Retired.** The Observatory is retired under its own change (ki.cairn change 35) and is frozen on point-in-time copies of its dependencies (CANON-STRUCTURE a, Kris, 12 December 2026). This is kept as it was and is not maintained; where it ends up is for change 35 to decide.
+**Retired: kept as it was, not maintained.**
 
 A reskinned, read-only front end for the local Observatory (`apps-observatory.local`), drawn with Tessera: the chart at night or the light chart, following the system theme until you choose with the toggle, dense tables, cartographic line glyphs and a hex Map of Known Lands.
 
