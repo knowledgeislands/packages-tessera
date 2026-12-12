@@ -2,7 +2,7 @@
 
 Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`. Every package is released at the same version and tagged `v<version>`; a consumer re-vendors each package it uses. A breaking change is marked **Breaking**, with what a consumer must change.
 
-## Unreleased
+## 0.6.1
 
 A theme may change any design token; a **colour theme** changes colour only, and the bundled themes are colour themes. Tessera's palette is a colour theme, and its docs and comments now say so. Nothing breaks: no export, attribute or token is renamed.
 
