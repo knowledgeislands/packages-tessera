@@ -61,6 +61,8 @@ The site's own interface patterns (journey rail, archetype card, principle strip
 
 ## App patterns (Instrument)
 
+**Retired.** The Observatory is retired under its own change (ki.cairn change 35) and is frozen on point-in-time copies of its dependencies (CANON-STRUCTURE a, Kris, 12 December 2026). This is kept as it was and is not maintained; where it ends up is for change 35 to decide.
+
 The job switch and the instrument tabs are specified in the site repository's [site interface guide](https://github.com/knowledgeislands/apps-knowledgeislands.info/blob/main/docs/guides/developer/site-interface.md).
 
 | Pattern | Anatomy | Rules |
