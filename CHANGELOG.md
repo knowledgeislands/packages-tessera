@@ -2,7 +2,7 @@
 
 Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`. Every package is released at the same version and tagged `v<version>`; a consumer re-vendors each package it uses. A breaking change is marked **Breaking**, with what a consumer must change.
 
-## Unreleased
+## 0.6.0
 
 Tessera's appearance names now match the one vocabulary used across Stoa, Atrium and Tessera.
 
