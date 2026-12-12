@@ -21,6 +21,17 @@ import { arcadia, mix, renderIso, splice } from './build-hero.ts'
 const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '..', '..', '..')
 const tokens = JSON.parse(readFileSync(join(root, 'packages/tessera-tokens/tokens.json'), 'utf8'))
+/** The one appearance the palette fixes (`fixedAppearance`, as `tessera-tokens` computes it), or undefined. */
+const declared: string[] = tokens['$extensions']['uk.knowledgeislands.appearances']
+const fixed = declared.length === 1 ? declared[0] : undefined
+/** Sets or clears `data-appearance-fixed` (and pins `data-appearance`) on the page's root element. */
+const withFixed = (page: string): string =>
+  page.replace(/<html([^>]*?)>/, (_m, attrs: string) => {
+    const rest = attrs.replace(/\s+data-appearance(-fixed)?="[^"]*"/g, '')
+    return fixed
+      ? `<html${rest} data-appearance="${fixed}" data-appearance-fixed="${fixed}">`
+      : `<html${rest} data-appearance="light">`
+  })
 const terrainFill: Record<string, string> = Object.fromEntries(
   Object.entries(tokens.color.terrain as Record<string, { $value: string }>).map(([k, v]) => [k, v.$value])
 )
@@ -328,7 +339,7 @@ index = splice(
   'banner',
   renderIso(arcadia, { w: 58, appearance: 'dark', lamps: true, lanes: true, pad: [20, 120, 10, 60], id: 'banner', title: 'Arcadia at night' })
 )
-writeFileSync(indexPath, index)
+writeFileSync(indexPath, withFixed(index))
 
 const guidePath = join(here, 'field-guide.html')
 let guide = readFileSync(guidePath, 'utf8')
@@ -339,6 +350,6 @@ guide = splice(guide, 'footer', footer())
 guide = splice(guide, 'filters', filters)
 guide = splice(guide, 'symbols', sections)
 guide = splice(guide, 'howmap', howMap())
-writeFileSync(guidePath, guide)
+writeFileSync(guidePath, withFixed(guide))
 
 console.log(`index.html and field-guide.html: ${symbols.length} symbols, ${iconNames.length} glyphs from packages/tessera-icons`)

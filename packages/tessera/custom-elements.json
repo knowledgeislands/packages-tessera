@@ -284,7 +284,7 @@
               "name": "appearance",
               "privacy": "public",
               "type": {
-                "text": "FlatAppearance | 'system'"
+                "text": "AppearancePreference"
               },
               "description": "`light` (parchment), `dark` (navy) or `system`, which follows the nearest `data-appearance` ancestor and then\n`prefers-color-scheme`. Defaults to `light`.",
               "default": "'light'",
@@ -348,7 +348,7 @@
               "privacy": "private",
               "return": {
                 "type": {
-                  "text": "FlatAppearance"
+                  "text": "Appearance"
                 }
               },
               "description": "The appearance drawn: `system` is the nearest `data-appearance` ancestor, else the operating system's."
@@ -463,7 +463,7 @@
             {
               "name": "appearance",
               "type": {
-                "text": "FlatAppearance | 'system'"
+                "text": "AppearancePreference"
               },
               "description": "`light` (parchment), `dark` (navy) or `system`, which follows the nearest `data-appearance` ancestor and then\n`prefers-color-scheme`. Defaults to `light`.",
               "default": "'light'",

@@ -1,6 +1,5 @@
 import {
   type Axial,
-  type FlatAppearance,
   type FlatLayout,
   fmt,
   hexCorners,
@@ -10,7 +9,7 @@ import {
   renderFlatLayers,
   toPixel
 } from 'tessera-hexmap'
-import { tokens } from 'tessera-tokens'
+import { type Appearance, tokens } from 'tessera-tokens'
 import { api } from '../api.ts'
 import { h, replace, s } from '../dom.ts'
 import { name, owner, plural, tally, when } from '../format.ts'
@@ -108,10 +107,10 @@ export function nearestToward(from: Point, direction: Point, others: { at: Point
 }
 
 /** The lane colour for the chart's theme (docs/spec/colour.md `--lane`). */
-const laneColour = (theme: FlatAppearance): string => tokens.sea[theme].lane
+const laneColour = (theme: Appearance): string => tokens.sea[theme].lane
 
 interface DrawOptions {
-  theme: FlatAppearance
+  theme: Appearance
   /** A territory to keep bright while the others dim. */
   highlight: string | null
   /** The repository the shell is filtered to, if any. */

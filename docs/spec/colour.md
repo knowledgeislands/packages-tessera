@@ -10,7 +10,7 @@ One palette, two papers: light is the printed chart and dark is the same chart b
 
 ## Appearance and theme
 
-The setting is **appearance**, with the values `light`, `dark` and `system` (follow the operating system). It is set with `data-appearance` on any element, and it replaces "mode", "day" and "night". A **theme** is the palette only (this one is the Tessera chart palette); it declares the appearances it supports in `tokens.json` (`uk.knowledgeislands.appearances`, read as `supportedAppearances`). A theme that supports only one appearance fixes the setting: the appearance control is shown disabled with that value while the theme is chosen (`fixedAppearance()` returns it). The Tessera palette supports both.
+The setting is **appearance**, with the values `light`, `dark` and `system` (follow the operating system). It is set with `data-appearance` on any element, and it replaces "mode", "day" and "night". A **theme** is the palette only (this one is the Tessera chart palette); it declares the appearances it supports in `tokens.json` (`uk.knowledgeislands.appearances`, read as `appearances`). A theme that supports only one appearance fixes the setting: the appearance control is shown disabled with that value while the theme is chosen (`fixedAppearance()` returns `'light'`, `'dark'` or `undefined`), and the root carries `data-appearance-fixed="light|dark"`. The types are `Appearance` (`light` or `dark`) and `AppearancePreference` (`Appearance` or `system`). This is the one appearance vocabulary shared with Stoa and Atrium. The Tessera palette supports both.
 
 ## Where the values live
 

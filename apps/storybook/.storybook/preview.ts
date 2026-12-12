@@ -14,12 +14,17 @@ setCustomElementsManifest(manifest)
 
 /**
  * Sets `data-appearance` on the preview's page, as a site's appearance switch would; empty follows the system. A
- * palette that supports one appearance fixes it (`fixedAppearance`), whatever the toolbar says.
+ * palette that supports one appearance fixes it (`fixedAppearance`), whatever the toolbar says, and the page then
+ * also carries `data-appearance-fixed` with that appearance.
  */
 const withAppearance: Decorator = (story, context) => {
-  const appearance = fixedAppearance() ?? String(context.globals['appearance'] ?? '')
-  if (appearance) document.documentElement.dataset['appearance'] = appearance
-  else delete document.documentElement.dataset['appearance']
+  const fixed = fixedAppearance()
+  const appearance = fixed ?? String(context.globals['appearance'] ?? '')
+  const root = document.documentElement
+  if (appearance) root.dataset['appearance'] = appearance
+  else delete root.dataset['appearance']
+  if (fixed) root.dataset['appearanceFixed'] = fixed
+  else delete root.dataset['appearanceFixed']
   return story()
 }
 

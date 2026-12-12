@@ -3,7 +3,6 @@ import { unsafeSVG } from 'lit/directives/unsafe-svg.js'
 import {
   type Axial,
   axialToOffset,
-  type FlatAppearance,
   type FlatLayout,
   type GlyphResolver,
   type IslandMap,
@@ -16,6 +15,7 @@ import {
   validateIslandMap
 } from 'tessera-hexmap'
 import { iconBodies, isIconName } from 'tessera-icons'
+import type { Appearance, AppearancePreference } from 'tessera-tokens'
 import { boxReset, define } from './base.ts'
 
 /** The default structure glyphs: the Knowledge Islands line glyph whose name is the structure id. */
@@ -129,7 +129,7 @@ export class TesseraHexmap extends LitElement {
    * `light` (parchment), `dark` (navy) or `system`, which follows the nearest `data-appearance` ancestor and then
    * `prefers-color-scheme`. Defaults to `light`.
    */
-  declare appearance: FlatAppearance | 'system'
+  declare appearance: AppearancePreference
   /** Structure glyphs; defaults to the icons package. */
   declare glyph: GlyphResolver
   /** The hex ringed as selected, `{ q, r }`. */
@@ -178,7 +178,7 @@ export class TesseraHexmap extends LitElement {
   }
 
   /** The appearance drawn: `system` is the nearest `data-appearance` ancestor, else the operating system's. */
-  #resolved(): FlatAppearance {
+  #resolved(): Appearance {
     if (this.appearance === 'dark' || this.appearance === 'light') return this.appearance
     if (this.appearance === 'system') {
       const pinned = this.closest('[data-appearance]')?.getAttribute('data-appearance')

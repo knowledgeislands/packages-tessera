@@ -2,6 +2,16 @@
 
 Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`. Every package is released at the same version and tagged `v<version>`; a consumer re-vendors each package it uses. A breaking change is marked **Breaking**, with what a consumer must change.
 
+## Unreleased
+
+Tessera's appearance names now match the one vocabulary used across Stoa, Atrium and Tessera.
+
+- **Breaking** only for a consumer that imports `supportedAppearances`, the hex map's appearance types or `flatAppearances`. Re-vendor `tessera-tokens`, `tessera-hexmap` and `tessera` if you use them.
+  - `supportedAppearances` is `appearances` in `tessera-tokens`. Remedy: import `appearances` instead. The earlier `appearances` export (the list of all appearances) is replaced by the palette's declared list, which holds the same `light` and `dark` for this palette.
+  - `FlatAppearance` and `ArchipelagoAppearance` are gone from `tessera-hexmap`. Remedy: use `Appearance` (`'light' | 'dark'`) and `AppearancePreference` (`'system' | 'light' | 'dark'`), both exported from `tessera-tokens`. `flatAppearances` and `archipelagoAppearances` are gone; use `appearances` from `tessera-tokens`.
+- `fixedAppearance(appearances?)` returns `'light' | 'dark' | undefined` and is exported from `tessera-tokens`. A surface whose palette fixes the appearance carries `data-appearance-fixed="light|dark"` on its root; the Storybook decorator and the site preview build set it. The Tessera palette supports both appearances, so neither sets it today. The `uk.knowledgeislands.appearances` extension in `tokens.json` is unchanged.
+- The `<tessera-hexmap>` manifest types its `appearance` property as `AppearancePreference`.
+
 ## 0.5.0
 
 The setting is **appearance** everywhere, with the values `light`, `dark` and `system`, and the toggle attribute is `data-appearance` (12 December 2026). It replaces "mode", "day" and "night". A **theme** is the palette only and declares the appearances it supports. Nothing visual changes: only names, attributes and words.
