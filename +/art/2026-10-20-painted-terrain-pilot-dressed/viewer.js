@@ -262,7 +262,7 @@ window.addEventListener('openai:set_globals',event=>{
   if(event.detail?.globals?.widgetState){restore(event.detail.globals.widgetState);draw()}
 })
 new ResizeObserver(schedule).observe(canvas)
-new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']})
+new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-appearance']})
 const load=src=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src})
 Promise.all([
   load(encoded.stone).then(im=>{images.stone=im}),

@@ -284,9 +284,9 @@
               "name": "appearance",
               "privacy": "public",
               "type": {
-                "text": "FlatAppearance"
+                "text": "FlatAppearance | 'system'"
               },
-              "description": "`light` (parchment) or `dark` (navy).",
+              "description": "`light` (parchment), `dark` (navy) or `system`, which follows the nearest `data-appearance` ancestor and then\n`prefers-color-scheme`. Defaults to `light`.",
               "default": "'light'",
               "attribute": "appearance",
               "reflects": true
@@ -327,6 +327,31 @@
                 "text": "boolean"
               },
               "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#media",
+              "privacy": "private",
+              "type": {
+                "text": "MediaQueryList | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onMedia",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#resolved",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "FlatAppearance"
+                }
+              },
+              "description": "The appearance drawn: `system` is the nearest `data-appearance` ancestor, else the operating system's."
             },
             {
               "kind": "method",
@@ -438,9 +463,9 @@
             {
               "name": "appearance",
               "type": {
-                "text": "FlatAppearance"
+                "text": "FlatAppearance | 'system'"
               },
-              "description": "`light` (parchment) or `dark` (navy).",
+              "description": "`light` (parchment), `dark` (navy) or `system`, which follows the nearest `data-appearance` ancestor and then\n`prefers-color-scheme`. Defaults to `light`.",
               "default": "'light'",
               "fieldName": "appearance"
             }

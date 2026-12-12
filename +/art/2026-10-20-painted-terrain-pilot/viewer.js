@@ -160,7 +160,7 @@ window.addEventListener('openai:set_globals',event=>{
   if(event.detail?.globals?.widgetState){restore(event.detail.globals.widgetState);draw()}
 })
 new ResizeObserver(schedule).observe(canvas)
-new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']})
+new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-appearance']})
 Promise.all(Object.entries(encoded).map(([name,src])=>new Promise((resolve,reject)=>{
   const im=new Image();im.onload=()=>{images[name]=im;resolve()};im.onerror=reject;im.src=src
 }))).then(()=>{makeTiles(images.grass);ready=true;draw()}).catch(()=>{

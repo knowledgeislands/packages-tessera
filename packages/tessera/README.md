@@ -24,7 +24,7 @@ Renders a glyph from `tessera-icons` inline, in `currentColor`. Without `label` 
 ```
 
 - Give it a map through the `.map` property, or as inline `islandmap/v1` JSON in the `src` attribute. `src` is never fetched: the components make no network calls. Invalid input renders an alert describing every problem.
-- `size` sets the hex radius in user units (default 32); `.selected` rings a hex; `appearance="dark"` draws the dark chart.
+- `size` sets the hex radius in user units (default 32); `.selected` rings a hex; `appearance="dark"` draws the dark chart, and `appearance="system"` follows the nearest `data-appearance` ancestor, then `prefers-color-scheme`.
 - Structures are drawn with the line glyphs from `tessera-icons` by default (`iconGlyph`); set `.glyph` to another resolver `(id) => innerSvg | undefined`.
 - The map is a listbox of hexes with a roving tabindex: one hex is in the tab order, the arrow keys move along axial neighbours (left and right along the row; up and down to the diagonal that keeps the visual column), and Enter, Space or a click selects. Selecting fires `tessera-select` (bubbles, composed) with `{ q, r, structure }`.
 - The chart is `renderFlatLayers` from `tessera-hexmap`, so it matches `renderFlatSvg` exactly; the interactive hexes lie transparent over it.

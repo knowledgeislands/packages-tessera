@@ -21,6 +21,9 @@ import { boxReset, define } from './base.ts'
 /** The default structure glyphs: the Knowledge Islands line glyph whose name is the structure id. */
 export const iconGlyph: GlyphResolver = (id) => (isIconName(id) ? iconBodies[id] : undefined)
 
+const darkQuery = '(prefers-color-scheme: dark)'
+let warnedTheme = false
+
 /** Detail of the `tessera-select` event. */
 export interface TesseraSelectDetail {
   readonly q: number
@@ -122,8 +125,11 @@ export class TesseraHexmap extends LitElement {
   declare src: string
   /** The hex radius in user units. */
   declare size: number
-  /** `light` (parchment) or `dark` (navy). */
-  declare appearance: FlatAppearance
+  /**
+   * `light` (parchment), `dark` (navy) or `system`, which follows the nearest `data-appearance` ancestor and then
+   * `prefers-color-scheme`. Defaults to `light`.
+   */
+  declare appearance: FlatAppearance | 'system'
   /** Structure glyphs; defaults to the icons package. */
   declare glyph: GlyphResolver
   /** The hex ringed as selected, `{ q, r }`. */
@@ -148,6 +154,42 @@ export class TesseraHexmap extends LitElement {
     this.error = undefined
   }
 
+  #media: MediaQueryList | undefined
+  readonly #onMedia = (): void => {
+    if (this.appearance === 'system') this.requestUpdate()
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback()
+    if (this.hasAttribute('theme') && !warnedTheme) {
+      warnedTheme = true
+      console.warn(
+        '<tessera-hexmap>: the `theme` attribute is gone and ignored; use appearance="light", "dark" or "system".'
+      )
+    }
+    this.#media = typeof matchMedia === 'function' ? matchMedia(darkQuery) : undefined
+    this.#media?.addEventListener('change', this.#onMedia)
+  }
+
+  override disconnectedCallback(): void {
+    this.#media?.removeEventListener('change', this.#onMedia)
+    this.#media = undefined
+    super.disconnectedCallback()
+  }
+
+  /** The appearance drawn: `system` is the nearest `data-appearance` ancestor, else the operating system's. */
+  #resolved(): FlatAppearance {
+    if (this.appearance === 'dark' || this.appearance === 'light') return this.appearance
+    if (this.appearance === 'system') {
+      const pinned = this.closest('[data-appearance]')?.getAttribute('data-appearance')
+      if (pinned === 'dark' || pinned === 'light') return pinned
+      return (this.#media ?? (typeof matchMedia === 'function' ? matchMedia(darkQuery) : undefined))?.matches
+        ? 'dark'
+        : 'light'
+    }
+    return 'light'
+  }
+
   protected override willUpdate(changed: PropertyValues<this>): void {
     if (changed.has('src') && this.src) this.#loadSource(this.src)
     if (!this.map) {
@@ -156,7 +198,7 @@ export class TesseraHexmap extends LitElement {
     }
     this.#layout = layoutFlat(this.map, {
       size: this.size,
-      appearance: this.appearance === 'dark' ? 'dark' : 'light',
+      appearance: this.#resolved(),
       glyph: this.glyph,
       ...(this.selected ? { selected: this.selected } : {})
     })

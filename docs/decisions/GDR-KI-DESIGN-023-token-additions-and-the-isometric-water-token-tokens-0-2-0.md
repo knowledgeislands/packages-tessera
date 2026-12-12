@@ -9,7 +9,7 @@ ki-decision-type-url: https://knowledgeislands.info/specifications/decision-reco
 
 # GDR-KI-DESIGN-023: Token additions and the isometric water token (tokens 0.2.0)
 
-> **Naming note (12 December 2026).** This record is kept as written. The setting is now called **appearance** (`light`, `dark`, `system`), set with `data-appearance`, and the token role `night` is `dark` (CHOICE-APPEARANCE a). Read "night", "day" and `data-theme` below as dark, light and `data-appearance`.
+> **Naming note (12 December 2026).** This record is kept as written. The setting is now called **appearance** (`light`, `dark`, `system`), set with `data-appearance`, and the token role `night` is `dark`. Read "night", "day" and `data-theme` below as dark, light and `data-appearance`.
 
 ## Context
 

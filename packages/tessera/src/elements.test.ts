@@ -128,12 +128,71 @@ describe('<tessera-hexmap> chart', () => {
 })
 
 describe('appearance attribute', () => {
-  test('the old theme attribute no longer picks the dark chart', async () => {
-    const map = await mount<TesseraHexmap>('<tessera-hexmap theme="night"></tessera-hexmap>')
+  const paperOf = (map: TesseraHexmap) => map.shadowRoot?.querySelector('.ki-paper')?.getAttribute('fill')
+
+  const withMedia = async (dark: boolean, run: (fire: (next: boolean) => void) => Promise<void>) => {
+    const original = globalThis.matchMedia
+    let matches = dark
+    const listeners = new Set<() => void>()
+    globalThis.matchMedia = (() => ({
+      get matches() {
+        return matches
+      },
+      addEventListener: (_: string, l: () => void) => listeners.add(l),
+      removeEventListener: (_: string, l: () => void) => listeners.delete(l)
+    })) as unknown as typeof matchMedia
+    try {
+      await run((next) => {
+        matches = next
+        for (const l of listeners) l()
+      })
+    } finally {
+      globalThis.matchMedia = original
+    }
+  }
+
+  const draw = async (markup: string): Promise<TesseraHexmap> => {
+    const map = await mount<TesseraHexmap>(markup)
     map.map = arcadia as IslandMap
     await map.updateComplete
-    expect(map.appearance).toBe('light')
-    expect(map.shadowRoot?.querySelector('.ki-paper')?.getAttribute('fill')).toBe(tokens.roles.light.paper)
+    return map
+  }
+
+  test('the old theme attribute no longer picks the dark chart, and warns once', async () => {
+    const warnings: unknown[] = []
+    const original = console.warn
+    console.warn = (...args: unknown[]) => void warnings.push(args)
+    try {
+      const map = await draw('<tessera-hexmap theme="night"></tessera-hexmap>')
+      await draw('<tessera-hexmap theme="night"></tessera-hexmap>')
+      expect(map.appearance).toBe('light')
+      expect(paperOf(map)).toBe(tokens.roles.light.paper)
+    } finally {
+      console.warn = original
+    }
+    expect(warnings).toHaveLength(1)
+  })
+
+  test('system follows prefers-color-scheme, and redraws when it changes', async () => {
+    await withMedia(true, async (fire) => {
+      const map = await draw('<tessera-hexmap appearance="system"></tessera-hexmap>')
+      expect(paperOf(map)).toBe(tokens.roles.dark.paper)
+      fire(false)
+      await map.updateComplete
+      expect(paperOf(map)).toBe(tokens.roles.light.paper)
+    })
+  })
+
+  test('system follows the nearest data-appearance ancestor before the system setting', async () => {
+    await withMedia(true, async () => {
+      await mount<TesseraHexmap>('<tessera-hexmap appearance="system"></tessera-hexmap>')
+      document.body.innerHTML =
+        '<div data-appearance="light"><tessera-hexmap appearance="system"></tessera-hexmap></div>'
+      const map = document.querySelector('tessera-hexmap') as TesseraHexmap
+      map.map = arcadia as IslandMap
+      await map.updateComplete
+      expect(paperOf(map)).toBe(tokens.roles.light.paper)
+    })
   })
 })
 
