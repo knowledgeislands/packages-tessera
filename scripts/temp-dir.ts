@@ -1,5 +1,5 @@
 /**
- * The one way an Tessera boundary test makes a throwaway folder. `tempDir` makes it under the system temp folder and remembers its
+ * The one way a Tessera boundary test makes a throwaway folder. `tempDir` makes it under the system temp folder and remembers its
  * exact path; the folder is removed when the process exits, however it exits (the end of the run, a thrown error, SIGINT,
  * SIGTERM or SIGHUP). `removeTempDir` removes one at once. Only the exact paths made here are removed, never a pattern.
  * `scan-temp-dirs.test.ts` fails when a test makes a temp folder or a Chrome profile any other way.
