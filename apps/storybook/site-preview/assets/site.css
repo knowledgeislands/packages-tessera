@@ -818,6 +818,7 @@ blockquote.quote p {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
+  align-items: stretch;
   margin-bottom: 12px;
 }
 .zone {
@@ -879,6 +880,7 @@ blockquote.quote p {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
+  align-items: stretch;
   margin-bottom: 48px;
 }
 .card-dark {
@@ -1294,6 +1296,7 @@ blockquote.quote p {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 16px;
+  align-items: stretch;
   list-style: none;
   margin: 0 0 48px;
   padding: 0;
