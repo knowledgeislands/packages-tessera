@@ -50,6 +50,8 @@ Proposed beyond v0, not yet built:
 - **Site only (patterns):** the cartouche stays here as a map label; the journey rail, principle strip, archetype card and the rest of the site's interface are specified and built in the site repository, outside Tessera.
 - **App only (patterns):** status chip, tag, table with drop-columns, foot-of-view note, the plan / confirm / receipt panel; the job switch and instrument tabs are in the site repository's interface guide. They live under each instrument's root, per the Observatory design language.
 - Shared values, never shared rendering: the Observatory design language holds except for the two shared components. The app vendors tokens and glyphs from Tessera ([Observatory design decision](https://github.com/knowledgeislands/apps-observatory.local/blob/main/docs/decisions/PDR-KI-OBSERVA-008-line-glyphs-beside-tabs-and-subjects.md)).
+- **No settings part.** Tessera has no Settings page or settings row (Canon's settings rows and the 720px readable width apply to a kit that has them), and it adds none: the Appearance options a consumer's own settings page needs come from `appearanceChoices` in `tessera-tokens`.
+- **Cards in a row** share the height of the tallest: every card row in Storybook and the site preview is a grid with `align-items: stretch`, and a test holds it.
 
 ## Site patterns (Chart)
 

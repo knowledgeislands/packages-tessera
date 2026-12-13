@@ -2,6 +2,15 @@
 
 Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`. Every package is released at the same version and tagged `v<version>`; a consumer re-vendors each package it uses. A breaking change is marked **Breaking**, with what a consumer must change.
 
+## Unreleased
+
+Tessera can offer Solar, the Appearance choice that follows the sun, beside System, Light and Dark, and a consumer opts in. Nothing breaks: Solar is off unless asked for, and no export, attribute or token is renamed.
+
+- `tessera-tokens` adds `appearanceChoices({ solar?, supported? })`, which returns the options of an Appearance control as `{ value, label }`: System, Light and Dark, plus Solar only when `solar` is `true`. A palette that supports one appearance gets that value alone and never Solar. It also adds the types `AppearanceChoice`, `AppearanceChoiceOptions` and `SolarAppearancePreference` (`AppearancePreference | 'solar'`). `AppearancePreference` is unchanged, so `<tessera-hexmap>` and the hex map renderers still take `light`, `dark` or `system` only.
+- Tessera draws no appearance control and runs no solar engine, so the consumer supplies the control and the sun. While Solar is selected, Solar's own controls replace the consumer's Palette control. `data-appearance` still holds `light` or `dark`.
+- Docs: `docs/spec/colour.md` and the `tessera-tokens` README describe the opt-in.
+- Cards in a row are as tall as the tallest in the row, as Canon's page shell asks. The site preview's `.cards-4`, `.zone-row` and `.sym-grid` and Storybook's `.stage-grid` say `align-items: stretch` outright, and a test holds each. They already stretched by the grid default, so nothing changes on screen. Tessera has no Settings page or settings row, so settings rows and the 720px readable width do not apply, and nothing was added for them (`docs/spec/components.md`).
+
 ## 0.7.0
 
 Tessera follows Canon's casing rule: page titles and navigation take Title Case, and sentences and control labels stay in sentence case. Only words change; no export, attribute, token or story id is renamed.
