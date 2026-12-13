@@ -334,7 +334,7 @@ class Component extends DCLogic {
       'An anchor in pixels; footprint and orientation; a palette; a family for hero structures.',
       'Pass validateTileSet and the Building standards. The local app defaults to Modern.'
     ].map(t => ({ t: t }));
-    const gaps = ["Variants: the manifest has 1 everywhere; the briefs target 3 for terrain and the hero structures.","Loops declared: terrain/river 24, terrain/ocean 48, structure/lighthouse 24, structure/mill 12, connector/river 24. Frames drawn: 1 (the still) for every tile.","Footprints beyond single: capital (flower), port (pair). Only the Capital's flower is fixed by the contract; the rest are the set's choice.","Deprecated aliases, still resolved: structure/citadel → structure/capital, structure/bridge → structure/causeway."].map(t => ({ t: t }));
+    const gaps = ["Variants: the manifest has 1 everywhere; the briefs target 3 for terrain and the hero structures.","Loops declared: terrain/river 24, terrain/ocean 48, structure/lighthouse 24, structure/mill 12, connector/river 24. Frames drawn: 1 (the still) for every tile.","Footprints beyond single: capital (flower), port (pair). Only the Capital's flower is fixed by the contract; the rest are the set's choice."].map(t => ({ t: t }));
     const kind = s.kind || 'structure';
     const KL = { terrain: 'terrain', structure: 'structures', decal: 'decals', connector: 'connectors' };
     const kinds = ['terrain','structure','decal','connector'].map(k => ({ n: M.tiles.filter(t => t.k === k).length, label: KL[k], pressed: k === kind ? 'true' : 'false', pick: () => this.setState({ kind: k }), style: this.pill(k === kind) }));

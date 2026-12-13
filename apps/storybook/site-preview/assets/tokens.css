@@ -54,7 +54,6 @@
   --color-terrain-marsh: #7f9070;
   --color-terrain-snow: #eef1f5;
   --color-terrain-volcanic: #5b4743;
-  --color-terrain-ocean: var(--color-tile-water);
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-smallcaps: 'Cormorant SC', 'Cormorant Garamond', Georgia, serif;
   --font-body: Inter, system-ui, sans-serif;

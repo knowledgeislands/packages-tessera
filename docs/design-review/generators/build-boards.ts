@@ -22,8 +22,16 @@ import {
 } from '../../../packages/tessera-symbols/src/index.ts'
 import type { KiSymbol } from '../../../packages/tessera-symbols/src/types.ts'
 import { requiredInventory, tileGeometry, tileKinds } from '../../../packages/tessera-tiles/src/contract.ts'
+import { mix } from '../../../packages/tessera-tokens/src/colour.ts'
 import { contrastRatio } from '../../../packages/tessera-tokens/src/contrast.ts'
-import { darkTerrain, resolveValue, terrainNames, tokenDocument } from '../../../packages/tessera-tokens/src/tokens.ts'
+import {
+  darkTerrain,
+  darkTerrainAmount,
+  resolveValue,
+  terrainNames,
+  tokenDocument,
+  tokens
+} from '../../../packages/tessera-tokens/src/tokens.ts'
 
 const root = resolve(import.meta.dir, '../../..')
 const templateDir = join(import.meta.dir, 'templates')
@@ -179,7 +187,8 @@ const stack = (path: string): string => {
   return value.map((name: string) => (/\s/.test(name) ? `'${name}'` : name)).join(', ')
 }
 
-const dark = darkTerrain()
+// The isometric tiles' water, in the dark appearance, mixed into navy as the land fills are.
+const dark = { ...darkTerrain(), ocean: mix(tokens.core.navy, tokens.tile.water, darkTerrainAmount) }
 
 export interface Decision {
   readonly id: string
@@ -286,7 +295,6 @@ const openQuestion = (title: string): OpenQuestion =>
   )
 
 const manifest = JSON.parse(read('packages/tessera-tiles/sets/modern/manifest.json')) as {
-  aliases: Record<string, string>
   conditions: Record<string, unknown>
   tiles: {
     id: string
@@ -563,12 +571,10 @@ function tilesData(): Record<string, unknown> {
   const loops = manifest.tiles.filter((t) => t.frames).map((t) => `${t.kind}/${t.id} ${t.frames?.loop}`)
   const drawnFrames = [...new Set(manifest.tiles.map((t) => t.art.framesDrawn))].sort()
   const big = manifest.tiles.filter((t) => t.footprint !== 'single').map((t) => `${t.id} (${t.footprint})`)
-  const aliases = Object.entries(manifest.aliases).map(([from, to]) => `${from} → ${to}`)
   const gaps = [
     `Variants: the manifest has ${variants.join(' or ')} everywhere; the briefs target 3 for terrain and the hero structures.`,
     `Loops declared: ${loops.join(', ')}. Frames drawn: ${drawnFrames.join(', ')} (the still) for every tile.`,
-    `Footprints beyond single: ${big.join(', ')}. Only the Capital's flower is fixed by the contract; the rest are the set's choice.`,
-    aliases.length ? `Deprecated aliases, still resolved: ${aliases.join(', ')}.` : 'No deprecated aliases.'
+    `Footprints beyond single: ${big.join(', ')}. Only the Capital's flower is fixed by the contract; the rest are the set's choice.`
   ]
   const motion = sectionTable(read('docs/spec/motion.md'), 'What moves')
     .slice(1)

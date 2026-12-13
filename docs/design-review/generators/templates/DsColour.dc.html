@@ -332,8 +332,8 @@ class Component extends DCLogic {
         light: t[1], dark: t[2], kind:'fill', note: 'Pattern: ' + t[3] + ' Dark fill: darkTerrain(), the light fill mixed 45 % into navy.',
         status:'Proposed', scope:'Both', src:'tokens.json color.terrain; darkTerrain() in packages/tessera-tokens; docs/spec/colour.md (terrain fills)' };
     });
-    Object.assign(items['terrain.ocean'], { cssVar:'--color-tile-water', path:'color.tile.water  (color.terrain.ocean is its deprecated alias)',
-      note: items['terrain.ocean'].note + ' Renamed by @@gdr:023@@.', src:'tokens.json color.tile.water; docs/spec/colour.md (sea and ocean); @@gdr:023@@' });
+    Object.assign(items['terrain.ocean'], { cssVar:'--color-tile-water', path:'color.tile.water',
+      src:'tokens.json color.tile.water; docs/spec/colour.md (sea and ocean); @@gdr:023@@' });
     items['terrain.fog'] = { id:'terrain.fog', group:'Map state', name:'fog', cssVar:'--fog', path:'color.fog.light / color.fog.dark', light:'@@token:color.fog.light@@', dark:'@@token:color.fog.dark@@', kind:'fill',
       note:'Fog is a map state, not a terrain: a diagonal hatch over whatever lies beneath, marking uncharted or unobserved hexes. Its meaning is in docs/spec/meaning.md (signals); the symbol is proposed, the colour a token since tokens 0.2.0.',
       status:'Agreed', scope:'Both', src:'tokens.json color.fog; docs/spec/colour.md (fog); @@gdr:023@@' };

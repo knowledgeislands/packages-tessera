@@ -2,6 +2,13 @@
 
 Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`. Every package is released at the same version and tagged `v<version>`; a consumer re-vendors each package it uses. A breaking change is marked **Breaking**, with what a consumer must change.
 
+## Unreleased
+
+### Breaking
+
+- **Breaking** only for an app or map that still uses the deprecated names, which are removed. Remedies: write `structure/capital` for `structure/citadel` and `structure/causeway` for `structure/bridge` in tile keys, tile sets and maps (the manifest no longer has `aliases` or `art.aliasesNote`, and `tessera-tiles` no longer exports `tileAliases` or `resolveTileKey`; a set that lists a tile under an old id now reports the new id missing); read `color.tile.water` (isometric tile water) or `color.sea.sea` (flat chart water) for `color.terrain.ocean`, and `--color-tile-water` or `--color-sea-sea` for `--color-terrain-ocean`. `tokens.terrain` and `darkTerrain()` now hold the 11 land terrains only, typed `LandTerrainName`, and `landTerrainNames` is added; `terrainNames` and `TerrainName` still include `ocean`, so hex maps and the `terrain/ocean` tile are unchanged.
+- Docs: `tessera-tokens` and `tessera-tiles` READMEs say only the current names.
+
 ## 0.8.0 (2026-12-13)
 
 Tessera can offer Solar, the Appearance choice that follows the sun, beside System, Light and Dark, and a consumer opts in. Nothing breaks: Solar is off unless asked for, and no export, attribute or token is renamed.

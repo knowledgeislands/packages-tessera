@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { iconNames, iconSvg } from 'tessera-icons'
 import { byCategory, symbolCategories } from 'tessera-symbols'
-import { appearances, roleNames, seaNames, spaceSteps, terrainNames, tokens } from 'tessera-tokens'
+import { appearances, landTerrainNames, roleNames, seaNames, spaceSteps, tokens } from 'tessera-tokens'
 
 /** Escapes text for HTML content and attribute values. */
 const text = (value: string): string =>
@@ -55,7 +55,7 @@ export const Washes: Story = {
 export const TerrainAndSea: Story = {
   name: 'Terrain and Sea',
   render: () =>
-    `${section('Terrain', `<div class="stage-grid">${terrainNames.map((t) => swatch(t, tokens.terrain[t])).join('')}</div>`)}${appearances
+    `${section('Terrain', `<div class="stage-grid">${landTerrainNames.map((t) => swatch(t, tokens.terrain[t])).join('')}</div>`)}${appearances
       .map((appearance) =>
         section(
           `Sea, ${appearance}`,
