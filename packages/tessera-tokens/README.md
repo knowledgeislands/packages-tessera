@@ -28,7 +28,7 @@ Washes follow one rule: the ok and bad roles, and decorative gold for warn, mixe
 - `tokens.css`: bare role variables (`--paper`, `--ink`, `--wash-ok`, `--fog`, …) on `:root` for light; dark under `@media (prefers-color-scheme: dark)` (unless the page sets `data-appearance="light"`) and under `[data-appearance="dark"]`. Also the Tailwind v4 namespaced variables (`--color-*`, `--font-*`, `--radius-*`), `--space-*` and `--motion-*` (including `--motion-easing` and `--motion-duration-state`, `-panel`, `-map`). `--color-terrain-ocean` is `var(--color-tile-water)`, kept for consumers that still use it.
 - `theme.css`: imports `tokens.css` and declares the Tailwind v4 `@theme` (literal values) and `@theme inline` (appearance-aware role aliases such as `--color-paper: var(--paper)`).
 - `tokens.ts`: the resolved values as a typed `as const` export.
-- `digest.txt`: SHA-256 of the CSS declarations in canonical form (`at-rule|selector|property:value` per line), so comments and whitespace never change it. The Observatory pins this when it vendors the stylesheet.
+- `digest.txt`: SHA-256 of the CSS declarations in canonical form (`at-rule|selector|property:value` per line), so comments and whitespace never change it. An app that vendors the stylesheet pins this.
 
 ## API
 
