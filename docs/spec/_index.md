@@ -25,7 +25,6 @@ The values are data, not prose: the tokens, the symbol library, the glyphs, the 
 | [maps.md](maps.md) | The three maps, layers, how islands are typed, keyboard, map accessibility, the IslandMap model |
 | [accessibility.md](accessibility.md) | The floors every surface holds |
 | [governance.md](governance.md) | Canon and this repository, how meaning changes, decision records, versioning, how designs are judged |
-| [MIGRATION.md](MIGRATION.md) | Where every section of the old single-file DESIGN.md now lives, and the drift resolved on the way |
 
 ## Elsewhere
 

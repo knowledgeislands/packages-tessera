@@ -59,7 +59,7 @@ The app uses `sm` almost exclusively; tables and panes are square-edged.
 ## Density targets (app)
 
 - At 800 px viewport height, the **Beacon shows at least 12 ranked rows** without scrolling, at both 1440 and 720 widths. This is asserted against the shipped stylesheet.
-- A row is one line of `--text-md` on `--leading` (16 px) plus two 4 px row paddings plus one 1 px rule: 25 px, as the app ships it ([PDR-KI-OBSERVA-002](https://github.com/knowledgeislands/apps-observatory.local/blob/main/docs/decisions/PDR-KI-OBSERVA-002-observatory-design-language.md)). Any change to these is a change to the density model.
+- A row is one line of `--text-md` on `--leading` (16 px) plus two 4 px row paddings plus one 1 px rule: 25 px, as the app ships it ([Observatory design decision](https://github.com/knowledgeislands/apps-observatory.local/blob/main/docs/decisions/PDR-KI-OBSERVA-002-observatory-design-language.md)). Any change to these is a change to the density model.
 - Shell glyphs (tabs, subject column) cost **zero rows**: they are sized to the existing line height.
 
 ## Responsive rules

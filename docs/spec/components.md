@@ -6,7 +6,7 @@ ki-updated: 2026-12-12
 
 # Components
 
-Tessera documents its parts by atomic level: tokens, atoms, molecules, organisms, templates and pages (ATOMIC-DESIGN). Only elements that both surfaces share become web components: `<tessera-glyph>`, an atom, and `<tessera-hexmap>`, an organism ([GDR-KI-DESIGN-012](../decisions/GDR-KI-DESIGN-012-only-two-shared-web-components.md)). Everything else, from buttons to cartouches to tables, is a pattern each surface builds from tokens. The components are code: [`packages/tessera`](../../packages/tessera/README.md) documents their attributes, properties and events, its `custom-elements.json` publishes them, and [Storybook](../../apps/storybook/) shows each part on its own at its level. This file holds the component library, the rules for the toolkit, the interface still proposed beyond v0, and the site and app patterns.
+Tessera documents its parts by atomic level: tokens, atoms, molecules, organisms, templates and pages (ATOMIC-DESIGN). Only elements that both surfaces share become web components: `<tessera-glyph>`, an atom, and `<tessera-hexmap>`, an organism ([only two shared web components](../decisions/GDR-KI-DESIGN-012-only-two-shared-web-components.md)). Everything else, from buttons to cartouches to tables, is a pattern each surface builds from tokens. The components are code: [`packages/tessera`](../../packages/tessera/README.md) documents their attributes, properties and events, its `custom-elements.json` publishes them, and [Storybook](../../apps/storybook/) shows each part on its own at its level. This file holds the component library, the rules for the toolkit, the interface still proposed beyond v0, and the site and app patterns.
 
 ## The component library
 
@@ -27,7 +27,7 @@ One row per component (COMPONENT-LIBRARY). Each package is vendored and locked o
 
 ## The toolkit
 
-- The two components are framework-neutral Custom Elements, built with **Lit** (_proposed_; spike KI-DESIGN-ELE-001), styled from tokens only. Custom properties pierce Shadow DOM, so light and dark reach inside.
+- The two components are framework-neutral Custom Elements, built with **Lit** (_proposed_), styled from tokens only. Custom properties pierce Shadow DOM, so light and dark reach inside.
 - On the site they are server-rendered with Declarative Shadow DOM, so every page reads without JavaScript.
 - Each element exports its stylesheet as a string (`tesseraGlyphStyles`, `tesseraHexmapStyles`) so the app's density and contrast tests can read it.
 - The components make no network calls.
@@ -43,13 +43,13 @@ The v0 interface is in the elements README: `<tessera-glyph name size label>`, a
 Proposed beyond v0, not yet built:
 
 - `<tessera-glyph tone>`: `ink` · `muted` · `accent` · `warn` · `bad`.
-- `<tessera-hexmap>`: `renderer` (`flat` · `iso`), `tileset` (`ancient`; `modern` only for the frozen fixture and the flat renderer, [GDR-KI-DESIGN-038](../decisions/GDR-KI-DESIGN-038-ancient-is-the-only-isometric-tile-set-the-flat-chart-keeps-its-engraved-treatment.md)), `palette`, `layers` (space-separated: `terrain routes currents influence signals labels workers`), `window` (`7` · `14` · `30` days), `static` (no interaction), and `ki-hex-focus` and `ki-layer-change` events alongside selection.
+- `<tessera-hexmap>`: `renderer` (`flat` · `iso`), `tileset` (`ancient`; `modern` only for the frozen fixture and the flat renderer, [decision record](../decisions/GDR-KI-DESIGN-038-ancient-is-the-only-isometric-tile-set-the-flat-chart-keeps-its-engraved-treatment.md)), `palette`, `layers` (space-separated: `terrain routes currents influence signals labels workers`), `window` (`7` · `14` · `30` days), `static` (no interaction), and `ki-hex-focus` and `ki-layer-change` events alongside selection.
 
 ### What stays outside the kit
 
 - **Site only (patterns):** the cartouche stays here as a map label; the journey rail, principle strip, archetype card and the rest of the site's interface are specified and built in the site repository, outside Tessera.
-- **App only (patterns):** status chip, tag, table with drop-columns, foot-of-view note, the plan / confirm / receipt panel; the job switch and instrument tabs are in the site repository's interface guide. They live under each instrument's root, per PDR-KI-OBSERVA-002.
-- PDR-002's "shared values, never shared rendering" stands except for the two shared components. Moving the vendored tokens' source from `ki-website` to Tessera (then `ki-design`), with the glyphs, is recorded in [PDR-KI-OBSERVA-008](https://github.com/knowledgeislands/apps-observatory.local/blob/main/docs/decisions/PDR-KI-OBSERVA-008-line-glyphs-beside-tabs-and-subjects.md). The shared-component exception is for a later Observatory decision record, not yet written.
+- **App only (patterns):** status chip, tag, table with drop-columns, foot-of-view note, the plan / confirm / receipt panel; the job switch and instrument tabs are in the site repository's interface guide. They live under each instrument's root, per the Observatory design language.
+- Shared values, never shared rendering: the Observatory design language holds except for the two shared components. The app vendors tokens and glyphs from Tessera ([Observatory design decision](https://github.com/knowledgeislands/apps-observatory.local/blob/main/docs/decisions/PDR-KI-OBSERVA-008-line-glyphs-beside-tabs-and-subjects.md)).
 
 ## Site patterns (Chart)
 
@@ -61,7 +61,7 @@ The site's own interface patterns (journey rail, archetype card, principle strip
 
 ## App patterns (Instrument)
 
-**Retired: kept as it was, not maintained.**
+**Not maintained.**
 
 The job switch and the instrument tabs are specified in the site repository's [site interface guide](https://github.com/knowledgeislands/apps-knowledgeislands.info/blob/main/docs/guides/developer/site-interface.md).
 
@@ -74,5 +74,5 @@ The job switch and the instrument tabs are specified in the site repository's [s
 | **Foot-of-view note** | `--text-xs` muted, below the data | Every ordering rule and legend sits here, under the data, not above it |
 | **Status line** | Subject · summary · observed time on one line; truncates with full text on hover | The frame stays one height on every instrument |
 | **Known Lands chart panel** | Flat `<tessera-hexmap>` filling the pane; layer toggles and time window (7 / 14 / 30 days) above as controls with boundary edges; legend in the foot-of-view note; isometric toggle | Selecting an island applies the shell's **filter, not a scope**; positions stored; covered by the no-horizontal-scroll test |
-| **Bridge: plan / confirm / receipt** | Plan pane: declared tier, every input visible, effect stated, scope named. Confirm: a single boundary-edged button naming the action ("Pull 3 repositories"). Receipt: outcome, counts, `YYYY-MM-DD HH:MM`, way in ("via loopback" / "via tailnet as …") | Every mutation goes through all three; no mutation from a row click; Act is absent over the tailnet ([GDR-KI-DESIGN-034](../decisions/GDR-KI-DESIGN-034-read-only-over-the-tailnet.md)); "Bridge" is written, never drawn: no bridge glyph ([GDR-KI-DESIGN-018](../decisions/GDR-KI-DESIGN-018-the-causeway-is-the-translation-symbol-bridge-names-the-act-command.md)); where this pattern and the app differ, the Observatory's [authority specification](https://github.com/knowledgeislands/apps-observatory.local/blob/main/docs/specs/authority.md) wins |
+| **Bridge: plan / confirm / receipt** | Plan pane: declared tier, every input visible, effect stated, scope named. Confirm: a single boundary-edged button naming the action ("Pull 3 repositories"). Receipt: outcome, counts, `YYYY-MM-DD HH:MM`, way in ("via loopback" / "via tailnet as …") | Every mutation goes through all three; no mutation from a row click; Act is absent over the tailnet ([read only over the tailnet](../decisions/GDR-KI-DESIGN-034-read-only-over-the-tailnet.md)); "Bridge" is written, never drawn: no bridge glyph ([decision record](../decisions/GDR-KI-DESIGN-018-the-causeway-is-the-translation-symbol-bridge-names-the-act-command.md)); where this pattern and the app differ, the Observatory's [authority specification](https://github.com/knowledgeislands/apps-observatory.local/blob/main/docs/specs/authority.md) wins |
 | **Who is working** | A column with role glyph and worker name (`role-archivist` Claude Code) | A column, not a dashboard; evidence-sourced only |

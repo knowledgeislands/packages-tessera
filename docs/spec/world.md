@@ -16,10 +16,10 @@ Knowledge Islands draws knowledge as a natural world. The realm holds territorie
 | **Map of Known Lands** | The canonical chart of the realm's territories and islands (after `Admin/Governance/Known Lands.md` in `ki-principal`) | The chart itself, with compass rose and scale bar | The Known Lands chart instrument |
 | **Territory** | Islands governed together under one Capital, one accountable authority and one harness. **A territory is an archipelago** | An archipelago: a group of islands in one sea region with a tinted border; an island may sit apart as an **exclave** | Scope `territory:<handle>` |
 | **Island** | A discrete, self-contained body of knowledge; in practice a **repository** | A land mass of hexes | A repository |
-| **Capital** | An island's (or a territory's) civic heart: **Library + Council Hall** (GDR-KI-PRINCIPAL-011); the Principal island holds the territory's governance | A civic square, never a fortress, on a 7-hex footprint; never a single-hex building | Territory Principal repository |
+| **Capital** | An island's (or a territory's) civic heart: **Library + Council Hall**; the Principal island holds the territory's governance | A civic square, never a fortress, on a 7-hex footprint; never a single-hex building | Territory Principal repository |
 
-- "Estate" is only Kit's local word for the places he visits most often. Display copy says **realm**.
-- **Repositories are islands; territories are archipelagos** ([GDR-KI-DESIGN-015](../decisions/GDR-KI-DESIGN-015-repositories-are-islands-territories-are-archipelagos.md)). An earlier draft made the archipelago a non-governing "character" grouping. That reading is withdrawn, so never draw a second grouping line that crosses territories.
+- Display copy says **realm**, never "estate".
+- **Repositories are islands; territories are archipelagos** ([decision record](../decisions/GDR-KI-DESIGN-015-repositories-are-islands-territories-are-archipelagos.md)). An archipelago is a governed territory, so never draw a second grouping line that crosses territories.
 - Knowledge Islands Principal is the island called **Arcadia**: the Knowledge Island of Knowledge Islands, the legendary origin that holds the canonical model every other island derives its baseline from.
 
 ## One plan, local character
@@ -50,7 +50,7 @@ The explainer boards draw a longer **tide loop** (Discover → Curate → Govern
 
 ## Hex for logic, isometric for life
 
-The hex grid is the truth; the isometric painting is how that truth is shown ([GDR-KI-DESIGN-003](../decisions/GDR-KI-DESIGN-003-hex-grid-geometry.md)).
+The hex grid is the truth; the isometric painting is how that truth is shown ([hex grid geometry](../decisions/GDR-KI-DESIGN-003-hex-grid-geometry.md)).
 
 - A hex holds identity, terrain, owner, layers and adjacency. Routes and influence are computed on the grid.
 - The isometric render adds height, buildings, weather and light.

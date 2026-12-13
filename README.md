@@ -1,6 +1,6 @@
 # Tessera
 
-Tessera is the Knowledge Islands design system. A tessera is one tile of a mosaic; here each package is one: the design tokens, line glyphs, symbol library, tile sets, hex map engine and web components that the public site and the local app both render with. It lives at [`knowledgeislands/packages-tessera`](https://github.com/knowledgeislands/packages-tessera), formerly `ki-design`.
+Tessera is the Knowledge Islands design system. A tessera is one tile of a mosaic; here each package is one: the design tokens, line glyphs, symbol library, tile sets, hex map engine and web components that the public site and the local app both render with. It lives at [`knowledgeislands/packages-tessera`](https://github.com/knowledgeislands/packages-tessera).
 
 Each consumer copies the packages it uses whole into `packages/<package>/` and locks each one on its own, by SHA-256, in `<package>-lock.json`; nothing in a consumer's build fetches this repository. The tools that verify, compare and re-vendor a copy ship inside every package, in `tooling/`.
 
@@ -50,7 +50,7 @@ Toolchain: Bun workspaces, Turbo, Biome, rumdl; `mise` pins Bun and Node. Run `b
 
 ## Storybook
 
-[`apps/storybook`](apps/storybook) is Storybook for web components on Vite, built to static files. It shows every part by atomic level: the tokens, `<tessera-glyph>`, `<tessera-hexmap>` and the archipelago renderer, the [Observatory preview](apps/storybook/observatory) (retired: kept as it was, not maintained) as a template on an invented sample estate, and the [site preview](apps/storybook/site-preview)'s Voyage home and Field Guide as pages. Each element's controls and docs come from `packages/tessera/custom-elements.json`.
+[`apps/storybook`](apps/storybook) is Storybook for web components on Vite, built to static files. It shows every part by atomic level: the tokens, `<tessera-glyph>`, `<tessera-hexmap>` and the archipelago renderer, the [Observatory preview](apps/storybook/observatory) (not maintained) as a template on an invented sample estate, and the [site preview](apps/storybook/site-preview)'s Voyage home and Field Guide as pages. Each element's controls and docs come from `packages/tessera/custom-elements.json`.
 
 ```sh
 bun run self:storybook          # serves it on http://localhost:6006/
@@ -60,14 +60,6 @@ bun run self:manifest           # regenerates packages/tessera/custom-elements.j
 
 Renders worth opening: `packages/tessera-tiles/sets/modern/arcadia-iso.png`, `packages/tessera-tiles/sets/modern/contact-sheet.png`, `packages/tessera-hexmap/examples/arcadia.png` and `arcadia-dark.png`, `packages/tessera-icons/contact-sheet.png`.
 
-## Living sources while in draft
-
-- Design brief (Claude Doc, the source of truth until adopted): <https://claude.ai/code/artifact/01ee18ce-7756-4f70-bc29-f26699c44711>
-- Early design canvas (Claude Design): <https://claude.ai/artifact/HDoCgCDLMqMarEDToTU9i4>
-- Design System (Claude Design): <https://claude.ai/artifact/LWcv6ZziyZFCU8Xq8r1Z4A>
-
-All three are private until shared from their Share menus.
-
 ## Licence
 
-The code and documentation in this repository are released under the [MIT License](LICENSE). The reference images and AI-generated art are not: they are owned by Kris Brown as part of Knowledge Islands, all rights reserved, and may be reused only with his permission ([GDR-KI-DESIGN-039](docs/decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md)). That default holds until he says otherwise.
+The code and documentation in this repository are released under the [MIT License](LICENSE). The reference images and AI-generated art are not: they are owned by Knowledge Islands, all rights reserved, and may be reused only with the owner's permission ([the art-reuse decision](docs/decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md)). That default holds until he says otherwise.

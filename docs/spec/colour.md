@@ -62,7 +62,7 @@ Never draw a control's edge in the rule colour.
 
 `color.sea` holds five fills per appearance: `deep` for open ocean far from land, `sea` for default water, `shallow` for water within one hex of land, `current` for current lines and `lane` for trade-route lanes. Dark `sea` is the dark paper.
 
-**On the flat chart, ocean hexes take the appearance's `sea`.** The renderer paints them so unless a caller supplies its own ocean colour. `color.tile.water` (a deeper blue) is the water of the isometric tiles only; it is never the flat chart's sea. `color.terrain.ocean` is its deprecated alias.
+**On the flat chart, ocean hexes take the appearance's `sea`.** The renderer paints them so unless a caller supplies its own ocean colour. `color.tile.water` (a deeper blue) is the water of the isometric tiles only; it is never the flat chart's sea.
 
 ## Terrain fills (flat)
 

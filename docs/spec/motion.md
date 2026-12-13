@@ -6,7 +6,7 @@ ki-updated: 2026-10-19
 
 # Motion
 
-Motion is slow, tidal and intentional. Every animation runs on one shared clock of 12 frames per second with a 48-frame master cycle, so loops realign every four seconds and neighbouring tiles never drift. Frame 0 is always the still. The clock is a token (`motion.fps`, `motion.cycle` and its allowed loops in [`packages/tessera-tokens/tokens.json`](../../packages/tessera-tokens/tokens.json)) and is recorded in [GDR-KI-DESIGN-005](../decisions/GDR-KI-DESIGN-005-the-animation-clock.md); the brief for animators is [animation-standard.md](../briefs/animation-standard.md). This file holds the rules, the defaults for what moves, and UI motion.
+Motion is slow, tidal and intentional. Every animation runs on one shared clock of 12 frames per second with a 48-frame master cycle, so loops realign every four seconds and neighbouring tiles never drift. Frame 0 is always the still. The clock is a token (`motion.fps`, `motion.cycle` and its allowed loops in [`packages/tessera-tokens/tokens.json`](../../packages/tessera-tokens/tokens.json)) and is recorded in [the animation clock](../decisions/GDR-KI-DESIGN-005-the-animation-clock.md); the brief for animators is [animation-standard.md](../briefs/animation-standard.md). This file holds the rules, the defaults for what moves, and UI motion.
 
 ## The clock
 
@@ -32,11 +32,11 @@ The defaults follow the animation standard. A tile's actual loop is declared in 
 | Airship at mast (_proposed_) | 48 | Slight sway |
 | Vessels on routes (_proposed_) | — | Moved along the lane path at no more than 1 hex per 4 s |
 
-The Modern manifest declares these loops, the lighthouse at 24 and the mill at 12 ([GDR-KI-DESIGN-022](../decisions/GDR-KI-DESIGN-022-tile-loops-follow-the-animation-standard-footprints-are-each-set-s-choice.md)); no frames beyond frame 0 are drawn yet.
+The Modern manifest declares these loops, the lighthouse at 24 and the mill at 12 ([decision record](../decisions/GDR-KI-DESIGN-022-tile-loops-follow-the-animation-standard-footprints-are-each-set-s-choice.md)); no frames beyond frame 0 are drawn yet.
 
 ## UI motion
 
-- Easing `cubic-bezier(0.4, 0, 0.2, 1)` (`motion.easing.standard`, `--motion-easing`). Durations: 160 ms for a state change, 240 ms for a panel, 400 ms for a map pan or zoom (`motion.duration.state`, `.panel`, `.map`; `--motion-duration-*`). See [GDR-KI-DESIGN-023](../decisions/GDR-KI-DESIGN-023-token-additions-and-the-isometric-water-token-tokens-0-2-0.md).
+- Easing `cubic-bezier(0.4, 0, 0.2, 1)` (`motion.easing.standard`, `--motion-easing`). Durations: 160 ms for a state change, 240 ms for a panel, 400 ms for a map pan or zoom (`motion.duration.state`, `.panel`, `.map`; `--motion-duration-*`). See [decision record](../decisions/GDR-KI-DESIGN-023-token-additions-and-the-isometric-water-token-tokens-0-2-0.md).
 - No bounce, no overshoot, no spring, no parallax, no auto-playing carousels.
 - Site scroll reveals: a 12 px rise with fade, once, never on text the reader is already reading.
 - The local app has **no motion beyond state change**.

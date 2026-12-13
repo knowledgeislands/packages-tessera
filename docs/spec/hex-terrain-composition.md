@@ -16,9 +16,9 @@ This proposal is about the **Island Map**: one island's ground, drawn isometric,
 
 The current [tile contract](../../packages/tessera-tiles/src/contract.ts), [tile specification](tiles-and-buildings.md), [geometry decision](../decisions/GDR-KI-DESIGN-003-hex-grid-geometry.md) and [footprint decision](../decisions/GDR-KI-DESIGN-022-tile-loops-follow-the-animation-standard-footprints-are-each-set-s-choice.md) remain authoritative. Their existing geometry, footprint union, plinth and validation have not changed. In particular, a new irregular footprint cannot currently be written into a production manifest and pass the existing validator.
 
-The owner confirmed the following direction on 19 October 2026: use hexes; investigate smaller construction cells for more flexible composition; describe height at each corner relative to a lowest corner of zero; raise a whole tile independently; support irregular compounds such as the Great Tree; derive exposed edges and waterfalls from neighbouring heights and connections; and keep the specification and supporting knowledge in `ki-design`. These directions are captured here without claiming formal **Agreed** status or a completed implementation.
+The direction is to use hexes; investigate smaller construction cells for more flexible composition; describe height at each corner relative to a lowest corner of zero; raise a whole tile independently; support irregular compounds such as the Great Tree; derive exposed edges and waterfalls from neighbouring heights and connections; and keep the specification and supporting knowledge in this repository. These directions are captured here without claiming formal **Agreed** status or a completed implementation.
 
-The endpoint numbering, profile interpolation, suggested display sizes and illustrative record below are recommendations for review. Open implementation choices are tracked in [OPEN.md](../OPEN.md#hex-terrain-composition). Meaning changes still follow `ki-principal`. The Capital's existing seven-hex flower is preserved; an extraction study does not redefine that requirement.
+The endpoint numbering, profile interpolation, suggested display sizes and illustrative record below are recommendations for review. Meaning changes still follow `ki-principal`. The Capital's existing seven-hex flower is preserved; an extraction study does not redefine that requirement.
 
 ## Model and terminology
 
@@ -120,7 +120,7 @@ A compound stores a stable id, anchor cell, occupied axial offsets and artwork p
 
 One continuous artwork can cover the compound, or separate ground, structures and details can be assembled there. Occupancy, visual overhang, ground contact and interaction bounds are distinct. A canopy extending beyond its trunk's contact patch does not automatically make every overhung cell impassable. Their exact occupancy policy must be explicit before implementation; existing overhang limits still apply to current production art.
 
-For ground materials, the owner clarified on 20 October 2026 that each hex remains independent and must compose with compatible neighbours, without artificial highlighting of its edges. This is not a request for a scene-wide seamless painting. The display grid is a separate overlay projected onto the viewed terrain and its heights; it is not painted into the cells. Continuous upright compound artwork remains distinct from the independent ground underneath it.
+For ground materials, each hex remains independent and must compose with compatible neighbours, without artificial highlighting of its edges. This is not a request for a scene-wide seamless painting. The display grid is a separate overlay projected onto the viewed terrain and its heights; it is not painted into the cells. Continuous upright compound artwork remains distinct from the independent ground underneath it.
 
 Draw a compound in the pass of its front-most row. For the pilot, that requires the cells just in front of its members, within its rows, to be neither raised above its base nor occupied; the [draw order](hex-terrain-mathematics.md#draw-order) states the rule, and per-row slicing of compound art is the general alternative. Footprints with holes are rejected in the pilot.
 
@@ -178,7 +178,7 @@ compound:
 
 ### Pilot 0: the smallest useful test
 
-**Proposed.** One pure function and one fixture, with no art, no contract change and no renderer migration:
+**Proposed.** One pure function and one fixture, with no art, no contract change and no renderer change:
 
 - a `renderTerrainSvg` beside `renderArchipelagoSvg` in `tessera-hexmap`, drawing cells from `(q, r, b, h0…h5, material)` with flat token colours;
 - the mean-centre fan, visible e2 and e3 faces in lit and shaded rock tones, outside faces down to the datum with the existing plinth below, and `isoSort` draw order;
@@ -191,7 +191,7 @@ Its output is one review board. It proves the geometry, the visibility rules and
 
 Pilot 1 warps flat-painted Ancient materials onto the same fixture and judges whether the painting survives the slopes; that is the result that decides whether this model suits the painted style. Pilot 2 adds an Arcadia-derived patch beside new material. Chunking, depth-aware picking on raised terrain, continuous heights, layered occupancy and compound rotation stay out of the pilots until a need appears.
 
-An owner-requested [standalone painted review pilot](../../+/art/2026-10-20-painted-terrain-pilot/NOTES.md) now explores a bounded subset: independent grass cells, equal joins, sloping fans, front steps, crossing edge profiles, an upright Hall on a seven-cell level pad and a projected grid toggle. It does not implement the package-level Pilot 0, complete the seven acceptance checks below or approve a production migration. Its source, preserved art, exact prompts, checks and limitations are kept with the review.
+A [standalone painted review pilot](../../+/art/2026-10-20-painted-terrain-pilot/NOTES.md) explores a bounded subset: independent grass cells, equal joins, sloping fans, front steps, crossing edge profiles, an upright Hall on a seven-cell level pad and a projected grid toggle. It does not implement the package-level Pilot 0, complete the seven acceptance checks below or approve production use. Its source, preserved art, exact prompts, checks and limitations are kept with the review.
 
 Before changing a production schema, demonstrate all of the following with hex-only examples:
 
@@ -203,12 +203,11 @@ Before changing a production schema, demonstrate all of the following with hex-o
 6. An Arcadia-derived patch beside newly painted material, with consistent light, scale and edge treatment.
 7. Terrain and crossings that remain identical when divided into different render chunks, with deterministic ownership and acceptable rendering cost.
 
-The pilot must make the limitations visible. Archive original art separately from repaired derivatives and record source, prompt where applicable, transformation, dimensions, anchors and deviations. The art is Kris Brown's, all rights reserved, under [GDR-KI-DESIGN-039](../decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md).
+The pilot must make the limitations visible. Archive original art separately from repaired derivatives and record source, prompt where applicable, transformation, dimensions, anchors and deviations. The art is the owner's, all rights reserved, under [the art-reuse decision](../decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md).
 
 ## Knowledge and review routes
 
 - [Research and design rationale](../briefs/hex-terrain-research.md): primary references, adaptations, evidence and limitations.
 - [Ancient surface style](../briefs/tile-set-ancient.md): palette, lighting, material and silhouette guidance.
 - [Local extraction and edge diagrams](../../+/art/2026-10-19-arcadia-hex-composition-study/NOTES.md): source metadata and reproducible geometry.
-- [Open choices](../OPEN.md#hex-terrain-composition): what still needs evidence or a decision.
 - [Claude Design handoff](../briefs/hex-terrain-claude-handoff.md): review scope and steering request.

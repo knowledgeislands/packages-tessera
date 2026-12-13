@@ -6,7 +6,7 @@ ki-updated: 2026-10-19
 
 # Typography
 
-Type has two dialects. The **Chart** (the public site) sets Cormorant Garamond for display, Cormorant SC for labels and Inter for body. The **Instrument** (the local app) uses system stacks only, fetches nothing, and sets fixed pixel leading so row heights can be summed by test. The font families are tokens in [`packages/tessera-tokens/tokens.json`](../../packages/tessera-tokens/tokens.json) (`font.site`, `font.app`, `font.mono`); the type scales below are not yet tokens. The choice is recorded in [GDR-KI-DESIGN-006](../decisions/GDR-KI-DESIGN-006-fonts-per-dialect.md).
+Type has two dialects. The **Chart** (the public site) sets Cormorant Garamond for display, Cormorant SC for labels and Inter for body. The **Instrument** (the local app) uses system stacks only, fetches nothing, and sets fixed pixel leading so row heights can be summed by test. The font families are tokens in [`packages/tessera-tokens/tokens.json`](../../packages/tessera-tokens/tokens.json) (`font.site`, `font.app`, `font.mono`); the type scales below are not yet tokens. The choice is recorded in [fonts per dialect](../decisions/GDR-KI-DESIGN-006-fonts-per-dialect.md).
 
 ## Two dialects
 
@@ -19,7 +19,7 @@ Type has two dialects. The **Chart** (the public site) sets Cormorant Garamond f
 | Leading | Ratio (unitless) | **Fixed pixel** leading |
 | Loading | Google Fonts or self-hosted WOFF2, `font-display: swap`, subset Latin | **Nothing fetched or bundled** |
 
-The exact fallback stacks are the token values, which are authoritative: prose quotes them, never the other way round ([GDR-KI-DESIGN-023](../decisions/GDR-KI-DESIGN-023-token-additions-and-the-isometric-water-token-tokens-0-2-0.md)). Cormorant replaces Playfair Display on the site. Cormorant's small x-height makes it unfit below 24 px: never set body, buttons or table text in it.
+The exact fallback stacks are the token values, which are authoritative: prose quotes them, never the other way round ([decision record](../decisions/GDR-KI-DESIGN-023-token-additions-and-the-isometric-water-token-tokens-0-2-0.md)). Cormorant's small x-height makes it unfit below 24 px: never set body, buttons or table text in it.
 
 ## Site type scale
 
@@ -43,7 +43,7 @@ Cormorant SC labels at 13–15 px are permitted only because small caps and trac
 
 ## App type scale (reference values)
 
-Fixed pixel leading. The shell's published scale is authoritative ([PDR-KI-OBSERVA-002](https://github.com/knowledgeislands/apps-observatory.local/blob/main/docs/decisions/PDR-KI-OBSERVA-002-observatory-design-language.md)); these are its values as the Observatory ships them, for a designer to mock up with. Only tokens from the scale may be used: a raw pixel length fails a test. Leading is its own token (`--leading-tight` 14, `--leading` 16, `--leading-title` 24), so a size is listed with the leading the app sets it on.
+Fixed pixel leading. The shell's published scale is authoritative ([Observatory design decision](https://github.com/knowledgeislands/apps-observatory.local/blob/main/docs/decisions/PDR-KI-OBSERVA-002-observatory-design-language.md)); these are its values as the Observatory ships them, for a designer to mock up with. Only tokens from the scale may be used: a raw pixel length fails a test. Leading is its own token (`--leading-tight` 14, `--leading` 16, `--leading-title` 24), so a size is listed with the leading the app sets it on.
 
 | Token | Face | Size / leading | Use |
 | --- | --- | --- | --- |

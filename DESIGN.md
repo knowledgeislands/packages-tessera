@@ -22,7 +22,7 @@ This file is the entry point. It holds the essence, the principles, the world in
 2. **AI designers (ChatGPT, Claude): read this file, then [world](docs/spec/world.md), [meaning](docs/spec/meaning.md) and [voice](docs/spec/voice.md), before producing anything.** Use the [prompt library](docs/briefs/prompt-library.md) for imagery. **Never invent meaning.** If a thing you want to draw has no entry in the symbol library, do not draw it; propose it, marked _proposed_.
 3. **Data is the source of truth.** Token values, symbols, glyphs and tiles live in the packages. Prose points to them and never copies their tables. Where prose and data disagree, the data wins, unless a decision record says otherwise; open conflicts are listed in [OPEN.md](docs/OPEN.md).
 4. **Status words are binding.** Use the four labels in [Status vocabulary](#status-vocabulary), always in that order.
-5. **Pick a dialect first.** Site work follows the Chart; local-app work follows the Instrument and PDR-KI-OBSERVA-002, which is law for that dialect. Never mix them on one surface.
+5. **Pick a dialect first.** Site work follows the Chart; local-app work follows the Instrument and the Observatory design language, which is law for that dialect. Never mix them on one surface.
 6. **Judge every output** against [Do and don't](#do-and-dont) and the contrast floors in [accessibility](docs/spec/accessibility.md) before calling it done.
 
 ## Essence
@@ -48,10 +48,10 @@ This file is the entry point. It holds the essence, the principles, the world in
 
 ## Principles of the design
 
-- **Non-combative.** The symbol language never fortifies: no citadels, keeps, battlements or fortified towers, and no walls around the Capital. The Capital is a civic square, never a fortress. The Lighthouse keeps its tall form because it guides, not guards. Civic towers (a clock tower, a cloister tower) may stand as architecture, never fortified and never on the Capital ([GDR-KI-DESIGN-008](docs/decisions/GDR-KI-DESIGN-008-the-capital-and-the-non-combative-principle.md), [GDR-KI-DESIGN-021](docs/decisions/GDR-KI-DESIGN-021-civic-towers-in-the-architectural-families.md)).
-- **The painting is the legend; the chart is the map.** The painted Arcadia leads, as the home and `/arcadia/` hero. The engraved Modern chart follows it: on the site below the painting, in diagrams and in the local app ([GDR-KI-DESIGN-014](docs/decisions/GDR-KI-DESIGN-014-the-painting-as-the-home-hero.md)). Ancient is the only isometric tile set; the engraved treatment stays for flat top-down charts ([GDR-KI-DESIGN-038](docs/decisions/GDR-KI-DESIGN-038-ancient-is-the-only-isometric-tile-set-the-flat-chart-keeps-its-engraved-treatment.md)).
-- **Hex for logic, isometric for life.** The hex grid is the truth; the isometric painting is how that truth is shown. Every tile is data first and scenery second ([GDR-KI-DESIGN-003](docs/decisions/GDR-KI-DESIGN-003-hex-grid-geometry.md)).
-- **Dark is the reference rendering.** Judge dark first, then light. Dark is the same chart by lantern-light, not a separate palette: a palette is the colours only, and dark is an appearance of it ([GDR-KI-DESIGN-010](docs/decisions/GDR-KI-DESIGN-010-night-as-the-reference-rendering.md)).
+- **Non-combative.** The symbol language never fortifies: no citadels, keeps, battlements or fortified towers, and no walls around the Capital. The Capital is a civic square, never a fortress. The Lighthouse keeps its tall form because it guides, not guards. Civic towers (a clock tower, a cloister tower) may stand as architecture, never fortified and never on the Capital ([decision record](docs/decisions/GDR-KI-DESIGN-008-the-capital-and-the-non-combative-principle.md), [decision record](docs/decisions/GDR-KI-DESIGN-021-civic-towers-in-the-architectural-families.md)).
+- **The painting is the legend; the chart is the map.** The painted Arcadia leads, as the home and `/arcadia/` hero. The engraved Modern chart follows it: on the site below the painting, in diagrams and in the local app ([the painting as the home hero](docs/decisions/GDR-KI-DESIGN-014-the-painting-as-the-home-hero.md)). Ancient is the only isometric tile set; the engraved treatment stays for flat top-down charts ([decision record](docs/decisions/GDR-KI-DESIGN-038-ancient-is-the-only-isometric-tile-set-the-flat-chart-keeps-its-engraved-treatment.md)).
+- **Hex for logic, isometric for life.** The hex grid is the truth; the isometric painting is how that truth is shown. Every tile is data first and scenery second ([hex grid geometry](docs/decisions/GDR-KI-DESIGN-003-hex-grid-geometry.md)).
+- **Dark is the reference rendering.** Judge dark first, then light. Dark is the same chart by lantern-light, not a separate palette: a palette is the colours only, and dark is an appearance of it ([night as the reference rendering](docs/decisions/GDR-KI-DESIGN-010-night-as-the-reference-rendering.md)).
 - **Beauty meets truth.** Condition comes from evidence: a stale repository's workshop visibly weathers, so the map reports health without a chart. Condition is never a score.
 - **70 % infographic clarity, 30 % illustrative warmth.** The home hero is the one place the painting leads; the local app is all clarity.
 - **AI is infrastructure.** Show AI work as the things it moves and tends: vessels, lanterns, a turning waterwheel, an airship at its mast. Never a humanoid.
@@ -62,9 +62,9 @@ This file is the entry point. It holds the essence, the principles, the world in
 - **Depth.** Elevation reads as maturity. From top to bottom: sky (guidance), ancient forest and high stone (wisdom, never built on), inhabited land (knowledge), coast and shallows (information), sea and currents (data).
 - **The cycle.** **Capture** at the Port, **Connect** along routes and Streams, **Reflect** at the Observatory.
 - **Zones.** A repository's own folders draw its island: Pillars in the Library, Calendar beside the Capital square (a clock tower or sundial), Resources beside the Library, Streams as rivers, Admin as the Council Hall (Governance) and the Mill (Operations). `+` and `-` are the Port's arrivals and departures quays.
-- **The Port** is entry and exchange in any mode, drawn as districts: dock, rail depot, airport (a mooring mast with an airship) and customs house. The Harbour is retired.
+- **The Port** is entry and exchange in any mode, drawn as districts: dock, rail depot, airport (a mooring mast with an airship) and customs house.
 - **The Lighthouse** means guidance. **The Council Hall** means governance. **The Observatory** means insight and is the local app's mark.
-- **The Causeway** is the translation layer. "Bridge" names only the local app's Act command and is never drawn ([GDR-KI-DESIGN-018](docs/decisions/GDR-KI-DESIGN-018-the-causeway-is-the-translation-symbol-bridge-names-the-act-command.md)). **The Mill** is operational systems, the drawn form of Admin/Operations.
+- **The Causeway** is the translation layer. "Bridge" names only the local app's Act command and is never drawn ([decision record](docs/decisions/GDR-KI-DESIGN-018-the-causeway-is-the-translation-symbol-bridge-names-the-act-command.md)). **The Mill** is operational systems, the drawn form of Admin/Operations.
 
 The full world is in [world.md](docs/spec/world.md); every symbol is in [meaning.md](docs/spec/meaning.md).
 
@@ -84,20 +84,20 @@ The full world is in [world.md](docs/spec/world.md); every symbol is in [meaning
 12. **Every map has a text equivalent** rendered in the page, and is keyboard-operable along axial neighbours.
 13. **No emoji, no hype, British English.** Page titles and navigation take Title Case; sentences and control labels stay in sentence case ([voice](docs/spec/voice.md#sentence-style)); dates `YYYY-MM-DD`; times `YYYY-MM-DD HH:MM`.
 14. **Never draw** humanoid robots, neon, cyberpunk, crystals, magic glow, monsters, weapons, game UI or scores, text baked into art, or walls and towers around the Capital ([illustration](docs/spec/illustration.md#never-draw)).
-15. **The art is Kris Brown's:** reference images and generated art are all rights reserved, outside the MIT licence, and reused only with his permission ([GDR-KI-DESIGN-039](docs/decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md)).
+15. **The art is the owner's:** reference images and generated art are all rights reserved, outside the MIT licence, and reused only with the owner's permission ([the art-reuse decision](docs/decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md)).
 
 ## Status vocabulary
 
-Every symbol, tile and decision carries one of four labels, always in this order: **Official · Agreed · Proposed · Open** ([GDR-KI-DESIGN-002](docs/decisions/GDR-KI-DESIGN-002-status-labels-official-agreed-proposed-open.md)).
+Every symbol, tile and decision carries one of four labels, always in this order: **Official · Agreed · Proposed · Open** ([decision record](docs/decisions/GDR-KI-DESIGN-002-status-labels-official-agreed-proposed-open.md)).
 
 | Label | Meaning |
 | --- | --- |
 | **Official** | Ratified in `ki-principal` |
-| **Agreed** | Agreed with the owner (most in the 18 October 2026 brief), being enacted into `ki-principal`. Where an official and an agreed item conflict, the agreed one wins |
+| **Agreed** | Agreed with the owner, being enacted into `ki-principal`. Where an official and an agreed item conflict, the agreed one wins |
 | **Proposed** | May be used in drafts and mockups, never shipped as settled |
 | **Open** | A question still to answer, listed in [OPEN.md](docs/OPEN.md), and drawn as [meaning.md](docs/spec/meaning.md#open-items-how-to-draw-until-decided) says meanwhile |
 
-The labels were Canon and Decided before 18 October 2026. The data keys are `official`, `agreed` and `proposed`; Open belongs to questions, not symbols. "Canonical knowledge" stays the Knowledge Islands term for ratified knowledge.
+The data keys are `official`, `agreed` and `proposed`; Open belongs to questions, not symbols. "Canonical knowledge" stays the Knowledge Islands term for ratified knowledge.
 
 ## Two dialects
 
@@ -168,7 +168,6 @@ The labels were Canon and Decided before 18 October 2026. The data keys are `off
 | Three maps, layers, keyboard, the IslandMap model | [maps.md](docs/spec/maps.md) |
 | Floors | [accessibility.md](docs/spec/accessibility.md) |
 | Canon and this repository, decisions, versioning, judging | [governance.md](docs/spec/governance.md) |
-| Where each section of the old DESIGN.md went | [MIGRATION.md](docs/spec/MIGRATION.md) |
 
 **Briefs, decisions and reviews**
 
@@ -176,6 +175,6 @@ The labels were Canon and Decided before 18 October 2026. The data keys are `off
 | --- | --- |
 | Briefs for art and tiles, the prompt library, glyph briefs | [docs/briefs/](docs/briefs/_index.md) |
 | Decision records, one per decision | [docs/decisions/](docs/decisions/_index.md) |
-| Open questions, with recommendations (two, on 19 October) | [docs/OPEN.md](docs/OPEN.md) |
+| Open questions, with recommendations | [docs/OPEN.md](docs/OPEN.md) |
 | Review boards and the Observatory design | [docs/design-review/](docs/design-review/_index.md) |
 | Prose canon: Visual Style, Symbol Library, Isometric Tiles, Logo | `ki-principal/Pillars/Aesthetics` |

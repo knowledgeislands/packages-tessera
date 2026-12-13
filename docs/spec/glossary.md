@@ -11,7 +11,7 @@ The words of the Knowledge Islands design system, in one list. Each definition i
 | Term | Definition |
 | --- | --- |
 | Act | The local app's mutating job, through the Bridge (plan / confirm / receipt) |
-| Agreed | Status label: agreed with the owner, being enacted into `ki-principal` (formerly _decided_) |
+| Agreed | Status label: agreed with the owner, being enacted into `ki-principal` |
 | Ancient (set) | The painted tile set: the only isometric set, for the Island Map, the Living Map, the hero and posters |
 | Arcadia | Knowledge Islands Principal as the origin island and reference Capital |
 | Archipelago | How a territory is drawn and named: its islands in one sea region |
@@ -19,12 +19,12 @@ The words of the Knowledge Islands design system, in one list. Each definition i
 | Attend | The local app's job of noticing: Beacon, Waiting for You |
 | Beacon | The ranked list of what warrants notice; the Observatory's lamp; glyph `beacon` |
 | Boundary | The 3:1 colour role for control edges |
-| Bridge | The local app's command path for Act (plan / confirm / receipt). Not a symbol, and never drawn ([GDR-KI-DESIGN-018](../decisions/GDR-KI-DESIGN-018-the-causeway-is-the-translation-symbol-bridge-names-the-act-command.md)) |
+| Bridge | The local app's command path for Act (plan / confirm / receipt). Not a symbol, and never drawn ([decision record](../decisions/GDR-KI-DESIGN-018-the-causeway-is-the-translation-symbol-bridge-names-the-act-command.md)) |
 | Capital | An island's or territory's civic heart; holds the Library and the Council Hall |
 | Causeway | Translation layer: joins two grounds across shallow water; MCP servers in the app. Replaced the Bridge as the symbol |
 | Cartouche | A labelled panel tied to a place on a map (site) |
 | Chart | The site's dialect: atmospheric, illustrated, narrative |
-| Citadel | Retired term (GDR-KI-PRINCIPAL-011); say the Capital |
+| Citadel | Not a term; say the Capital |
 | Condition state | Thriving · quiet · weathered · ruined, from evidence freshness |
 | Council Hall | Governance: decisions, not storage |
 | Customs house | Port mode: a governed boundary where things are checked |
@@ -43,9 +43,9 @@ The words of the Knowledge Islands design system, in one list. Each definition i
 | Lighthouse | Guidance; serves others |
 | Living Map | The site's interactive map |
 | Mill | Operational systems: the running of the island; draws `Admin/Operations`; id `mill` |
-| Modern (set) | The engraved, flat-fill treatment, kept for flat top-down charts; its isometric tiles are frozen, and Ancient is the only isometric set ([GDR-KI-DESIGN-038](../decisions/GDR-KI-DESIGN-038-ancient-is-the-only-isometric-tile-set-the-flat-chart-keeps-its-engraved-treatment.md)) |
+| Modern (set) | The engraved, flat-fill treatment, kept for flat top-down charts; its isometric tiles are frozen, and Ancient is the only isometric set ([decision record](../decisions/GDR-KI-DESIGN-038-ancient-is-the-only-isometric-tile-set-the-flat-chart-keeps-its-engraved-treatment.md)) |
 | Observe | The local app's read-only job: instruments |
-| Official | Status label: ratified in `ki-principal` (formerly _canon_) |
+| Official | Status label: ratified in `ki-principal` |
 | Open | Status label for a question still to answer; listed in [OPEN.md](../OPEN.md) |
 | Port | Entry and exchange in any mode: dock, rail depot, airport, customs house |
 | Proposed | Status label: usable in drafts and mockups, never shipped as settled |
@@ -55,7 +55,7 @@ The words of the Knowledge Islands design system, in one list. Each definition i
 | Territory | Islands governed together under one Capital, drawn as an archipelago |
 | Territory Map | The chart-scale map of a territory: islands as small hex clusters in a sea region, drawn top-down and flat ([maps.md](maps.md#two-scales-the-territory-map-and-the-island-map)) |
 | Tile set | A skin over the manifest ids (Modern, Ancient) |
-| Tower | Dropped (GDR-KI-PRINCIPAL-011); the local app's mark is the Observatory |
+| Tower | Not a symbol; the local app's mark is the Observatory |
 | Voyage | The narrative half of the site, read in order |
 | Wash | A role mixed into the paper, for status surfaces |
 | Worker | A person or AI agent acting in the realm, shown by role |

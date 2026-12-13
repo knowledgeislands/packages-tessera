@@ -24,8 +24,8 @@ Confident statements, plain words, one idea per sentence. Never breathless, neve
 
 | Use | Avoid | Why |
 | --- | --- | --- |
-| realm, territory, island, Capital | estate (in display copy), workspace, tenant; Citadel, Tower | [world.md](world.md); GDR-KI-PRINCIPAL-011 |
-| Port | Harbour | Retired 18 Oct 2026 (GDR-KI-PRINCIPAL-010) |
+| realm, territory, island, Capital | estate (in display copy), workspace, tenant; Citadel, Tower | [world.md](world.md) |
+| Port | Harbour | The Port covers every mode of entry and exchange |
 | steward, tend, ratify, chart, voyage | own, harvest, crush, hack | Stewardship over extraction |
 | workers; Steward, Archivist… | bots, minions, copilots (as a class) | Agents are workers, human or AI |
 | thriving · quiet · weathered · ruined | health score, 96 % harmony, map completion 34 % | No game scores |
@@ -68,11 +68,11 @@ Confident statements, plain words, one idea per sentence. Never breathless, neve
 | --- | --- | --- |
 | Product names | Title Case, no articles | Knowledge Islands, Map of Known Lands, Living Map |
 | Places in copy | "the" + Title Case | the Port, the Council Hall, the Capital |
-| Repository / record ids | Monospace, exact case | `ki-principal`, `PDR-KI-OBSERVA-002` |
+| Repository / record ids | Monospace, exact case | `ki-principal`, `packages-tessera` |
 | Tokens | kebab-case, role first | `--paper`, `--wash-ok`, `--color-terrain-marsh` (the token build's names; see [colour.md](colour.md)) |
 | Glyph ids | kebab-case noun, matching the tile name where both exist | `council-hall`, `rail-depot` |
 | Tile ids | `<kind>/<id>`, as the contract keys them | `terrain/marsh`, `structure/dock`, `decal/ivy` |
 | Components | `tessera-` prefix; only the two shared elements | `<tessera-glyph>`, `<tessera-hexmap>` |
 | Packages | `tessera` or `tessera-<layer>`, unscoped | `tessera`, `tessera-tokens` |
-| Repository | `packages-tessera` (formerly `ki-design`) | — |
-| Decision records | Existing series only; ids never rewritten | `PDR-KI-OBSERVA-008`, `GDR-KI-DESIGN-003` |
+| Repository | `packages-tessera` | — |
+| Decision records | Existing series only; ids never rewritten | `PDR-<area>-<number>`, `GDR-<area>-<number>` |

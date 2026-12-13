@@ -10,6 +10,6 @@ What stands here, the decisions behind it and what was considered. The sidecar b
 
 - **Design review boards:** the nine boards of the published design review, each `review-` and its subject (`review-overview`, `review-meaning`, `review-colour`, `review-type`, `review-icons`, `review-tiles`, `review-structure`, `review-decisions`, `review-arcadia`). They are built from templates and not edited by hand.
 - **Observatory:** the [screen spec](../design-review/observatory/OBSERVATORY-DESIGN.md) (`observatory-design`) and its seven screen boards: `observatory-shell`, `observatory-attend`, `observatory-observe1`, `observatory-observe2`, `observatory-act`, `observatory-extend` and `observatory-map`.
-- **Early explorations:** the seven earlier boards (`exploration-main`, `exploration-hexkit`, `exploration-homehero`, `exploration-knownlands`, `exploration-localapp`, `exploration-overnight` and `exploration-symbols`), kept as superseded by the design review boards.
+- **Early explorations:** the seven exploration boards (`exploration-main`, `exploration-hexkit`, `exploration-homehero`, `exploration-knownlands`, `exploration-localapp`, `exploration-overnight` and `exploration-symbols`).
 
 Tessera's decisions are in [docs/decisions/](../decisions/_index.md), and its open questions in [OPEN.md](../OPEN.md).
