@@ -2,7 +2,7 @@
 
 Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`. Every package is released at the same version and tagged `v<version>`; a consumer re-vendors each package it uses. A breaking change is marked **Breaking**, with what a consumer must change.
 
-## Unreleased
+## 0.8.0 (2026-12-13)
 
 Tessera can offer Solar, the Appearance choice that follows the sun, beside System, Light and Dark, and a consumer opts in. Nothing breaks: Solar is off unless asked for, and no export, attribute or token is renamed.
 
