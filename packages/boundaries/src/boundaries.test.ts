@@ -1,9 +1,9 @@
 import { execFile } from 'node:child_process'
-import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { afterAll, beforeAll, expect, test } from 'vitest'
+import { removeTempDir, tempDir } from '../../../scripts/temp-dir.ts'
 
 const execute = promisify(execFile)
 const root = resolve(import.meta.dirname, '../../..')
@@ -127,7 +127,7 @@ beforeAll(async () => {
     .map((entry) => `packages/${entry.name}`)
   const rootFiles = (await readdir(root)).filter((name) => name.endsWith('.ts'))
   graph = await cruise(root, [...members, 'apps/storybook/observatory', 'docs/design-review/generators', ...rootFiles])
-  scratch = await mkdtemp(join(tmpdir(), 'design-boundary-proof-'))
+  scratch = tempDir('design-boundary-proof-')
   await writeFile(join(scratch, '.dependency-cruiser.ts'), await readFile(join(root, '.dependency-cruiser.ts')))
   await writeFile(
     join(scratch, 'tsconfig.json'),
@@ -141,7 +141,7 @@ beforeAll(async () => {
 }, 60_000)
 
 afterAll(async () => {
-  if (scratch) await rm(scratch, { recursive: true, force: true })
+  if (scratch) removeTempDir(scratch)
 })
 
 test('uses the supported isolated TypeScript transpiler', async () => {
