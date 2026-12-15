@@ -53,12 +53,14 @@
     "prepare": "git config core.hooksPath .githooks && bun install --frozen-lockfile --cwd tooling/depcruise",
     "self:boards": "bun docs/design-review/generators/build-boards.ts",
     "self:catalogue": "bun scripts/catalogue.ts",
+    "self:demos": "bun scripts/demo-boards.ts",
+    "self:demos:check": "bun scripts/demo-boards.ts --check",
     "self:lint": "biome check .",
     "self:manifest": "bun scripts/manifest.ts",
     "self:storybook": "bun run --cwd apps/storybook dev",
     "self:storybook:build": "turbo run build --filter=tessera-storybook",
     "self:typecheck": "turbo run typecheck",
-    "test": "turbo run test && bun test docs/design-review/generators && bun scripts/manifest.ts --check && bun scripts/assets.ts --check && bun test scripts/catalogue-layers.test.ts && bun scripts/catalogue.ts --check"
+    "test": "turbo run test && bun test docs/design-review/generators && bun scripts/manifest.ts --check && bun scripts/assets.ts --check && bun test scripts/catalogue-layers.test.ts && bun scripts/catalogue.ts --check && bun scripts/demo-boards.ts --check"
   },
   "type": "module",
   "workspaces": [

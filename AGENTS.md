@@ -51,3 +51,4 @@ Run commands from the repository root.
 - `bun run self:lint` runs Biome; `bunx rumdl check .` checks the Markdown.
 - `bun run self:storybook` serves Storybook on <http://localhost:6006/>, and `bun run self:storybook:build` writes it to `apps/storybook/dist/`.
 - `bun run self:manifest` regenerates `packages/tessera/custom-elements.json`.
+- `bun run self:demos` writes the static demo board of each catalogue component to `docs/design/design-system/demos/<package>/<unit id>.html`, and `bun run self:demos:check` fails when one is stale; a new catalogue component needs its board in `scripts/demo-boards.ts` (see the README).
