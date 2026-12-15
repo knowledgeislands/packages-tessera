@@ -289,6 +289,8 @@ export function build(name: PackageName): any {
       name: fn.name,
       concept: conceptOf(kebab(fn.name)),
       kind: 'render-function',
+      // The renderers behind the hexmap organism, so Wayfinder's Canon matrix places them.
+      atomicLevel: 'organism',
       summary: fn.summary,
       status: fn.status,
       entry: { specifier: name, export: fn.name }

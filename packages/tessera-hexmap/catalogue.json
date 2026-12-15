@@ -15,6 +15,7 @@
       "name": "renderFlatSvg",
       "concept": "hex-map",
       "kind": "render-function",
+      "atomicLevel": "organism",
       "summary": "Renders an island map as a standalone, deterministic SVG string.",
       "status": "stable",
       "entry": {
@@ -27,6 +28,7 @@
       "name": "renderArchipelagoSvg",
       "concept": "hex-map",
       "kind": "render-function",
+      "atomicLevel": "organism",
       "summary": "Renders an archipelago as a standalone, deterministic SVG string with no script.",
       "status": "stable",
       "entry": {
