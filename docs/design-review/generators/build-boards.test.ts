@@ -15,6 +15,44 @@ function parts(html: string): { markup: string; script: string; preview: { width
   return { markup, script: script?.[2] ?? '', preview: props.$preview }
 }
 
+/**
+ * The holes of a board's markup that name a field its render values lack. A hole resolves against the loop that
+ * lexically encloses it: each `<sc-for>` binds its variable to the first row of its list, so a loop variable reused by
+ * two loops never lets one loop's empty list excuse a missing field in the other. A loop whose list is empty renders no
+ * row, so the holes inside it have nothing to check and are skipped.
+ */
+export function unresolvedHoles(markup: string, values: Record<string, unknown>): string[] {
+  const EMPTY = Symbol('empty loop')
+  const stack: { name: string; row: unknown }[] = []
+  const walk = (start: unknown, rest: string[]): unknown => {
+    let base = start
+    for (const key of rest) {
+      if (base === null || base === undefined) return base
+      base = (base as Record<string, unknown>)[key]
+    }
+    return base
+  }
+  const resolve = (path: string): unknown => {
+    const [head = '', ...rest] = path.split('.')
+    const scope = stack.findLast((s) => s.name === head)
+    if (scope === undefined) return walk(values[head], rest)
+    return scope.row === EMPTY ? EMPTY : walk(scope.row, rest)
+  }
+  const missing = new Set<string>()
+  for (const m of markup.matchAll(
+    /<sc-for list="\{\{\s*([\w.]+)\s*\}\}" as="(\w+)"|<\/sc-for>|\{\{\s*([\w.]+)\s*\}\}/g
+  )) {
+    if (m[0] === '</sc-for>') stack.pop()
+    else if (m[1] !== undefined) {
+      const list = resolve(m[1])
+      const row = list === EMPTY ? EMPTY : Array.isArray(list) ? (list.length === 0 ? EMPTY : list[0]) : undefined
+      if (row === undefined) missing.add(m[1])
+      stack.push({ name: m[2] ?? '', row })
+    } else if (m[3] !== undefined && resolve(m[3]) === undefined) missing.add(m[3])
+  }
+  return [...missing]
+}
+
 describe('design review boards', () => {
   test('the committed boards match what the generator builds from the sources', () => {
     // A failure here means a source changed without the boards being rebuilt: run `bun run self:boards`.
@@ -71,29 +109,34 @@ describe('design review boards', () => {
         }
         const Component = new Function('DCLogic', `${script}; return Component;`)(DCLogic)
         const values = new Component(preview).renderVals() as Record<string, unknown>
-        const scopes = new Map<string, string>()
-        for (const m of markup.matchAll(/<sc-for list="\{\{\s*([\w.]+)\s*\}\}" as="(\w+)"/g))
-          scopes.set(m[2] ?? '', m[1] ?? '')
-        const lookup = (path: string): unknown => {
-          const [head = '', ...rest] = path.split('.')
-          let base: unknown
-          const list = scopes.get(head)
-          if (list !== undefined) {
-            const items = lookup(list)
-            if (!Array.isArray(items)) return undefined
-            if (items.length === 0) return null
-            base = items[0]
-          } else base = values[head]
-          for (const key of rest) {
-            if (base === null || base === undefined) return base
-            base = (base as Record<string, unknown>)[key]
-          }
-          return base
-        }
-        expect([...new Set(holes)].filter((hole) => lookup(hole) === undefined)).toEqual([])
+        expect(unresolvedHoles(markup, values)).toEqual([])
       })
     })
   }
+})
+
+describe('unresolvedHoles', () => {
+  const rows = '<sc-for list="{{populated}}" as="fact">{{fact.present}} {{fact.missing}}</sc-for>'
+  const empty = '<sc-for list="{{empty}}" as="fact">{{fact.present}} {{fact.missing}}</sc-for>'
+
+  test('an empty loop sharing a variable name never excuses a missing field in a populated one', () => {
+    const values = { populated: [{ present: 1 }], empty: [] }
+    expect(unresolvedHoles(`${empty}${rows}`, values)).toEqual(['fact.missing'])
+    expect(unresolvedHoles(`${rows}${empty}`, values)).toEqual(['fact.missing'])
+  })
+
+  test('an empty loop is skipped, and the populated loop sharing its name is still checked', () => {
+    const values = { populated: [{ present: 1, missing: 2 }], empty: [] }
+    expect(unresolvedHoles(`${empty}${rows}`, values)).toEqual([])
+  })
+
+  test('a field renamed in the template is reported, and a nested loop resolves against its parent row', () => {
+    const nested =
+      '<sc-for list="{{r}}" as="r"><sc-for list="{{r.facts}}" as="fact">{{fact.k}} {{fact.zz}}</sc-for></sc-for>'
+    expect(unresolvedHoles(nested, { r: [{ facts: [{ k: 1 }] }] })).toEqual(['fact.zz'])
+    expect(unresolvedHoles(nested, { r: [{ facts: [] }] })).toEqual([])
+    expect(unresolvedHoles('{{nope}}', {})).toEqual(['nope'])
+  })
 })
 
 describe('clearObservatoryRow', () => {
