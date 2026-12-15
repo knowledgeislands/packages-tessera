@@ -71,24 +71,36 @@ describe('design review boards', () => {
         }
         const Component = new Function('DCLogic', `${script}; return Component;`)(DCLogic)
         const values = new Component(preview).renderVals() as Record<string, unknown>
-        const scopes = new Map<string, string>()
+        const scopes = new Map<string, string[]>()
         for (const m of markup.matchAll(/<sc-for list="\{\{\s*([\w.]+)\s*\}\}" as="(\w+)"/g))
-          scopes.set(m[2] ?? '', m[1] ?? '')
-        const lookup = (path: string): unknown => {
-          const [head = '', ...rest] = path.split('.')
-          let base: unknown
-          const list = scopes.get(head)
-          if (list !== undefined) {
-            const items = lookup(list)
-            if (!Array.isArray(items)) return undefined
-            if (items.length === 0) return null
-            base = items[0]
-          } else base = values[head]
+          scopes.set(m[2] ?? '', [...(scopes.get(m[2] ?? '') ?? []), m[1] ?? ''])
+        const walk = (start: unknown, rest: string[]): unknown => {
+          let base = start
           for (const key of rest) {
             if (base === null || base === undefined) return base
             base = (base as Record<string, unknown>)[key]
           }
           return base
+        }
+        // A loop variable can be reused by several loops (`r` walks both the decisions and the open
+        // questions), so a hole resolves when it resolves against the first row of any of them. When a
+        // loop is empty (as with no open questions) there is no row to render, so nothing is missing.
+        const lookup = (path: string): unknown => {
+          const [head = '', ...rest] = path.split('.')
+          const lists = scopes.get(head)
+          if (lists === undefined) return walk(values[head], rest)
+          let found: unknown
+          for (const list of lists) {
+            const items = lookup(list)
+            if (items === null) found ??= null
+            else if (!Array.isArray(items)) continue
+            else if (items.length === 0) found ??= null
+            else {
+              const value = walk(items[0], rest)
+              if (value !== undefined) return value
+            }
+          }
+          return found
         }
         expect([...new Set(holes)].filter((hole) => lookup(hole) === undefined)).toEqual([])
       })
