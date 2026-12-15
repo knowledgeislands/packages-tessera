@@ -2,6 +2,14 @@
 
 Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`. Every package is released at the same version and tagged `v<version>`; a consumer re-vendors each package it uses. A breaking change is marked **Breaking**, with what a consumer must change.
 
+## 0.11.0
+
+Static demo boards for the design review, and render entries levelled as organisms. Nothing breaks: no export, attribute, token or existing catalogue field is renamed or removed.
+
+- Static demo boards for `tessera-glyph`, `tessera-hexmap` and the hexmap SVG renderers are written under `docs/design/design-system/demos/` by `scripts/demo-boards.ts`, and `self:demos:check` fails when one is stale.
+- The `tessera-hexmap` catalogue's render entries are levelled as organisms.
+- Test fix: the design-review boards test resolves each hole against its enclosing loop, and shared loop names when a board column is empty. No package output changes.
+
 ## 0.10.0
 
 Catalogue component entries gain a `concept` key. Nothing breaks: the key is added and no export, attribute, token or existing catalogue field is renamed.
