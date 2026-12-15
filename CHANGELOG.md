@@ -2,6 +2,12 @@
 
 Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`. Every package is released at the same version and tagged `v<version>`; a consumer re-vendors each package it uses. A breaking change is marked **Breaking**, with what a consumer must change.
 
+## 0.10.0
+
+Catalogue component entries gain a `concept` key. Nothing breaks: the key is added and no export, attribute, token or existing catalogue field is renamed.
+
+- Every component entry in the `tessera` and `tessera-hexmap` catalogues carries a `concept`, a kebab-case word from the vocabulary Tessera shares with Atrium and Stoa. Wayfinder's Canon matrix rows read it. `scripts/catalogue.ts` writes and checks it.
+
 ## 0.9.0 (2026-12-13)
 
 ### Breaking
