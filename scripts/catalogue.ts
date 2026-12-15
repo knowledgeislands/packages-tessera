@@ -55,6 +55,27 @@ const boards: Record<PackageName, readonly string[]> = {
   tessera: ['design', 'spec-components', 'spec-layout']
 }
 
+/**
+ * The concept each component is, by id (CANON-BOARD a, ki.tools change 23 section 4.10): lower-case kebab-case,
+ * singular, naming the thing and never the kit or a variant; the same thing shares one word across Tessera, Stoa and
+ * Atrium. The three hex map renderers are variants of one thing. A component with no entry here fails the build.
+ */
+const concepts: Record<string, string> = {
+  'tessera-glyph': 'icon-glyph',
+  'tessera-hexmap': 'hex-map',
+  'render-flat-svg': 'hex-map',
+  'render-archipelago-svg': 'hex-map'
+}
+const conceptPattern = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/
+
+/** The concept of a component id, or an error naming the id that has none. */
+const conceptOf = (id: string): string => {
+  const concept = concepts[id]
+  if (!concept || !conceptPattern.test(concept))
+    throw new Error(`${id}: add a lower-case kebab-case concept to scripts/catalogue.ts`)
+  return concept
+}
+
 const packageJson = (name: string): any => readJson(at('packages', name, 'package.json'))
 
 /** The one version of the workspace packages; throws when they differ. The root `package.json` is never read. */
@@ -240,6 +261,7 @@ export function build(name: PackageName): any {
         components.push({
           id: decl.tagName,
           name: decl.name,
+          concept: conceptOf(decl.tagName),
           kind: 'web-component',
           summary: summary(decl.description),
           status: decl.deprecated ? 'deprecated' : decl.experimental ? 'experimental' : 'stable',
@@ -265,6 +287,7 @@ export function build(name: PackageName): any {
     const unit = (fn: { name: string; summary: string; status: Status }): any => ({
       id: kebab(fn.name),
       name: fn.name,
+      concept: conceptOf(kebab(fn.name)),
       kind: 'render-function',
       summary: fn.summary,
       status: fn.status,
@@ -503,6 +526,10 @@ export function catalogueProblems(name: PackageName): string[] {
   )
 
   const ajv = new Ajv2020({ strict: false, allErrors: true })
+  for (const c of committed.components ?? [])
+    if (!conceptPattern.test(c.concept ?? '')) problems.push(`components: ${c.id} has no kebab-case concept`)
+  for (const g of committed.glyphs?.items ?? [])
+    if ('concept' in g) problems.push(`glyphs.items: ${g.set}:${g.id} must not carry a concept`)
   const validate = ajv.compile(readJson(schemaPath))
   if (!validate(committed)) problems.push(`schema: ${JSON.stringify(validate.errors)}`)
   return problems

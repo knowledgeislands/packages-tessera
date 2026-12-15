@@ -20,6 +20,7 @@
     {
       "id": "tessera-glyph",
       "name": "TesseraGlyph",
+      "concept": "icon-glyph",
       "kind": "web-component",
       "summary": "<tessera-glyph name=\"lighthouse\" size=\"20\" label=\"Guidance\">: an inline line glyph in currentColor.",
       "status": "stable",
@@ -40,6 +41,7 @@
     {
       "id": "tessera-hexmap",
       "name": "TesseraHexmap",
+      "concept": "hex-map",
       "kind": "web-component",
       "summary": "<tessera-hexmap>: an island map, keyboard navigable with a roving tabindex.",
       "status": "stable",

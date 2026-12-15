@@ -46,6 +46,8 @@ Seven packages, each vendored and locked on its own, one per layer. One release 
 
 Each package carries a `catalogue.json` that lists its components, tokens, glyphs, tiles, design documents and demos for tools that browse toolkits. `bun run self:catalogue` writes them from source, and `bun run test` fails when one is stale; the schema is vendored at [`docs/design/catalogue.schema.json`](docs/design/catalogue.schema.json).
 
+Each `components[]` entry also carries a `concept` (CANON-BOARD a, ki.tools change 23 section 4.10), set by id in `scripts/catalogue.ts`: lower-case kebab-case, singular, naming the thing and never the kit or a variant. The same thing shares one value across Tessera, Stoa and Atrium, and variants of one thing within a package share it too: `icon-glyph` (`tessera-glyph`; Stoa's `icons`) and `hex-map` (`tessera-hexmap` and both hex map renderers). The words more than one kit spells are `tooltip`, `icon-glyph`, `hex-map`, `command-bar`, `shortcut-registry`, `theme-picker`, `sidebar`, `timeline`, `base-styles`, `segmented-control`, `text-field`, `chip` and `button`. `glyphs.items` carry no concept. The vendored schema allows unknown properties, so it needs no change here; its canonical copy in `ki-agent-backpack` should document `concept` first.
+
 Toolchain: Bun workspaces, Turbo, Biome, rumdl; `mise` pins Bun and Node. Run `bun install`, then `bun run test`.
 
 ## Storybook

@@ -13,6 +13,7 @@
     {
       "id": "render-flat-svg",
       "name": "renderFlatSvg",
+      "concept": "hex-map",
       "kind": "render-function",
       "summary": "Renders an island map as a standalone, deterministic SVG string.",
       "status": "stable",
@@ -24,6 +25,7 @@
     {
       "id": "render-archipelago-svg",
       "name": "renderArchipelagoSvg",
+      "concept": "hex-map",
       "kind": "render-function",
       "summary": "Renders an archipelago as a standalone, deterministic SVG string with no script.",
       "status": "stable",
