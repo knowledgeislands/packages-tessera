@@ -13,7 +13,7 @@ Every visual element that carries meaning is a symbol, and each symbol means one
 1. **Never invent meaning.** If a thing you want to draw has no entry in the symbol library or in the tables below, do not draw it. Propose it, marked _proposed_.
 2. **One meaning per symbol.** Never reuse a symbol for a second meaning.
 3. **Meaning is decided in `ki-principal` first** (`Pillars/Aesthetics` and `Pillars/Philosophy`), through its Enactment Process. This repository follows. See [governance.md](governance.md).
-4. **The status word is the data's.** Read a symbol's status from `symbols.ts`, and show it with the four labels in [DESIGN.md](../../DESIGN.md#status-vocabulary). Where a row below has no entry in `symbols.ts`, its status is given in the table.
+4. **The status word is the data's.** Read a symbol's status from `symbols.ts`, and show it with the four labels in [DESIGN.md](../../design.md#status-vocabulary). Where a row below has no entry in `symbols.ts`, its status is given in the table.
 5. **Retired ids are never reused.** `harbour`, `citadel`, `tower`, `guardian` and `whale-song` are retired. The `citadel`, `tower` and `role-guardian` glyphs stay in the icon package, mapped to no symbol. An alias, such as `bridge` for `causeway`, resolves to the symbol that replaced it and is never reused either.
 
 Statuses and meanings follow `ki-principal` ([decision record](../decisions/GDR-KI-DESIGN-020-symbol-statuses-and-meanings-follow-ki-principal.md)). Where `symbols.ts` and `ki-principal` disagree, the question goes to `ki-principal` rather than being settled here.

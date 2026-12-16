@@ -25,7 +25,7 @@ Two tile sets were planned: Modern, engraved and flat-filled, drawn as v0 in `pa
 - **The Living Map has no set switcher.** Its isometric rendering is Ancient only. `<tessera-hexmap>` keeps `tileset="modern"` only for that fixture and the flat renderer.
 - **This amends [GDR-KI-DESIGN-014](GDR-KI-DESIGN-014-the-painting-as-the-home-hero.md).** The painting still leads. The engraved isometric chart now shown below it on the home page and on `/arcadia/` (`arcadia-iso`) is interim. It is replaced by the Ancient Island Map of Arcadia once that exists, and the site keeps the flat Territory Map of the islands.
 - **The local app is unchanged.** Its Known Lands chart is the flat treatment. An isometric toggle in the app would draw Ancient.
-- **Aligned with this record:** `maps.md`, `illustration.md`, `tiles-and-buildings.md`, `components.md`, the glossary, `DESIGN.md` and the briefs README. The Modern brief is kept as the record of the frozen v0.
+- **Aligned with this record:** `maps.md`, `illustration.md`, `tiles-and-buildings.md`, `components.md`, the glossary, `design.md` and the briefs README. The Modern brief is kept as the record of the frozen v0.
 
 ## References
 

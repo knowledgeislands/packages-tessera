@@ -6,7 +6,7 @@ ki-updated: 2026-10-18
 
 # Governance and versioning
 
-Meaning is decided in `ki-principal`; values and drawings are decided here. This file says which repository wins on what, how meaning changes, how this repository records its own decisions, how releases are versioned, and how a design is judged before it is called done. The status labels used throughout are defined in [DESIGN.md](../../DESIGN.md#status-vocabulary) and recorded in [decision record](../decisions/GDR-KI-DESIGN-002-status-labels-official-agreed-proposed-open.md).
+Meaning is decided in `ki-principal`; values and drawings are decided here. This file says which repository wins on what, how meaning changes, how this repository records its own decisions, how releases are versioned, and how a design is judged before it is called done. The status labels used throughout are defined in [DESIGN.md](../../design.md#status-vocabulary) and recorded in [decision record](../decisions/GDR-KI-DESIGN-002-status-labels-official-agreed-proposed-open.md).
 
 ## Canon and this repository
 
@@ -25,7 +25,7 @@ Meaning never changes in Tessera first. A new symbol, concept or role is propose
 ## How this repository records decisions
 
 - Each significant design decision has one record in [`docs/decisions/`](../decisions/_index.md), following [adopting decision records](../decisions/GDR-KI-DESIGN-001-adopting-decision-records.md). Records are living present-state documents: when a decision changes, its record is updated in place.
-- An open question is not a record. It is listed in [`docs/OPEN.md`](../OPEN.md) with its recommendation and how to draw meanwhile, until the owner answers it; the answer then becomes a record.
+- An open question is not a record. It is listed in [`docs/open.md`](../open.md) with its recommendation and how to draw meanwhile, until the owner answers it; the answer then becomes a record.
 - A decision about meaning is carried into `ki-principal` as well; the record here points to the principal record.
 
 ## Data is the source of truth
@@ -52,7 +52,7 @@ Where prose and data disagree, the data wins, unless a decision record says othe
 
 ## How designs are judged
 
-The owner approves token changes. Mockups (as Design artifacts) are judged against the do and don't list in [DESIGN.md](../../DESIGN.md#do-and-dont) and the contrast floors ([accessibility.md](accessibility.md)), with the verdict recorded as a comment on the artifact. A design passes when:
+The owner approves token changes. Mockups (as Design artifacts) are judged against the do and don't list in [DESIGN.md](../../design.md#do-and-dont) and the contrast floors ([accessibility.md](accessibility.md)), with the verdict recorded as a comment on the artifact. A design passes when:
 
 - every meaning used has an entry in the symbol library or in [meaning.md](meaning.md);
 - every colour is a token;

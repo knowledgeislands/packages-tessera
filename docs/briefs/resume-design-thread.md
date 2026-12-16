@@ -2,18 +2,18 @@
 
 This page holds everything needed to pick the design work up again after a break. Kit or any agent can use it. The state is as of **19 October 2026, 09:30**.
 
-Start here, then read [`DESIGN.md`](../../DESIGN.md), the short entry point, and only the file in [`docs/spec/`](../spec/_index.md) for the area you need.
+Start here, then read [`design.md`](../../design.md), the short entry point, and only the file in [`docs/spec/`](../spec/_index.md) for the area you need.
 
 ## Where things are
 
 | What | Where |
 | --- | --- |
-| Design system spec | `DESIGN.md` (the entry point, about 2,500 words) and `docs/spec/` (one file per area; `MIGRATION.md` maps the old sections) |
+| Design system spec | `design.md` (the entry point, about 2,500 words) and `docs/spec/` (one file per area; `MIGRATION.md` maps the old sections) |
 | Machine-readable data | `packages/tessera-tokens/tokens.json`, `packages/tessera-symbols/src/symbols.ts`, `packages/tessera-icons/svg/` (73), `packages/tessera-tiles/sets/modern/manifest.json` |
 | Briefs for art and ChatGPT | `docs/briefs/` (README, picture of Arcadia, tile sets, prompt pack, Ancient batch 1, prompt library, glyph briefs, building and animation standards, explainer style) |
 | Chosen Arcadia painting | `docs/briefs/references/arcadia.png` (variation 1). Handoff and the fixes still to make: `docs/briefs/arcadia-handoff.md` |
 | Review boards, saved | `docs/design-review/` (nine boards, early explorations, generator scripts) |
-| Decision records | `docs/decisions/` (GDR-KI-DESIGN-001 to 036); the two questions still open in `docs/OPEN.md` |
+| Decision records | `docs/decisions/` (GDR-KI-DESIGN-001 to 036); the two questions still open in `docs/open.md` |
 | Roadmap | `ROADMAP.md`, `docs/roadmap/` |
 | Observatory handoff drafts | `-/observatory-handoff/` |
 
@@ -66,7 +66,7 @@ All are private to Kit's account and show in his artifacts list.
 
 ## Open: Kit to answer
 
-Only two items remain in `docs/OPEN.md`, and both wait on facts rather than a choice:
+Only two items remain in `docs/open.md`, and both wait on facts rather than a choice:
 
 1. **Art ownership** and the generator terms (KI-DESIGN-ART-002). Answered on 26 November 2026: the art is Kris Brown's, all rights reserved ([GDR-KI-DESIGN-039](../decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md)).
 2. **Where the further isometric references are.** They are to be filed into `ki-principal`'s `Pillars/Aesthetics/Isometric Tiles` as references once Kit points to them.
