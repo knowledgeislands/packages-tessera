@@ -44,7 +44,7 @@ Neither page settles whether copyright subsists in a given image; that is a ques
 ## Consequences
 
 - **Ends the interim rule of GDR-KI-DESIGN-035.** Its style rules stand: the style is described in our own words, and studio names stay out of prompts.
-- **Aligned with this record:** the README's licence section, the briefs README and the briefs' notes, `AGENTS.md`, `design.md`'s hard rules, the illustration spec, `OPEN.md`, where the art-ownership question is answered, and, in Tessera 0.3.1, the `tessera-tiles` README and the Modern set's manifest.
+- **Aligned with this record:** the README's licence section, the briefs README and the briefs' notes, `AGENTS.md`, `design.md`'s hard rules, the illustration spec, `open.md`, where the art-ownership question is answered, and, in Tessera 0.3.1, the `tessera-tiles` README and the Modern set's manifest.
 - **Manifests change from `"licence": "UNLICENSED"`**, which read as no licence decided, to `LicenseRef-KI-All-Rights-Reserved`. The Ancient set's manifest takes the same value when it is written, where the batch briefs still say `UNLICENSED`.
 - **Left as written:** the dated `NOTES.md` files under `+/art/`, the briefs, and the earlier records that say "until the art-licensing decision is recorded"; that condition is now met.
 

@@ -1,6 +1,6 @@
 # The design spec
 
-The Knowledge Islands design system, one file per area. Each file is self-contained and opens with a one-paragraph summary, so a person or an agent can read only what the task needs. Start with [DESIGN.md](../../design.md), the short entry point: the essence, the principles, the hard rules and the status words.
+The Knowledge Islands design system, one file per area. Each file is self-contained and opens with a one-paragraph summary, so a person or an agent can read only what the task needs. Start with [design.md](../../design.md), the short entry point: the essence, the principles, the hard rules and the status words.
 
 The values are data, not prose: the tokens, the symbol library, the glyphs, the tile contract and the tile sets live in [`packages/`](../../packages/). These files point to that data and add only the rules the data cannot express.
 
@@ -29,5 +29,5 @@ The values are data, not prose: the tokens, the symbol library, the glyphs, the 
 ## Elsewhere
 
 - **Prompts and art briefs:** [docs/briefs/](../briefs/_index.md), including the [prompt library](../briefs/prompt-library.md) and the [glyph briefs](../briefs/glyph-briefs.md).
-- **Decisions:** [docs/decisions/](../decisions/_index.md), one record per decision; open questions in [OPEN.md](../open.md).
+- **Decisions:** [docs/decisions/](../decisions/_index.md), one record per decision; open questions in [open.md](../open.md).
 - **Meaning canon:** `ki-principal/Pillars/Aesthetics` and `Pillars/Philosophy`.

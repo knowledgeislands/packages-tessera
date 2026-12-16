@@ -13,7 +13,7 @@
       "boards": [
         {
           "id": "design",
-          "file": "../../DESIGN.md",
+          "file": "../../design.md",
           "title": "Tessera, the Knowledge Islands Design System",
           "kind": "document",
           "standing": "current",
@@ -253,7 +253,7 @@
         },
         {
           "id": "observatory-design",
-          "file": "../design-review/observatory/OBSERVATORY-DESIGN.md",
+          "file": "../design-review/observatory/observatory-design.md",
           "title": "Observatory overhaul: design spec",
           "kind": "document",
           "standing": "current",

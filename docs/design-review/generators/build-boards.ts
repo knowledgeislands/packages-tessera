@@ -10,7 +10,7 @@
  * replaces each marker from the sources below, and fails on a marker it cannot resolve.
  *
  * Sources: packages/tessera-tokens (tokens.json), packages/tessera-symbols (symbols.ts), packages/tessera-icons/svg, packages/tessera-tiles (the
- * contract and the Modern manifest), docs/decisions (GDR-KI-DESIGN-*.md), docs/OPEN.md, docs/spec and docs/briefs.
+ * contract and the Modern manifest), docs/decisions (GDR-KI-DESIGN-*.md), docs/open.md, docs/spec and docs/briefs.
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -262,11 +262,11 @@ interface OpenQuestion {
   readonly status: string
 }
 
-/** The open questions in docs/OPEN.md, in order. */
+/** The open questions in docs/open.md, in order. */
 const openQuestions: readonly OpenQuestion[] = (() => {
   const out: OpenQuestion[] = []
   let group = ''
-  for (const s of sections(read('docs/OPEN.md'))) {
+  for (const s of sections(read('docs/open.md'))) {
     if (s.level === 2) group = s.title
     if (s.level !== 3) continue
     const bullet = (label: string): string => {
@@ -278,7 +278,7 @@ const openQuestions: readonly OpenQuestion[] = (() => {
     out.push({
       title: s.title,
       group,
-      q: hasTable ? `${q} (The comparison table is in OPEN.md.)` : q,
+      q: hasTable ? `${q} (The comparison table is in open.md.)` : q,
       rec: bullet('Recommendation'),
       meanwhile: bullet('Meanwhile'),
       affects: bullet('Affects'),
@@ -291,7 +291,7 @@ const openQuestions: readonly OpenQuestion[] = (() => {
 const openQuestion = (title: string): OpenQuestion =>
   need(
     openQuestions.find((q) => q.title === title),
-    `open question "${title}" in OPEN.md`
+    `open question "${title}" in open.md`
   )
 
 const manifest = JSON.parse(read('packages/tessera-tiles/sets/modern/manifest.json')) as {
@@ -654,7 +654,7 @@ const boards: readonly Board[] = [
     file: 'DsOverview.dc.html',
     n: 1,
     title: 'Overview — essence, world, how to read',
-    refs: 'DESIGN.md, world.md',
+    refs: 'design.md, world.md',
     height: 1050,
     data: overviewData
   },

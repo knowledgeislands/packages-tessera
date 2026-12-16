@@ -24,4 +24,4 @@ The Observatory design groups the app's fifteen tabs into ten instruments under 
 
 ## References
 
-- docs/design-review/observatory/OBSERVATORY-DESIGN.md.
+- docs/design-review/observatory/observatory-design.md.

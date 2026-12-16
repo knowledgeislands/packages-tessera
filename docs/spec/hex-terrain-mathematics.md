@@ -22,7 +22,7 @@ Map coordinates and heights exist independently of pixels. Screen x points right
 Z = (W / 2) × (U / R)
 ```
 
-Choose the height unit as a fraction of the cell's corner radius and `Z` follows. The recommended pilot value is `U = R / 4`, which gives `Z = W / 8`: 32 px at 1× and 64 px at 2×, both integral. On that scale the existing 48 px plinth is 1.5 height units. A different ratio is a world-scale decision, not a rendering tweak; record it in `OPEN.md` if it changes.
+Choose the height unit as a fraction of the cell's corner radius and `Z` follows. The recommended pilot value is `U = R / 4`, which gives `Z = W / 8`: 32 px at 1× and 64 px at 2×, both integral. On that scale the existing 48 px plinth is 1.5 height units. A different ratio is a world-scale decision, not a rendering tweak; record it in `open.md` if it changes.
 
 ## Cell centres and corners
 

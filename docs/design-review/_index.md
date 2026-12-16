@@ -5,7 +5,7 @@ The interactive review of the Knowledge Islands design system, as published to C
 - `boards/` — the eight review boards (`Ds*.dc.html`), the Arcadia reference board and their `canvas.json`, as published to the canvas **Knowledge Islands — Design System**: Overview, Meaning, Colour, Type and voice, Icons, Tiles, Structure, Decisions. They are generated: do not edit them by hand.
 - `generators/` — `build-boards.ts`, which builds the boards, its test, and `templates/`, one template per board.
 - `explorations/` — the earlier exploration boards, as published to **Knowledge Islands — Early Explorations**. Kept for history; superseded by the review boards.
-- `observatory/` — the Observatory overhaul: `OBSERVATORY-DESIGN.md`, the screen spec, and seven screen boards (`Obs*.dc.html`) for the shell, Attend, Observe, Act, Extend and the fifteen-tabs-to-ten-instruments map. Synthetic data only, and not generated.
+- `observatory/` — the Observatory overhaul: `observatory-design.md`, the screen spec, and seven screen boards (`Obs*.dc.html`) for the shell, Attend, Observe, Act, Extend and the fifteen-tabs-to-ten-instruments map. Synthetic data only, and not generated.
 
 The boards are `.dc.html` Design Components (Claude Design's format): they render in Claude Design, not as plain HTML pages. Images are referenced by `/_blob/<id>` urls that resolve only inside their canvas; the originals are in `packages/tessera-tiles/sets/modern/` and `examples/`.
 
@@ -22,7 +22,7 @@ The boards are built from the repository's data and decision records, so the rev
 | Type and voice | Font stacks from `tokens.json`; both type scales from `docs/spec/typography.md` | Specimens, voice rules and the do and don't pairs |
 | Tiles | The Modern manifest (tiles, footprints, loops, conditions, aliases); contract counts from `packages/tessera-tiles`; what moves from `docs/spec/motion.md`; families from `docs/spec/tiles-and-buildings.md` | Geometry and building drawings, the standards |
 | Overview | Symbol statuses for the layers, the realm-to-island chain and the zones; the board list | Essence, principles, how to read |
-| Structure | The Voyage order from GDR-KI-DESIGN-011; record ids; Open chips checked against `OPEN.md` | Page and instrument descriptions |
+| Structure | The Voyage order from GDR-KI-DESIGN-011; record ids; Open chips checked against `open.md` | Page and instrument descriptions |
 | Arcadia | The GDR-KI-DESIGN-014 summary and record ids | The commentary on the painting |
 
 `canvas.json` keeps every board's position and the canvas order; the generator sets only each generated board's title and height.

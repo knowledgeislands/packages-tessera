@@ -48,7 +48,7 @@ All are private to Kit's account and show in his artifacts list.
 - "The painting is the legend; the chart is the map." The painting leads: it is the home hero (live since site commit 07f4c02, Kit's call on 18 October) and the `/arcadia/` hero. The engraved Modern chart follows it: the Arcadia section on the home page, the chart on `/arcadia/`, diagrams and the local app. A chart/painting switch comes later, once the Ancient tiles exist.
 - ki-design is public under the MIT licence and conforms to the KI repository standard. The audit's only remaining failure is DESIGN-2.
 - DESIGN.md is restructured as: data files, a short DESIGN.md (about 2,500 words), `docs/spec/*`, and one decision record per decision (done on 18 October; see `docs/spec/MIGRATION.md`). The boards are next to be generated from those.
-- **Kit's answers of 19 October, 08:00: every recommendation in `OPEN.md` accepted**, recorded as GDR-KI-DESIGN-018 to 036 and enacted in the data:
+- **Kit's answers of 19 October, 08:00: every recommendation in `open.md` accepted**, recorded as GDR-KI-DESIGN-018 to 036 and enacted in the data:
   - **The Causeway** replaces the Bridge as the translation symbol (`causeway` id and glyph; `bridge` resolves as an alias). "Bridge" names only the Act command and is never drawn (018).
   - **The Mill** draws operational systems, official (019).
   - **Symbols follow `ki-principal`:** Causeway, Cartographic grid, Mill, Territory and the seven roles official; Lantern agreed; Storm and Fog proposed; meanings in `ki-principal`'s words; Guardian and Whale song retired (020, 029, 030).
@@ -84,7 +84,7 @@ Also mark ART-001 (the picture of Arcadia) done, since variation 1 has been chos
 
 ## Next steps, in order
 
-Done since 18 October: the painting second round (Kit kept the original), the Capital and Official/Agreed decisions, the Capital glyph and Modern Capital tile, the DESIGN.md restructure (entry point, `docs/spec/`, GDR-KI-DESIGN-003 to 017, `OPEN.md`), boards generated from data (`bun run self:boards`, drift-checked in `bun run test`), the Observatory design boards and the apply-first hand-off to the Observatory thread (`-/observatory-handoff/INSTRUCTION.md`), and the site polish pass.
+Done since 18 October: the painting second round (Kit kept the original), the Capital and Official/Agreed decisions, the Capital glyph and Modern Capital tile, the DESIGN.md restructure (entry point, `docs/spec/`, GDR-KI-DESIGN-003 to 017, `open.md`), boards generated from data (`bun run self:boards`, drift-checked in `bun run test`), the Observatory design boards and the apply-first hand-off to the Observatory thread (`-/observatory-handoff/INSTRUCTION.md`), and the site polish pass.
 
 Done on 19 October: Kit's answers enacted as GDR-KI-DESIGN-018 to 036, with the symbols, glyph, tokens and manifest changes and regenerated boards. The Modern set now draws the Causeway as `structure/causeway`, with `bridge` as its alias. The tile contract gained its optional fields (`flat`, `family`, `palette` and the `edge` footprint; tiles 0.2.0), the Modern manifest declares its palette and hero families, the prompt pack follows the current decisions, and the board generator keeps the Observatory row clear of the Ds boards.
 

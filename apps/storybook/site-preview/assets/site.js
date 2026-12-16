@@ -2,7 +2,7 @@
 ;(() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  // Scroll reveal: a 12 px rise with fade, once (DESIGN.md 11.3). Skipped under reduced motion.
+  // Scroll reveal: a 12 px rise with fade, once (design.md 11.3). Skipped under reduced motion.
   const items = document.querySelectorAll('.reveal')
   if (reduce || !('IntersectionObserver' in window)) {
     for (const el of items) el.classList.add('in')

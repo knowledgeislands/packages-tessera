@@ -22,7 +22,7 @@
     <div style="display:flex;flex-direction:column;gap:4px">
       <div style="font-family:'Cormorant SC',serif;font-size:16px;font-weight:600;letter-spacing:0.14em;color:#8a5a12">@@kicker@@</div>
       <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:600;line-height:1.05;color:#0f2440">@@title@@</div>
-      <div style="font-size:15px;color:#4a5568">What is settled, and what still needs Kit. Agreed: one record each in docs/decisions/. Open: docs/OPEN.md, each with its recommendation.</div>
+      <div style="font-size:15px;color:#4a5568">What is settled, and what still needs Kit. Agreed: one record each in docs/decisions/. Open: docs/open.md, each with its recommendation.</div>
     </div>
     <div style="display:flex;gap:10px">
       <div style="background:#dfe9e1;border-radius:8px;padding:10px 16px;min-width:92px"><div class="dd-n" style="color:#2d5a3d">{{c.agreed}}</div><div style="font-size:12px;font-weight:600;color:#2d5a3d">agreed</div></div>
@@ -62,7 +62,7 @@
             <div style="display:{{r.bodyDisp}};padding:0 14px 10px 30px;flex-direction:column;gap:7px">
               <div style="font-size:13px;line-height:1.4;color:#1a2030"><span class="dd-k">{{r.mainLabel}}</span> {{r.main}}</div>
               <div style="display:{{r.recDisp}};background:#f1e8d3;border-left:3px solid #8a5a12;border-radius:4px;padding:8px 10px;align-items:center;gap:10px">
-                <div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:600;color:#1a2030;line-height:1.35">{{r.rec}}</div><div style="font-size:11px;color:#8a5a12;margin-top:2px">Recommendation in OPEN.md</div></div>
+                <div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:600;color:#1a2030;line-height:1.35">{{r.rec}}</div><div style="font-size:11px;color:#8a5a12;margin-top:2px">Recommendation in open.md</div></div>
                 <button type="button" onClick="{{ r.yes }}" style="{{r.yesStyle}}">Yes</button>
                 <button type="button" onClick="{{ r.no }}" style="{{r.noStyle}}">No</button>
               </div>
@@ -77,7 +77,7 @@
     <div style="display:{{oCol}};flex-direction:column;gap:3px;min-width:0">
       <div style="display:flex;align-items:baseline;gap:10px;padding-bottom:6px;border-bottom:2px solid #9b2c1c;margin-bottom:4px">
         <span style="font-family:'Cormorant SC',serif;font-size:20px;font-weight:600;color:#9b2c1c;letter-spacing:0.06em">Open</span>
-        <span style="font-size:12px;color:#4a5568">{{oShown}} · OPEN.md; brass = the recommendation</span>
+        <span style="font-size:12px;color:#4a5568">{{oShown}} · open.md; brass = the recommendation</span>
       </div>
         <sc-for list="{{oRows}}" as="r" hint-placeholder-count="@@count:open@@">
           <div style="{{r.box}}">
@@ -91,7 +91,7 @@
             <div style="display:{{r.bodyDisp}};padding:0 14px 10px 30px;flex-direction:column;gap:7px">
               <div style="font-size:13px;line-height:1.4;color:#1a2030"><span class="dd-k">{{r.mainLabel}}</span> {{r.main}}</div>
               <div style="display:{{r.recDisp}};background:#f1e8d3;border-left:3px solid #8a5a12;border-radius:4px;padding:8px 10px;align-items:center;gap:10px">
-                <div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:600;color:#1a2030;line-height:1.35">{{r.rec}}</div><div style="font-size:11px;color:#8a5a12;margin-top:2px">Recommendation in OPEN.md</div></div>
+                <div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:600;color:#1a2030;line-height:1.35">{{r.rec}}</div><div style="font-size:11px;color:#8a5a12;margin-top:2px">Recommendation in open.md</div></div>
                 <button type="button" onClick="{{ r.yes }}" style="{{r.yesStyle}}">Yes</button>
                 <button type="button" onClick="{{ r.no }}" style="{{r.noStyle}}">No</button>
               </div>
@@ -157,7 +157,7 @@ class Component extends DCLogic {
         yes: () => setAns('yes'), no: () => setAns('no'),
         ans: a === 'yes' ? 'Kit: yes' : (a === 'no' ? 'Kit: no' : ''), ansDisp: a ? 'inline-block' : 'none',
         ansStyle: 'font-size:10.5px;font-weight:600;padding:3px 6px;border-radius:4px;white-space:nowrap;' + (a === 'yes' ? 'color:#2d5a3d;background:#dfe9e1;' : 'color:#9b2c1c;background:#f3dfd9;'),
-        facts: facts, src: 'docs/OPEN.md · ' + x.group
+        facts: facts, src: 'docs/open.md · ' + x.group
       });
     });
     const showD = kind !== 'open', showO = kind !== 'agreed';

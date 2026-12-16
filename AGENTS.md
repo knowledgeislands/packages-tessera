@@ -1,6 +1,6 @@
 # AGENTS.md — packages-tessera
 
-`packages-tessera` is the canonical source of Tessera, the machine-readable Knowledge Islands design system; it was `ki-design` until 14 November 2026. The [README](README.md) is the entry point. [DESIGN.md](design.md) is the short design system: essence, principles, hard rules and status words, with a map to [docs/spec/](docs/spec/_index.md), one self-contained file per area. [docs/spec/components.md](docs/spec/components.md) is the component library by atomic level. The data in `packages/` is the source of truth for values. This file keeps only standing contribution context.
+`packages-tessera` is the canonical source of Tessera, the machine-readable Knowledge Islands design system; it was `ki-design` until 14 November 2026. The [README](README.md) is the entry point. [design.md](design.md) is the short design system: essence, principles, hard rules and status words, with a map to [docs/spec/](docs/spec/_index.md), one self-contained file per area. [docs/spec/components.md](docs/spec/components.md) is the component library by atomic level. The data in `packages/` is the source of truth for values. This file keeps only standing contribution context.
 
 ## Layout
 
@@ -15,7 +15,7 @@
 
 - Meaning is canon. A symbol's meaning, a zone's name or a concept's definition changes in `ki-principal` (Philosophy or Aesthetics) through its Enactment Process first; this repository then follows. Never invent meaning here.
 - Data is the source of truth. `tokens.json`, `symbols.ts`, the glyph SVGs and the tile contract and manifests hold the values; the spec in `docs/spec/` points to them and never restates their tables. Where prose and data disagree, fix the prose, or list the question in `docs/open.md` when a decision is needed.
-- One decision, one record in `docs/decisions/`. Open questions are not records; they live in `OPEN.md` until answered. Records keep the `KI-DESIGN` scope from before the rename.
+- One decision, one record in `docs/decisions/`. Open questions are not records; they live in `open.md` until answered. Records keep the `KI-DESIGN` scope from before the rename.
 - Values and drawings are authoritative here. Token values, glyph drawings, tile manifests and component behaviour are changed here and released; consumers take a tagged release.
 - Keep the charter: things both surfaces render with. No app code, no data access, no instruments, no network calls at runtime.
 - Every colour role keeps the contrast floor recorded in [docs/spec/accessibility.md](docs/spec/accessibility.md) (text 4.5:1, including large display text; control boundaries 3:1) in light and dark. A change that drops a pair below its floor fails review.

@@ -42,4 +42,4 @@ Claude reviewed the model on 19 October 2026 and edited the existing documents i
 3. Approve Pilot 0 as the first implementation step, in `tessera-hexmap`, with no contract change.
 4. After Pilot 1, judge whether warped painted material survives slopes. That result decides whether this model suits the Ancient style.
 
-The committed Decisions board had drifted from `OPEN.md` since `af0318b`, so `bun run test` failed on main. The board is regenerated with this review.
+The committed Decisions board had drifted from `open.md` since `af0318b`, so `bun run test` failed on main. The board is regenerated with this review.

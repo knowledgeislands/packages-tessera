@@ -1,6 +1,6 @@
 # Decision records
 
-Decision records for Knowledge Islands Design, following the Knowledge Islands decision-record standard. Records are living present-state records: update the record when the decision changes, rather than adding a supersession chain. Each record states one decision. Questions that are still open are not records: they are listed in [OPEN.md](OPEN.md), each with its recommendation, until Kit answers them.
+Decision records for Knowledge Islands Design, following the Knowledge Islands decision-record standard. Records are living present-state records: update the record when the decision changes, rather than adding a supersession chain. Each record states one decision. Questions that are still open are not records: they are listed in [open.md](../open.md), each with its recommendation, until Kit answers them.
 
 ## Reading order
 
@@ -46,4 +46,4 @@ Decision records for Knowledge Islands Design, following the Knowledge Islands d
 
 ## Open questions
 
-[OPEN.md](OPEN.md) lists every question still open, with its recommendation and how to draw meanwhile. Records 018 to 036 answer the questions it held on 18 October, 037 the banner-glyph question of 19 October, and 039 the art-ownership question on 26 November.
+[open.md](../open.md) lists every question still open, with its recommendation and how to draw meanwhile. Records 018 to 036 answer the questions it held on 18 October, 037 the banner-glyph question of 19 October, and 039 the art-ownership question on 26 November.

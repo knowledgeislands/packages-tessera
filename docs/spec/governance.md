@@ -6,7 +6,7 @@ ki-updated: 2026-10-18
 
 # Governance and versioning
 
-Meaning is decided in `ki-principal`; values and drawings are decided here. This file says which repository wins on what, how meaning changes, how this repository records its own decisions, how releases are versioned, and how a design is judged before it is called done. The status labels used throughout are defined in [DESIGN.md](../../design.md#status-vocabulary) and recorded in [decision record](../decisions/GDR-KI-DESIGN-002-status-labels-official-agreed-proposed-open.md).
+Meaning is decided in `ki-principal`; values and drawings are decided here. This file says which repository wins on what, how meaning changes, how this repository records its own decisions, how releases are versioned, and how a design is judged before it is called done. The status labels used throughout are defined in [design.md](../../design.md#status-vocabulary) and recorded in [decision record](../decisions/GDR-KI-DESIGN-002-status-labels-official-agreed-proposed-open.md).
 
 ## Canon and this repository
 
@@ -41,7 +41,7 @@ The data files hold the values; prose points to them and never restates their ta
 | Modern tile set | `packages/tessera-tiles/sets/modern/manifest.json` |
 | Map model | `packages/tessera-hexmap/src/model.ts` |
 
-Where prose and data disagree, the data wins, unless a decision record says otherwise. Where the data itself seems wrong, the question goes in `OPEN.md` rather than being guessed.
+Where prose and data disagree, the data wins, unless a decision record says otherwise. Where the data itself seems wrong, the question goes in `open.md` rather than being guessed.
 
 ## Versioning
 
@@ -52,7 +52,7 @@ Where prose and data disagree, the data wins, unless a decision record says othe
 
 ## How designs are judged
 
-The owner approves token changes. Mockups (as Design artifacts) are judged against the do and don't list in [DESIGN.md](../../design.md#do-and-dont) and the contrast floors ([accessibility.md](accessibility.md)), with the verdict recorded as a comment on the artifact. A design passes when:
+The owner approves token changes. Mockups (as Design artifacts) are judged against the do and don't list in [design.md](../../design.md#do-and-dont) and the contrast floors ([accessibility.md](accessibility.md)), with the verdict recorded as a comment on the artifact. A design passes when:
 
 - every meaning used has an entry in the symbol library or in [meaning.md](meaning.md);
 - every colour is a token;

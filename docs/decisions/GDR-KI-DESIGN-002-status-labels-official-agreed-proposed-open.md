@@ -22,7 +22,7 @@ On 18 October 2026 Kit (Kris Brown) accepted the proposal to rename the labels t
 - **Official** - ratified in `ki-principal`. Formerly _canon_.
 - **Agreed** - agreed with the owner and being enacted into `ki-principal`. Formerly _decided_; where an official and an agreed item conflict, the agreed one wins.
 - **Proposed** - usable in drafts and mockups, never shipped as settled.
-- **Open** - a question still to answer, listed in OPEN.md and drawn as meaning.md says until it is answered.
+- **Open** - a question still to answer, listed in open.md and drawn as meaning.md says until it is answered.
 
 The data keys change with the labels. `tessera-symbols` uses `official`, `agreed` and `proposed`; Open belongs to questions rather than symbols, so it is not a symbol status.
 
@@ -30,12 +30,12 @@ The rename covers status labels only. Knowledge Islands Principal keeps its own 
 
 ## Consequences
 
-- `packages/tessera-symbols` statuses, their tests and README, DESIGN.md's status vocabulary, the spec in `docs/spec/`, and the review boards use the new labels.
+- `packages/tessera-symbols` statuses, their tests and README, design.md's status vocabulary, the spec in `docs/spec/`, and the review boards use the new labels.
 - Consumers that vendor the symbol library, such as the KI Website's Field Guide, map `official` and `agreed` and show Official and Agreed chips.
 - Prose that means the body of ratified knowledge may still say "canon"; a status cell or chip never does.
 
 ## References
 
-- DESIGN.md - the status vocabulary.
+- design.md - the status vocabulary.
 - docs/spec/meaning.md - meaning, and how to draw open items.
 - `tessera-symbols` - the statuses as data.

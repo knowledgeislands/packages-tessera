@@ -1,5 +1,5 @@
 /*
- * Knowledge Islands site preview — the Chart dialect (DESIGN.md 6, 7, 12.2).
+ * Knowledge Islands site preview — the Chart dialect (design.md 6, 7, 12.2).
  * Values come from tokens.css (built from packages/tessera-tokens); this file only composes them.
  * Navy surfaces set data-appearance="dark" so the dark roles (ink = parchment, muted = #a9b4c4) apply inside them.
  */
@@ -471,7 +471,7 @@ a {
   color: rgb(245 239 224 / 78%);
 }
 
-/* Deckled hairline frame: the printed-atlas frame (DESIGN.md 7.3). */
+/* Deckled hairline frame: the printed-atlas frame (design.md 7.3). */
 .deckle {
   position: relative;
   border: 1px solid var(--rule);
@@ -586,7 +586,7 @@ a {
   -webkit-mask-image: radial-gradient(ellipse 72% 70% at 52% 50%, #000 72%, transparent 100%);
   mask-image: radial-gradient(ellipse 72% 70% at 52% 50%, #000 72%, transparent 100%);
 }
-/* Fade the map into the navy behind the headline (DESIGN.md 12.2: scrim from the left). */
+/* Fade the map into the navy behind the headline (design.md 12.2: scrim from the left). */
 .hero-map::before {
   content: '';
   position: absolute;
@@ -649,7 +649,7 @@ a {
   color: var(--dark-muted);
 }
 
-/* Lamps flicker on the shared 8-frame loop (12 fps; DESIGN.md 11). Frame 0 under reduced motion. */
+/* Lamps flicker on the shared 8-frame loop (12 fps; design.md 11). Frame 0 under reduced motion. */
 .lamp {
   animation: lamp 667ms steps(8) infinite;
 }
@@ -1605,7 +1605,7 @@ blockquote.quote p {
 }
 
 @media (max-width: 760px) {
-  /* Cartouches collapse into the district list beneath the map (DESIGN.md 7.6). */
+  /* Cartouches collapse into the district list beneath the map (design.md 7.6). */
   .hero-map .cartouches {
     display: none;
   }
