@@ -2,10 +2,10 @@
 
 The interactive review of the Knowledge Islands design system, as published to Claude Design.
 
-- `boards/` — the eight review boards (`Ds*.dc.html`), the Arcadia reference board and their `canvas.json`, as published to the canvas **Knowledge Islands — Design System**: Overview, Meaning, Colour, Type and voice, Icons, Tiles, Structure, Decisions. They are generated: do not edit them by hand.
+- `boards/` — the eight review boards (`ds*.dc.html`), the Arcadia reference board and their `canvas.json`, as published to the canvas **Knowledge Islands — Design System**: Overview, Meaning, Colour, Type and voice, Icons, Tiles, Structure, Decisions. They are generated: do not edit them by hand.
 - `generators/` — `build-boards.ts`, which builds the boards, its test, and `templates/`, one template per board.
 - `explorations/` — the earlier exploration boards, as published to **Knowledge Islands — Early Explorations**. Kept for history; superseded by the review boards.
-- `observatory/` — the Observatory overhaul: `observatory-design.md`, the screen spec, and seven screen boards (`Obs*.dc.html`) for the shell, Attend, Observe, Act, Extend and the fifteen-tabs-to-ten-instruments map. Synthetic data only, and not generated.
+- `observatory/` — the Observatory overhaul: `observatory-design.md`, the screen spec, and seven screen boards (`obs*.dc.html`) for the shell, Attend, Observe, Act, Extend and the fifteen-tabs-to-ten-instruments map. Synthetic data only, and not generated.
 
 The boards are `.dc.html` Design Components (Claude Design's format): they render in Claude Design, not as plain HTML pages. Images are referenced by `/_blob/<id>` urls that resolve only inside their canvas; the originals are in `packages/tessera-tiles/sets/modern/` and `examples/`.
 

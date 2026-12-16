@@ -10,7 +10,7 @@
   },
   "pages": [],
   "boards": {
-    "DsOverview.dc.html": {
+    "dsoverview.dc.html": {
       "x": 0,
       "y": 0,
       "w": 1440,
@@ -18,7 +18,7 @@
       "title": "1 · Overview — essence, world, how to read",
       "is_interactive": true
     },
-    "DsMeaning.dc.html": {
+    "dsmeaning.dc.html": {
       "x": 1520,
       "y": 0,
       "w": 1440,
@@ -26,7 +26,7 @@
       "title": "2 · Meaning — the symbol library",
       "is_interactive": true
     },
-    "DsColour.dc.html": {
+    "dscolour.dc.html": {
       "x": 0,
       "y": 1220,
       "w": 1440,
@@ -34,7 +34,7 @@
       "title": "3 · Colour — light and dark",
       "is_interactive": true
     },
-    "DsType.dc.html": {
+    "dstype.dc.html": {
       "x": 1520,
       "y": 1220,
       "w": 1440,
@@ -42,7 +42,7 @@
       "title": "4 · Type and voice",
       "is_interactive": true
     },
-    "DsIcons.dc.html": {
+    "dsicons.dc.html": {
       "x": 0,
       "y": 2440,
       "w": 1440,
@@ -50,7 +50,7 @@
       "title": "5 · Icons — all 78 glyphs",
       "is_interactive": true
     },
-    "DsTiles.dc.html": {
+    "dstiles.dc.html": {
       "x": 1520,
       "y": 2440,
       "w": 1440,
@@ -58,7 +58,7 @@
       "title": "6 · Tiles, buildings and motion",
       "is_interactive": true
     },
-    "DsDecisions.dc.html": {
+    "dsdecisions.dc.html": {
       "x": 0,
       "y": 3660,
       "w": 1440,
@@ -66,7 +66,7 @@
       "title": "8 · Decisions and open questions",
       "is_interactive": true
     },
-    "DsStructure.dc.html": {
+    "dsstructure.dc.html": {
       "x": 1520,
       "y": 3660,
       "w": 1440,
@@ -74,14 +74,14 @@
       "title": "7 · Structure — the site (Voyage and Atlas) and the local app (four jobs)",
       "is_interactive": true
     },
-    "DsArcadia.dc.html": {
+    "dsarcadia.dc.html": {
       "x": 3040,
       "y": 0,
       "w": 1440,
       "h": 1100,
       "title": "Arcadia — the reference painting"
     },
-    "ObsShell.dc.html": {
+    "obsshell.dc.html": {
       "x": 0,
       "y": 6130,
       "w": 1440,
@@ -89,7 +89,7 @@
       "title": "Observatory 1 · The app shell — four jobs, ten instruments",
       "is_interactive": true
     },
-    "ObsAttend.dc.html": {
+    "obsattend.dc.html": {
       "x": 1520,
       "y": 6130,
       "w": 1440,
@@ -97,7 +97,7 @@
       "title": "Observatory 2 · Attend — the Beacon and Waiting for you",
       "is_interactive": true
     },
-    "ObsObserve1.dc.html": {
+    "obsobserve1.dc.html": {
       "x": 3040,
       "y": 6130,
       "w": 1440,
@@ -105,7 +105,7 @@
       "title": "Observatory 3 · Observe — Known Lands, Library, Council",
       "is_interactive": true
     },
-    "ObsObserve2.dc.html": {
+    "obsobserve2.dc.html": {
       "x": 0,
       "y": 7590,
       "w": 1440,
@@ -113,7 +113,7 @@
       "title": "Observatory 4 · Observe — Streams, Workers, Repositories, Machine",
       "is_interactive": true
     },
-    "ObsAct.dc.html": {
+    "obsact.dc.html": {
       "x": 1520,
       "y": 7590,
       "w": 1440,
@@ -121,7 +121,7 @@
       "title": "Observatory 5 · Act — declare, confirm, receipt",
       "is_interactive": true
     },
-    "ObsExtend.dc.html": {
+    "obsextend.dc.html": {
       "x": 3040,
       "y": 7590,
       "w": 1440,
@@ -129,7 +129,7 @@
       "title": "Observatory 6 · Extend — extensions and live artifacts",
       "is_interactive": true
     },
-    "ObsMap.dc.html": {
+    "obsmap.dc.html": {
       "x": 0,
       "y": 8970,
       "w": 1440,
@@ -139,22 +139,22 @@
     }
   },
   "order": [
-    "DsOverview.dc.html",
-    "DsMeaning.dc.html",
-    "DsColour.dc.html",
-    "DsType.dc.html",
-    "DsIcons.dc.html",
-    "DsTiles.dc.html",
-    "DsStructure.dc.html",
-    "DsDecisions.dc.html",
-    "DsArcadia.dc.html",
-    "ObsShell.dc.html",
-    "ObsAttend.dc.html",
-    "ObsObserve1.dc.html",
-    "ObsObserve2.dc.html",
-    "ObsAct.dc.html",
-    "ObsExtend.dc.html",
-    "ObsMap.dc.html"
+    "dsoverview.dc.html",
+    "dsmeaning.dc.html",
+    "dscolour.dc.html",
+    "dstype.dc.html",
+    "dsicons.dc.html",
+    "dstiles.dc.html",
+    "dsstructure.dc.html",
+    "dsdecisions.dc.html",
+    "dsarcadia.dc.html",
+    "obsshell.dc.html",
+    "obsattend.dc.html",
+    "obsobserve1.dc.html",
+    "obsobserve2.dc.html",
+    "obsact.dc.html",
+    "obsextend.dc.html",
+    "obsmap.dc.html"
   ],
   "notes": {
     "dstitle": {

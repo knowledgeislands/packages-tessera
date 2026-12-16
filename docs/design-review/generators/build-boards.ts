@@ -1,5 +1,5 @@
 /**
- * Builds the design review boards (`docs/design-review/boards/Ds*.dc.html` and `canvas.json`) from the repository's
+ * Builds the design review boards (`docs/design-review/boards/ds*.dc.html` and `canvas.json`) from the repository's
  * data and decision records, so the review cannot drift from the spec.
  *
  *   bun docs/design-review/generators/build-boards.ts           write the boards
@@ -554,7 +554,7 @@ function tilesData(): Record<string, unknown> {
   const drawn = { width: 256, height: 148, plinth: 48, rowStep: 111, oddRowOffset: 128 }
   for (const [k, v] of Object.entries(drawn))
     if ((tileGeometry as Record<string, unknown>)[k] !== v)
-      throw new Error(`build-boards: tileGeometry.${k} changed; redraw the Geometry panel in templates/DsTiles.dc.html`)
+      throw new Error(`build-boards: tileGeometry.${k} changed; redraw the Geometry panel in templates/dstiles.dc.html`)
   const tiles = manifest.tiles.map((t) => ({
     id: t.id,
     k: t.kind,
@@ -651,7 +651,7 @@ function structureData(): Record<string, unknown> {
 
 const boards: readonly Board[] = [
   {
-    file: 'DsOverview.dc.html',
+    file: 'dsoverview.dc.html',
     n: 1,
     title: 'Overview — essence, world, how to read',
     refs: 'design.md, world.md',
@@ -659,16 +659,16 @@ const boards: readonly Board[] = [
     data: overviewData
   },
   {
-    file: 'DsMeaning.dc.html',
+    file: 'dsmeaning.dc.html',
     n: 2,
     title: 'Meaning — the symbol library',
     refs: 'meaning.md',
     height: 1100,
     data: meaningData
   },
-  { file: 'DsColour.dc.html', n: 3, title: 'Colour — light and dark', refs: 'colour.md', height: 1100 },
+  { file: 'dscolour.dc.html', n: 3, title: 'Colour — light and dark', refs: 'colour.md', height: 1100 },
   {
-    file: 'DsType.dc.html',
+    file: 'dstype.dc.html',
     n: 4,
     title: 'Type and voice',
     refs: 'typography.md, voice.md',
@@ -676,7 +676,7 @@ const boards: readonly Board[] = [
     data: typeData
   },
   {
-    file: 'DsIcons.dc.html',
+    file: 'dsicons.dc.html',
     n: 5,
     title: `Icons — all ${icons.size} glyphs`,
     refs: 'iconography.md',
@@ -684,7 +684,7 @@ const boards: readonly Board[] = [
     data: iconsData
   },
   {
-    file: 'DsTiles.dc.html',
+    file: 'dstiles.dc.html',
     n: 6,
     title: 'Tiles, buildings and motion',
     refs: 'tiles-and-buildings.md, motion.md',
@@ -692,7 +692,7 @@ const boards: readonly Board[] = [
     data: tilesData
   },
   {
-    file: 'DsStructure.dc.html',
+    file: 'dsstructure.dc.html',
     n: 7,
     title: 'Structure — the site (Voyage and Atlas) and the local app (four jobs)',
     refs: 'layout.md, components.md',
@@ -700,14 +700,14 @@ const boards: readonly Board[] = [
     data: structureData
   },
   {
-    file: 'DsDecisions.dc.html',
+    file: 'dsdecisions.dc.html',
     n: 8,
     title: 'Decisions and open questions',
     refs: 'docs/decisions/',
     height: decisionsHeight(),
     data: decisionsData
   },
-  { file: 'DsArcadia.dc.html', title: 'Arcadia — the reference painting', refs: 'illustration.md', height: 1100 }
+  { file: 'dsarcadia.dc.html', title: 'Arcadia — the reference painting', refs: 'illustration.md', height: 1100 }
 ]
 
 const numbered = boards.filter((b) => b.n).length
@@ -812,16 +812,16 @@ type CanvasBoard = { x?: number; y?: number; title?: string; h?: number }
 type Canvas = { boards: Record<string, CanvasBoard>; notes?: Record<string, { y?: number }> }
 
 /**
- * Keeps the hand-placed Observatory row (`Obs*` boards and the `obstitle` note) clear of the generated `Ds*` boards.
- * When any `Obs*` board starts above the lowest `Ds*` board's bottom edge plus {@link observatoryGap}, the whole row
+ * Keeps the hand-placed Observatory row (`obs*` boards and the `obstitle` note) clear of the generated `ds*` boards.
+ * When any `obs*` board starts above the lowest `ds*` board's bottom edge plus {@link observatoryGap}, the whole row
  * and its title move down together by the shortfall; a row already clear is left exactly where it was.
  */
 export function clearObservatoryRow<T extends Canvas>(canvas: T): T {
   const entries = Object.entries(canvas.boards)
   const dsBottom = Math.max(
-    ...entries.filter(([file]) => file.startsWith('Ds')).map(([, b]) => (b.y ?? 0) + (b.h ?? 0))
+    ...entries.filter(([file]) => file.startsWith('ds')).map(([, b]) => (b.y ?? 0) + (b.h ?? 0))
   )
-  const obs = entries.filter(([file]) => file.startsWith('Obs')).map(([, b]) => b)
+  const obs = entries.filter(([file]) => file.startsWith('obs')).map(([, b]) => b)
   if (obs.length === 0 || !Number.isFinite(dsBottom)) return canvas
   const shift = dsBottom + observatoryGap - Math.min(...obs.map((b) => b.y ?? 0))
   if (shift <= 0) return canvas

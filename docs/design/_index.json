@@ -271,7 +271,7 @@
       "boards": [
         {
           "id": "review-arcadia",
-          "file": "../design-review/boards/DsArcadia.dc.html",
+          "file": "../design-review/boards/dsarcadia.dc.html",
           "title": "Design review board: Arcadia",
           "kind": "board",
           "standing": "current",
@@ -283,7 +283,7 @@
         },
         {
           "id": "review-colour",
-          "file": "../design-review/boards/DsColour.dc.html",
+          "file": "../design-review/boards/dscolour.dc.html",
           "title": "Design review board: Colour",
           "kind": "board",
           "standing": "current",
@@ -295,7 +295,7 @@
         },
         {
           "id": "review-decisions",
-          "file": "../design-review/boards/DsDecisions.dc.html",
+          "file": "../design-review/boards/dsdecisions.dc.html",
           "title": "Design review board: Decisions",
           "kind": "board",
           "standing": "current",
@@ -307,7 +307,7 @@
         },
         {
           "id": "review-icons",
-          "file": "../design-review/boards/DsIcons.dc.html",
+          "file": "../design-review/boards/dsicons.dc.html",
           "title": "Design review board: Icons",
           "kind": "board",
           "standing": "current",
@@ -319,7 +319,7 @@
         },
         {
           "id": "review-meaning",
-          "file": "../design-review/boards/DsMeaning.dc.html",
+          "file": "../design-review/boards/dsmeaning.dc.html",
           "title": "Design review board: Meaning",
           "kind": "board",
           "standing": "current",
@@ -331,7 +331,7 @@
         },
         {
           "id": "review-overview",
-          "file": "../design-review/boards/DsOverview.dc.html",
+          "file": "../design-review/boards/dsoverview.dc.html",
           "title": "Design review board: Overview",
           "kind": "board",
           "standing": "current",
@@ -343,7 +343,7 @@
         },
         {
           "id": "review-structure",
-          "file": "../design-review/boards/DsStructure.dc.html",
+          "file": "../design-review/boards/dsstructure.dc.html",
           "title": "Design review board: Structure",
           "kind": "board",
           "standing": "current",
@@ -355,7 +355,7 @@
         },
         {
           "id": "review-tiles",
-          "file": "../design-review/boards/DsTiles.dc.html",
+          "file": "../design-review/boards/dstiles.dc.html",
           "title": "Design review board: Tiles",
           "kind": "board",
           "standing": "current",
@@ -367,7 +367,7 @@
         },
         {
           "id": "review-type",
-          "file": "../design-review/boards/DsType.dc.html",
+          "file": "../design-review/boards/dstype.dc.html",
           "title": "Design review board: Type",
           "kind": "board",
           "standing": "current",
@@ -385,7 +385,7 @@
       "boards": [
         {
           "id": "observatory-act",
-          "file": "../design-review/observatory/ObsAct.dc.html",
+          "file": "../design-review/observatory/obsact.dc.html",
           "title": "Observatory screen board: Act",
           "kind": "board",
           "standing": "current",
@@ -397,7 +397,7 @@
         },
         {
           "id": "observatory-attend",
-          "file": "../design-review/observatory/ObsAttend.dc.html",
+          "file": "../design-review/observatory/obsattend.dc.html",
           "title": "Observatory screen board: Attend",
           "kind": "board",
           "standing": "current",
@@ -409,7 +409,7 @@
         },
         {
           "id": "observatory-extend",
-          "file": "../design-review/observatory/ObsExtend.dc.html",
+          "file": "../design-review/observatory/obsextend.dc.html",
           "title": "Observatory screen board: Extend",
           "kind": "board",
           "standing": "current",
@@ -421,7 +421,7 @@
         },
         {
           "id": "observatory-map",
-          "file": "../design-review/observatory/ObsMap.dc.html",
+          "file": "../design-review/observatory/obsmap.dc.html",
           "title": "Observatory screen board: Map",
           "kind": "board",
           "standing": "current",
@@ -433,7 +433,7 @@
         },
         {
           "id": "observatory-observe1",
-          "file": "../design-review/observatory/ObsObserve1.dc.html",
+          "file": "../design-review/observatory/obsobserve1.dc.html",
           "title": "Observatory screen board: Observe1",
           "kind": "board",
           "standing": "current",
@@ -445,7 +445,7 @@
         },
         {
           "id": "observatory-observe2",
-          "file": "../design-review/observatory/ObsObserve2.dc.html",
+          "file": "../design-review/observatory/obsobserve2.dc.html",
           "title": "Observatory screen board: Observe2",
           "kind": "board",
           "standing": "current",
@@ -457,7 +457,7 @@
         },
         {
           "id": "observatory-shell",
-          "file": "../design-review/observatory/ObsShell.dc.html",
+          "file": "../design-review/observatory/obsshell.dc.html",
           "title": "Observatory screen board: Shell",
           "kind": "board",
           "standing": "current",
@@ -475,7 +475,7 @@
       "boards": [
         {
           "id": "exploration-hexkit",
-          "file": "../design-review/explorations/HexKit.dc.html",
+          "file": "../design-review/explorations/hexkit.dc.html",
           "title": "Early exploration board: Hex Kit",
           "kind": "board",
           "standing": "superseded",
@@ -487,7 +487,7 @@
         },
         {
           "id": "exploration-homehero",
-          "file": "../design-review/explorations/HomeHero.dc.html",
+          "file": "../design-review/explorations/homehero.dc.html",
           "title": "Early exploration board: Home Hero",
           "kind": "board",
           "standing": "superseded",
@@ -499,7 +499,7 @@
         },
         {
           "id": "exploration-knownlands",
-          "file": "../design-review/explorations/KnownLands.dc.html",
+          "file": "../design-review/explorations/knownlands.dc.html",
           "title": "Early exploration board: Known Lands",
           "kind": "board",
           "standing": "superseded",
@@ -511,7 +511,7 @@
         },
         {
           "id": "exploration-localapp",
-          "file": "../design-review/explorations/LocalApp.dc.html",
+          "file": "../design-review/explorations/localapp.dc.html",
           "title": "Early exploration board: Local App",
           "kind": "board",
           "standing": "superseded",
@@ -523,7 +523,7 @@
         },
         {
           "id": "exploration-main",
-          "file": "../design-review/explorations/Main.dc.html",
+          "file": "../design-review/explorations/main.dc.html",
           "title": "Early exploration board: Main",
           "kind": "board",
           "standing": "superseded",
@@ -535,7 +535,7 @@
         },
         {
           "id": "exploration-overnight",
-          "file": "../design-review/explorations/Overnight.dc.html",
+          "file": "../design-review/explorations/overnight.dc.html",
           "title": "Early exploration board: Overnight",
           "kind": "board",
           "standing": "superseded",
@@ -547,7 +547,7 @@
         },
         {
           "id": "exploration-symbols",
-          "file": "../design-review/explorations/Symbols.dc.html",
+          "file": "../design-review/explorations/symbols.dc.html",
           "title": "Early exploration board: Symbols",
           "kind": "board",
           "standing": "superseded",
