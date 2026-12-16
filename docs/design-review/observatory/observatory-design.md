@@ -30,13 +30,13 @@ So, for whoever builds in `apps-observatory.local`:
 
 | Board | Shows | Interaction |
 | --- | --- | --- |
-| `ObsShell.dc.html` (1 of 7) | The shell: top bar, job switch, instrument tabs, filter bar, pane, status line | Job and tab switch, filter chip, night or day, loopback or tailnet, pane state |
-| `ObsAttend.dc.html` (2 of 7) | Beacon and Waiting for you, with signal anatomy | Severity and instrument filters, row selection, kind tabs |
-| `ObsObserve1.dc.html` (3 of 7) | Known Lands chart (flat), Library, Council | Select an island to filter all three, layers, time window |
-| `ObsObserve2.dc.html` (4 of 7) | Streams, Workers, Repositories, Machine | Grouping, worker kinds, repository detail, Machine sections |
-| `ObsAct.dc.html` (5 of 7) | Declare, confirm, receipt; what the tailnet shows instead | Step-through, three operations, way in |
-| `ObsExtend.dc.html` (6 of 7) | The extensions switchboard and a framed live artifact | Scope, switches per scope |
-| `ObsMap.dc.html` (7 of 7) | Fifteen tabs to ten instruments to four jobs | Select an instrument or a tab |
+| `obsshell.dc.html` (1 of 7) | The shell: top bar, job switch, instrument tabs, filter bar, pane, status line | Job and tab switch, filter chip, night or day, loopback or tailnet, pane state |
+| `obsattend.dc.html` (2 of 7) | Beacon and Waiting for you, with signal anatomy | Severity and instrument filters, row selection, kind tabs |
+| `obsobserve1.dc.html` (3 of 7) | Known Lands chart (flat), Library, Council | Select an island to filter all three, layers, time window |
+| `obsobserve2.dc.html` (4 of 7) | Streams, Workers, Repositories, Machine | Grouping, worker kinds, repository detail, Machine sections |
+| `obsact.dc.html` (5 of 7) | Declare, confirm, receipt; what the tailnet shows instead | Step-through, three operations, way in |
+| `obsextend.dc.html` (6 of 7) | The extensions switchboard and a framed live artifact | Scope, switches per scope |
+| `obsmap.dc.html` (7 of 7) | Fifteen tabs to ten instruments to four jobs | Select an instrument or a tab |
 
 All data on the boards is invented. Only the public Knowledge Islands repository names appear; everything else is `example-*`, `lowmarsh-*` or `scratch-isle`.
 
