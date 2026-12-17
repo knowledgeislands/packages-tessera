@@ -262,6 +262,17 @@
           "benefits": [
             "knowledgeislands/packages-tessera"
           ]
+        },
+        {
+          "id": "demo-boards",
+          "file": "design-system/demos/",
+          "title": "Demo boards",
+          "kind": "board",
+          "standing": "current",
+          "stage": "proposed",
+          "maker": "Knowledge Islands",
+          "benefits": ["knowledgeislands/packages-tessera"],
+          "note": "The generated demo boards, listed as one folder entry."
         }
       ]
     },
