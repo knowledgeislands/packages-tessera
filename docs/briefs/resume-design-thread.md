@@ -15,7 +15,6 @@ Start here, then read [`design.md`](../../design.md), the short entry point, and
 | Review boards, saved | `docs/design-review/` (nine boards, early explorations, generator scripts) |
 | Decision records | `docs/decisions/` (GDR-KI-DESIGN-001 to 036); the two questions still open in `docs/open.md` |
 | Roadmap | `ROADMAP.md`, `docs/roadmap/` |
-| Observatory handoff drafts | `-/observatory-handoff/` |
 
 ### claude.ai artifacts
 

@@ -28,6 +28,12 @@ supported_runtimes = [
 visibility = "public"
 license = "MIT"
 
+[skills.ki-repo.working-areas]
+# +/art is the generation record and source art for the Ancient tile set, which has not
+# yet passed validateTileSet; the briefs, specs and GDR-KI-DESIGN-039 cite it. Remove it
+# once the set is taken into packages/tessera-tiles/sets/ancient.
+keep = ["art"]
+
 [skills.ki-authoring]
 
 # -----------------------------------------------------------------------------

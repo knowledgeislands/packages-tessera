@@ -37,5 +37,3 @@ yarn-error.log*
 # These rules are preserved but are not currently reconciled by a KI skill.
 
 .rumdl_cache/
-# Overnight build tarballs and the stray DESIGN.md copy; safe to delete.
--/_archive/
