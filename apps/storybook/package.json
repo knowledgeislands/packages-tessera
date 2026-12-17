@@ -12,9 +12,9 @@
     "tessera-tokens": "workspace:*"
   },
   "devDependencies": {
-    "@storybook/addon-docs": "11.0.1",
-    "@storybook/web-components-vite": "11.0.1",
-    "storybook": "11.0.1",
+    "@storybook/addon-docs": "11.0.2",
+    "@storybook/web-components-vite": "11.0.2",
+    "storybook": "11.0.2",
     "vite": "8.4.1"
   },
   "private": true,
