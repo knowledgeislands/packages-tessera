@@ -52,12 +52,75 @@
         "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9-]*)+$"
       },
       "additionalProperties": true
+    },
+    "noPart": {
+      "description": "Concepts other kits spell that this package deliberately has no part for, each with the reason. A concept listed here has no component.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "concept",
+          "reason"
+        ],
+        "properties": {
+          "concept": {
+            "$ref": "#/$defs/concept"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "uncatalogued": {
+      "description": "Parts that exist, as styles or markup, but have no unit in `components`, so a reader can name them without a unit.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "concept",
+          "name",
+          "atomicLevel",
+          "where"
+        ],
+        "properties": {
+          "concept": {
+            "$ref": "#/$defs/concept"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "atomicLevel": {
+            "enum": [
+              "atom",
+              "molecule",
+              "organism",
+              "template",
+              "page"
+            ]
+          },
+          "where": {
+            "description": "Where the part lives, such as a CSS class selector.",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": true
+      }
     }
   },
   "additionalProperties": true,
   "$defs": {
     "id": {
       "description": "An id unique within its package and list; lower-case, digits and hyphens. Merged across packages as `<package>:<id>`.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "concept": {
+      "description": "A concept name: lower-case kebab-case.",
       "type": "string",
       "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
     },
@@ -332,8 +395,204 @@
             "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9-]*)+$"
           },
           "additionalProperties": true
+        },
+        "concept": {
+          "$ref": "#/$defs/concept",
+          "description": "The concept the unit realises, in lower-case kebab-case, so that kits which spell a thing alike can be matched by concept."
+        },
+        "preview": {
+          "description": "How a reader shows the unit: `visual` renders it from its entry, `composition` renders a demo that composes it (`previewDemo`), `none` shows nothing and says why (`previewReason`).",
+          "enum": [
+            "visual",
+            "composition",
+            "none"
+          ]
+        },
+        "previewReason": {
+          "description": "Why the unit has no preview: one line with some non-whitespace content. Required when `preview` is `none`, and allowed only then.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?=.*\\S)[^\\r\\n]+$"
+        },
+        "previewDemo": {
+          "description": "The id of the demo (`demos.items[].id`) that shows the unit in composition. Required when `preview` is `composition`; not allowed when it is `none`; allowed with `visual`, where a standalone builder may also name a related composition demo. Whether the id exists is checked by the library's generator, not here.",
+          "type": "string",
+          "minLength": 1
+        },
+        "previewEntry": {
+          "description": "A preview entry other than the unit's own `entry`, allowed only when `preview` is `visual`.",
+          "type": "object",
+          "required": [
+            "specifier",
+            "export"
+          ],
+          "properties": {
+            "specifier": {
+              "description": "A package-relative path or specifier: not empty, no leading slash and no `..` segment. Whether it resolves is checked by the library's generator, not here.",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$)).+$"
+            },
+            "export": {
+              "description": "The exported name, an identifier.",
+              "type": "string",
+              "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "previewSheets": {
+          "description": "The package-relative stylesheets a consumer must load to draw the preview, exactly those and no others: each not empty, no leading slash, no `..` segment, ending in `.css`. Allowed only when `preview` is `visual` or `composition`. Whether each sheet exists and is exported is checked by the library's generator, not here.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$)).+\\.css$"
+          }
+        },
+        "previewSize": {
+          "description": "The natural frame of the specimen in pixels, which a reader sizes the preview to. Allowed only when `preview` is `visual` or `composition`.",
+          "type": "object",
+          "required": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "description": "Width in pixels.",
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "description": "Height in pixels.",
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
         }
       },
+      "dependentRequired": {
+        "previewReason": [
+          "preview"
+        ],
+        "previewDemo": [
+          "preview"
+        ],
+        "previewEntry": [
+          "preview"
+        ],
+        "previewSheets": [
+          "preview"
+        ],
+        "previewSize": [
+          "preview"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "preview"
+            ],
+            "properties": {
+              "preview": {
+                "const": "none"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "previewReason"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "previewDemo"
+                  ]
+                },
+                {
+                  "required": [
+                    "previewEntry"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "previewReason"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "preview"
+            ],
+            "properties": {
+              "preview": {
+                "const": "composition"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "previewDemo"
+            ]
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "previewSheets"
+                ]
+              },
+              {
+                "required": [
+                  "previewSize"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "preview"
+            ],
+            "properties": {
+              "preview": {
+                "enum": [
+                  "visual",
+                  "composition"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "previewEntry"
+            ]
+          },
+          "then": {
+            "required": [
+              "preview"
+            ],
+            "properties": {
+              "preview": {
+                "const": "visual"
+              }
+            }
+          }
+        }
+      ],
       "if": {
         "properties": {
           "status": {
