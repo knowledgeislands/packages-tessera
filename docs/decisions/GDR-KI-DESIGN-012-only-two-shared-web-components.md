@@ -29,5 +29,5 @@ PDR-KI-OBSERVA-002 in the Observatory says "shared values, never shared renderin
 
 ## References
 
-- docs/spec/components.md.
+- docs/specs/components.md.
 - `packages/tessera`.

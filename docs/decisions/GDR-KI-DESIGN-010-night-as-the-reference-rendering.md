@@ -27,4 +27,4 @@ The palette has two papers: parchment by day and navy by night. Designs need one
 
 ## References
 
-- docs/spec/colour.md.
+- docs/specs/colour.md.

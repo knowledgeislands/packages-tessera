@@ -187,7 +187,7 @@ class Component extends DCLogic {
       ],
       scaleTitle: 'App type scale · reference values', scaleNote: 'PDR-KI-OBSERVA-002 is law. The shell’s published scale wins; a raw px length fails a test.',
       scale: this.appScale().map(r => row(r.token, r.face === 'serif' ? SE : (r.face === 'mono' ? MO : SA), r.size, r.lh, ASPEC[r.token] || r.use, r.use, AEXTRA[r.token] || '')),
-      foot: 'Stacks are the token values: font.app.serif, font.app.sans and font.mono. The scale is docs/spec/typography.md; tokens.json holds no size tokens yet.',
+      foot: 'Stacks are the token values: font.app.serif, font.app.sans and font.mono. The scale is docs/specs/typography.md; tokens.json holds no size tokens yet.',
       footColour: '#4a5568'
     };
   }

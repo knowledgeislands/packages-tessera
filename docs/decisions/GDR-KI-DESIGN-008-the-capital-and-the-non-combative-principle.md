@@ -32,4 +32,4 @@ The design work had drawn an island's civic heart as a walled Citadel and given 
 ## References
 
 - GDR-KI-PRINCIPAL-011, _The Capital_, in `ki-principal` (`Admin/Governance/Decisions/`).
-- docs/spec/meaning.md and docs/spec/tiles-and-buildings.md.
+- docs/specs/meaning.md and docs/specs/tiles-and-buildings.md.

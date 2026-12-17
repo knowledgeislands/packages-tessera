@@ -14,16 +14,16 @@ ki-language: British English
 
 One visual world, a hand-drawn natural archipelago built on a hex grid with isometric structures, expressed in two dialects. The **Chart** is the public site, knowledgeislands.info: atmospheric, illustrated, narrative. The **Instrument** is the local app, working name Observatory, at `127.0.0.1:1675`: dense, legible, quietly themed. Both draw from one token set, one glyph set and one tile kit.
 
-This file is the entry point. It holds the essence, the principles, the world in brief, the hard rules and the status words, and it says where everything else lives. Each area has its own file in [docs/spec/](docs/spec/_index.md), and the values live in data.
+This file is the entry point. It holds the essence, the principles, the world in brief, the hard rules and the status words, and it says where everything else lives. Each area has its own file in [docs/specs/](docs/specs/_index.md), and the values live in data.
 
 ## How to use this document
 
 1. **Everyone:** read this file first. Then read only the spec file for the area you are working in; each is self-contained and opens with a summary. The [map at the end](#where-everything-lives) says which file holds what.
-2. **AI designers (ChatGPT, Claude): read this file, then [world](docs/spec/world.md), [meaning](docs/spec/meaning.md) and [voice](docs/spec/voice.md), before producing anything.** Use the [prompt library](docs/briefs/prompt-library.md) for imagery. **Never invent meaning.** If a thing you want to draw has no entry in the symbol library, do not draw it; propose it, marked _proposed_.
+2. **AI designers (ChatGPT, Claude): read this file, then [world](docs/specs/world.md), [meaning](docs/specs/meaning.md) and [voice](docs/specs/voice.md), before producing anything.** Use the [prompt library](docs/briefs/prompt-library.md) for imagery. **Never invent meaning.** If a thing you want to draw has no entry in the symbol library, do not draw it; propose it, marked _proposed_.
 3. **Data is the source of truth.** Token values, symbols, glyphs and tiles live in the packages. Prose points to them and never copies their tables. Where prose and data disagree, the data wins, unless a decision record says otherwise; open conflicts are listed in [open.md](docs/open.md).
 4. **Status words are binding.** Use the four labels in [Status vocabulary](#status-vocabulary), always in that order.
 5. **Pick a dialect first.** Site work follows the Chart; local-app work follows the Instrument and the Observatory design language, which is law for that dialect. Never mix them on one surface.
-6. **Judge every output** against [Do and don't](#do-and-dont) and the contrast floors in [accessibility](docs/spec/accessibility.md) before calling it done.
+6. **Judge every output** against [Do and don't](#do-and-dont) and the contrast floors in [accessibility](docs/specs/accessibility.md) before calling it done.
 
 ## Essence
 
@@ -66,11 +66,11 @@ This file is the entry point. It holds the essence, the principles, the world in
 - **The Lighthouse** means guidance. **The Council Hall** means governance. **The Observatory** means insight and is the local app's mark.
 - **The Causeway** is the translation layer. "Bridge" names only the local app's Act command and is never drawn ([decision record](docs/decisions/GDR-KI-DESIGN-018-the-causeway-is-the-translation-symbol-bridge-names-the-act-command.md)). **The Mill** is operational systems, the drawn form of Admin/Operations.
 
-The full world is in [world.md](docs/spec/world.md); every symbol is in [meaning.md](docs/spec/meaning.md).
+The full world is in [world.md](docs/specs/world.md); every symbol is in [meaning.md](docs/specs/meaning.md).
 
 ## Hard rules
 
-1. **Meaning is canon.** It changes in `ki-principal` first, through its Enactment Process; this repository follows ([governance](docs/spec/governance.md)).
+1. **Meaning is canon.** It changes in `ki-principal` first, through its Enactment Process; this repository follows ([governance](docs/specs/governance.md)).
 2. **Tokens only.** Every colour, space and radius is a token. Never pure black (`#000`) or pure white (`#fff`).
 3. **Contrast floors** in light and dark: text at least 4.5:1 on its paper and its wash, even for large display text; control boundaries at least 3:1. Brass text on parchment is text gold, never gold.
 4. **Colour is never the only carrier.** Every status has a word, every terrain a pattern, every signal a shape.
@@ -82,8 +82,8 @@ The full world is in [world.md](docs/spec/world.md); every symbol is in [meaning
 10. **The clock:** 12 fps, a 48-frame cycle, loops of 4, 6, 8, 12, 16, 24 or 48 frames. Frame 0 is the still, used under reduced motion, in print and in the local app.
 11. **Only two shared components:** `<tessera-glyph>` and `<tessera-hexmap>`. Everything else is a pattern each surface builds from tokens.
 12. **Every map has a text equivalent** rendered in the page, and is keyboard-operable along axial neighbours.
-13. **No emoji, no hype, British English.** Page titles and navigation take Title Case; sentences and control labels stay in sentence case ([voice](docs/spec/voice.md#sentence-style)); dates `YYYY-MM-DD`; times `YYYY-MM-DD HH:MM`.
-14. **Never draw** humanoid robots, neon, cyberpunk, crystals, magic glow, monsters, weapons, game UI or scores, text baked into art, or walls and towers around the Capital ([illustration](docs/spec/illustration.md#never-draw)).
+13. **No emoji, no hype, British English.** Page titles and navigation take Title Case; sentences and control labels stay in sentence case ([voice](docs/specs/voice.md#sentence-style)); dates `YYYY-MM-DD`; times `YYYY-MM-DD HH:MM`.
+14. **Never draw** humanoid robots, neon, cyberpunk, crystals, magic glow, monsters, weapons, game UI or scores, text baked into art, or walls and towers around the Capital ([illustration](docs/specs/illustration.md#never-draw)).
 15. **The art is the owner's:** reference images and generated art are all rights reserved, outside the MIT licence, and reused only with the owner's permission ([the art-reuse decision](docs/decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md)).
 
 ## Status vocabulary
@@ -95,7 +95,7 @@ Every symbol, tile and decision carries one of four labels, always in this order
 | **Official** | Ratified in `ki-principal` |
 | **Agreed** | Agreed with the owner, being enacted into `ki-principal`. Where an official and an agreed item conflict, the agreed one wins |
 | **Proposed** | May be used in drafts and mockups, never shipped as settled |
-| **Open** | A question still to answer, listed in [open.md](docs/open.md), and drawn as [meaning.md](docs/spec/meaning.md#open-items-how-to-draw-until-decided) says meanwhile |
+| **Open** | A question still to answer, listed in [open.md](docs/open.md), and drawn as [meaning.md](docs/specs/meaning.md#open-items-how-to-draw-until-decided) says meanwhile |
 
 The data keys are `official`, `agreed` and `proposed`; Open belongs to questions, not symbols. "Canonical knowledge" stays the Knowledge Islands term for ratified knowledge.
 
@@ -149,25 +149,25 @@ The data keys are `official`, `agreed` and `proposed`; Open belongs to questions
 | Hex map model and renderer | [`packages/tessera-hexmap`](packages/tessera-hexmap/README.md) |
 | Shared components | [`packages/tessera`](packages/tessera/README.md) |
 
-**The spec, one file per area** ([index](docs/spec/_index.md))
+**The spec, one file per area** ([index](docs/specs/_index.md))
 
 | Area | File |
 | --- | --- |
-| Realm, territories, islands, depth, the cycle | [world.md](docs/spec/world.md) |
-| How each symbol is drawn and surfaces; rules beyond the data | [meaning.md](docs/spec/meaning.md) |
-| Glossary | [glossary.md](docs/spec/glossary.md) |
-| Tone, words, examples, naming | [voice.md](docs/spec/voice.md) |
-| Palette use, roles, washes, sea, terrain, island palettes | [colour.md](docs/spec/colour.md) |
-| Two dialects, type scales, figures and dates | [typography.md](docs/spec/typography.md) |
-| Spacing, radii, borders, grids, density, responsive rules | [layout.md](docs/spec/layout.md) |
-| Glyph rules, roundels, value icons | [iconography.md](docs/spec/iconography.md) |
-| The three directions, 70 / 30, agents, never draw | [illustration.md](docs/spec/illustration.md) |
-| Geometry, footprints, decals, layering, building standards, budgets | [tiles-and-buildings.md](docs/spec/tiles-and-buildings.md) |
-| The clock, what moves, UI motion | [motion.md](docs/spec/motion.md) |
-| The two components; the cartouche and app patterns | [components.md](docs/spec/components.md) |
-| Three maps, layers, keyboard, the IslandMap model | [maps.md](docs/spec/maps.md) |
-| Floors | [accessibility.md](docs/spec/accessibility.md) |
-| Canon and this repository, decisions, versioning, judging | [governance.md](docs/spec/governance.md) |
+| Realm, territories, islands, depth, the cycle | [world.md](docs/specs/world.md) |
+| How each symbol is drawn and surfaces; rules beyond the data | [meaning.md](docs/specs/meaning.md) |
+| Glossary | [glossary.md](docs/specs/glossary.md) |
+| Tone, words, examples, naming | [voice.md](docs/specs/voice.md) |
+| Palette use, roles, washes, sea, terrain, island palettes | [colour.md](docs/specs/colour.md) |
+| Two dialects, type scales, figures and dates | [typography.md](docs/specs/typography.md) |
+| Spacing, radii, borders, grids, density, responsive rules | [layout.md](docs/specs/layout.md) |
+| Glyph rules, roundels, value icons | [iconography.md](docs/specs/iconography.md) |
+| The three directions, 70 / 30, agents, never draw | [illustration.md](docs/specs/illustration.md) |
+| Geometry, footprints, decals, layering, building standards, budgets | [tiles-and-buildings.md](docs/specs/tiles-and-buildings.md) |
+| The clock, what moves, UI motion | [motion.md](docs/specs/motion.md) |
+| The two components; the cartouche and app patterns | [components.md](docs/specs/components.md) |
+| Three maps, layers, keyboard, the IslandMap model | [maps.md](docs/specs/maps.md) |
+| Floors | [accessibility.md](docs/specs/accessibility.md) |
+| Canon and this repository, decisions, versioning, judging | [governance.md](docs/specs/governance.md) |
 
 **Briefs, decisions and reviews**
 

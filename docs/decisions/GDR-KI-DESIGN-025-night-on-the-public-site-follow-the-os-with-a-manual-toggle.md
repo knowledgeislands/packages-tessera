@@ -31,4 +31,4 @@ Night is the reference rendering ([GDR-KI-DESIGN-010](GDR-KI-DESIGN-010-night-as
 
 ## References
 
-- docs/spec/colour.md and [GDR-KI-DESIGN-010](GDR-KI-DESIGN-010-night-as-the-reference-rendering.md).
+- docs/specs/colour.md and [GDR-KI-DESIGN-010](GDR-KI-DESIGN-010-night-as-the-reference-rendering.md).

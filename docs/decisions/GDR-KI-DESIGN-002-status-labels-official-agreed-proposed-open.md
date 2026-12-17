@@ -30,12 +30,12 @@ The rename covers status labels only. Knowledge Islands Principal keeps its own 
 
 ## Consequences
 
-- `packages/tessera-symbols` statuses, their tests and README, design.md's status vocabulary, the spec in `docs/spec/`, and the review boards use the new labels.
+- `packages/tessera-symbols` statuses, their tests and README, design.md's status vocabulary, the spec in `docs/specs/`, and the review boards use the new labels.
 - Consumers that vendor the symbol library, such as the KI Website's Field Guide, map `official` and `agreed` and show Official and Agreed chips.
 - Prose that means the body of ratified knowledge may still say "canon"; a status cell or chip never does.
 
 ## References
 
 - design.md - the status vocabulary.
-- docs/spec/meaning.md - meaning, and how to draw open items.
+- docs/specs/meaning.md - meaning, and how to draw open items.
 - `tessera-symbols` - the statuses as data.

@@ -30,5 +30,5 @@ The local app is about people's interaction with the knowledge and the work; age
 
 ## References
 
-- docs/spec/components.md.
+- docs/specs/components.md.
 - Observatory design.

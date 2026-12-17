@@ -10,7 +10,7 @@
  * replaces each marker from the sources below, and fails on a marker it cannot resolve.
  *
  * Sources: packages/tessera-tokens (tokens.json), packages/tessera-symbols (symbols.ts), packages/tessera-icons/svg, packages/tessera-tiles (the
- * contract and the Modern manifest), docs/decisions (GDR-KI-DESIGN-*.md), docs/open.md, docs/spec and docs/briefs.
+ * contract and the Modern manifest), docs/decisions (GDR-KI-DESIGN-*.md), docs/open.md, docs/specs and docs/briefs.
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -356,14 +356,14 @@ function iconsData(): Record<string, unknown> {
     }
   }
   const values = new Map<string, { n: string; m: string }[]>()
-  for (const row of sectionTable(read('docs/spec/iconography.md'), 'Value icons').slice(1)) {
+  for (const row of sectionTable(read('docs/specs/iconography.md'), 'Value icons').slice(1)) {
     const glyph = need(/`([a-z0-9-]+)`/.exec(row[2] ?? '')?.[1], `value glyph ${row[0]}`)
     values.set(glyph, [
       ...(values.get(glyph) ?? []),
       { n: `Value: ${plain(row[0] ?? '')}`, m: `${plain(row[1] ?? '')}.` }
     ])
   }
-  const rules = sectionTable(read('docs/spec/iconography.md'), 'The line-glyph specification')
+  const rules = sectionTable(read('docs/specs/iconography.md'), 'The line-glyph specification')
     .slice(1)
     .map((row) => ({ k: plain(row[0] ?? ''), v: firstSentence(plain(row[1] ?? '')) }))
 
@@ -465,7 +465,7 @@ const key = (text: string): string =>
     .trim()
 
 function meaningData(): Record<string, unknown> {
-  const md = read('docs/spec/meaning.md')
+  const md = read('docs/specs/meaning.md')
   interface Row {
     drawn: string
     site: string
@@ -517,7 +517,7 @@ function meaningData(): Record<string, unknown> {
       status: s.status,
       scope: app === '-' ? 'Site' : site === '-' ? 'App' : 'Both',
       meaning: s.meaning,
-      drawn: row?.drawn || 'Not described in docs/spec/meaning.md.',
+      drawn: row?.drawn || 'Not described in docs/specs/meaning.md.',
       site: site && site !== '-' ? site : 'Not shown.',
       app: app && app !== '-' ? app : 'Not shown.',
       rel,
@@ -576,7 +576,7 @@ function tilesData(): Record<string, unknown> {
     `Loops declared: ${loops.join(', ')}. Frames drawn: ${drawnFrames.join(', ')} (the still) for every tile.`,
     `Footprints beyond single: ${big.join(', ')}. Only the Capital's flower is fixed by the contract; the rest are the set's choice.`
   ]
-  const motion = sectionTable(read('docs/spec/motion.md'), 'What moves')
+  const motion = sectionTable(read('docs/specs/motion.md'), 'What moves')
     .slice(1)
     .map((row) => {
       const element = row[0] ?? ''
@@ -588,7 +588,7 @@ function tilesData(): Record<string, unknown> {
         /_proposed_/.test(element) ? 'proposed' : 'agreed'
       ]
     })
-  const families = sectionTable(read('docs/spec/tiles-and-buildings.md'), 'Building standards')
+  const families = sectionTable(read('docs/specs/tiles-and-buildings.md'), 'Building standards')
     .slice(1)
     .map((row) => row.map(plain))
   return { manifest: { tiles, conditions: manifest.conditions }, gaps, motion, families }
@@ -597,7 +597,7 @@ function tilesData(): Record<string, unknown> {
 // ---- Type -----------------------------------------------------------------------------------------------------
 
 function typeData(): Record<string, unknown> {
-  const md = read('docs/spec/typography.md')
+  const md = read('docs/specs/typography.md')
   const site = sectionTable(md, 'Site type scale')
     .slice(1)
     .map((row) => {

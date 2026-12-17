@@ -26,4 +26,4 @@ With the Tower dropped (GDR-KI-PRINCIPAL-011), the local app needed a mark that 
 ## References
 
 - GDR-KI-PRINCIPAL-011, _The Capital_, in `ki-principal`.
-- docs/spec/meaning.md.
+- docs/specs/meaning.md.

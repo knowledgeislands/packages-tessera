@@ -8,7 +8,7 @@ On 19 October 2026 the owner confirmed `docs/briefs/references/arcadia.png` as t
 
 The original is 1672 × 941 pixels. Its SHA-256 is `ccb3e6a07856747886a47b876b03dc504b762d775132a313deb96e5ef5cdef62`. It remains unaltered in its existing reference location. SVG compositions refer there by a relative path. No new image model, generation prompt or AI repaint was used in this study; the previews were rendered from vector grid and clipping geometry with `rsvg-convert`.
 
-The [composition proposal](../../../docs/spec/hex-terrain-composition.md), [local mathematics](../../../docs/spec/hex-terrain-mathematics.md) and [research rationale](../../../docs/briefs/hex-terrain-research.md) provide the rules and context. [study.json](study.json) records the complete experiment inputs and selected tree cells. Its projection values are a dated experiment snapshot, not a replacement for package data.
+The [composition proposal](../../../docs/specs/hex-terrain-composition.md), [local mathematics](../../../docs/specs/hex-terrain-mathematics.md) and [research rationale](../../../docs/briefs/hex-terrain-research.md) provide the rules and context. [study.json](study.json) records the complete experiment inputs and selected tree cells. Its projection values are a dated experiment snapshot, not a replacement for package data.
 
 ## Files
 

@@ -31,4 +31,4 @@ The shared design kit needed a home. Kit first chose `apps-common`. The review r
 
 ## References
 
-- README and docs/spec/governance.md.
+- README and docs/specs/governance.md.

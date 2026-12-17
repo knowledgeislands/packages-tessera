@@ -38,7 +38,7 @@ const SIZE = 32 // hex circumradius in chart units
 /** The island to give focus back to once a keyboard choice has redrawn the chart. */
 let pendingFocus: string | null = null
 
-/** How far each condition fades an island towards the paper: condition as fill strength (docs/spec/meaning.md). */
+/** How far each condition fades an island towards the paper: condition as fill strength (docs/specs/meaning.md). */
 export const CONDITION_VEIL: Record<Island['condition'], number> = {
   thriving: 0,
   quiet: 0.22,
@@ -106,7 +106,7 @@ export function nearestToward(from: Point, direction: Point, others: { at: Point
   return best?.index ?? null
 }
 
-/** The lane colour for the chart's theme (docs/spec/colour.md `--lane`). */
+/** The lane colour for the chart's theme (docs/specs/colour.md `--lane`). */
 const laneColour = (theme: Appearance): string => tokens.sea[theme].lane
 
 interface DrawOptions {
@@ -180,7 +180,7 @@ class KnownLands extends HTMLElement {
     }
     svg.insertBefore(waters, svg.querySelector('.ki-shallows') ?? svg.querySelector('.ki-land'))
 
-    // A small vessel at the middle of each lane: a brass sea lane with sailing vessels (docs/spec/meaning.md).
+    // A small vessel at the middle of each lane: a brass sea lane with sailing vessels (docs/specs/meaning.md).
     const vessels = s('g', { class: 'lane-vessels', 'aria-hidden': 'true' })
     for (const { d } of layout.routes) {
       const m = /^M(-?[\d.]+) (-?[\d.]+) Q(-?[\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+)$/.exec(d)
@@ -497,7 +497,7 @@ function bearing(island: Island, territory: string, context: Context): HTMLEleme
   )
 }
 
-/** The routes as text: the chart's text equivalent for its lanes (docs/spec/maps.md). */
+/** The routes as text: the chart's text equivalent for its lanes (docs/specs/maps.md). */
 function routeList(lanes: readonly Lane[], incomplete: boolean, context: Context): HTMLElement | null {
   if (lanes.length === 0) return null
   const pick = (identity: string) =>

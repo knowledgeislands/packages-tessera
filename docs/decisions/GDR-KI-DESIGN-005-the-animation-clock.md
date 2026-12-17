@@ -30,5 +30,5 @@ Animated tiles sit side by side on one map. If each loop kept its own time, neig
 
 ## References
 
-- docs/spec/motion.md.
+- docs/specs/motion.md.
 - Animation standard.

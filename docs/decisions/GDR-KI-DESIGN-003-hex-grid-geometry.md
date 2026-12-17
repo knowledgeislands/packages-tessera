@@ -33,6 +33,6 @@ On 18 October 2026 Kit chose a hex grid for Knowledge Islands maps, reusing the 
 
 ## References
 
-- docs/spec/tiles-and-buildings.md - geometry, footprints, auto-tiling and layering.
-- docs/spec/world.md - hex for logic, isometric for life.
+- docs/specs/tiles-and-buildings.md - geometry, footprints, auto-tiling and layering.
+- docs/specs/world.md - hex for logic, isometric for life.
 - Building standards.

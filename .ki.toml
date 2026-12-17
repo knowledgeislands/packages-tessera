@@ -36,6 +36,11 @@ keep = [
   "+/art",
 ]
 
+[skills.ki-repo.checks]
+# docs/specs/ holds the design system's prose design documents, not numbered-requirement
+# Specifications; adopt ki-specs only if they are rewritten as requirements.
+coverage-specs = false
+
 [skills.ki-authoring]
 
 # -----------------------------------------------------------------------------

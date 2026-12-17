@@ -49,7 +49,7 @@ const glyph = (name: string, cls = 'g'): string =>
   `<svg class="${cls}" aria-hidden="true"><use href="#ki-${name}"/></svg>`
 
 // ---------------------------------------------------------------------------------------------------------------
-// Header and footer: the Voyage and the Atlas (docs/spec/layout.md)
+// Header and footer: the Voyage and the Atlas (docs/specs/layout.md)
 
 const LIVE = 'https://knowledgeislands.info'
 const voyage = [
@@ -229,7 +229,7 @@ ${items}
   return { filters, sections }
 }
 
-// "How the map works": hex topology → data layers → isometric render → map (docs/spec/illustration.md, world.md).
+// "How the map works": hex topology → data layers → isometric render → map (docs/specs/illustration.md, world.md).
 function flatPanel(kind: 'topology' | 'layers'): string {
   const size = 22
   const pts = arcadia.hexes.map((h) => ({ h, p: toPixel(h, size) }))

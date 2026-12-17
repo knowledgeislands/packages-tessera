@@ -31,4 +31,4 @@ The canon had a Harbour as the integration point and used "Port" for operational
 ## References
 
 - GDR-KI-PRINCIPAL-010, _The Port_, in `ki-principal` (`Admin/Governance/Decisions/`).
-- docs/spec/meaning.md - the Port and its modes.
+- docs/specs/meaning.md - the Port and its modes.

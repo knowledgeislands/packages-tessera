@@ -28,4 +28,4 @@ Who owns AI-generated art, and under which generator terms, is not yet known; th
 
 ## References
 
-- docs/spec/illustration.md and the prompt library.
+- docs/specs/illustration.md and the prompt library.

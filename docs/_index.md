@@ -6,7 +6,7 @@
 - [design-review/](design-review/_index.md): the review boards as published to Claude Design, and their generators.
 - [guides/](guides/_index.md): how to work on Tessera.
 - [roadmap/](roadmap/_index.md): forward work as work records, one file each, with the issue ledger; [ROADMAP.md](../ROADMAP.md) says how they are managed.
-- [spec/](spec/_index.md): the design system, one file for each area.
+- [specs/](specs/_index.md): the design system, one file for each area.
 - [open.md](open.md): design questions still to answer.
 
 The [README](../README.md) is the entry point, and [design.md](../design.md) the short entry point to the design system.

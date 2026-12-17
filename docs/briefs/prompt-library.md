@@ -1,10 +1,10 @@
 # Prompt library
 
-Copy-paste prompts for image generation: the canon master prompt, the picture of Arcadia, and templates for terrain tiles, structure tiles, Port districts, explainer posters and icon tracing, with the negative list that ends every prompt. The rules they serve are in [docs/spec/illustration.md](../spec/illustration.md); the per-tile Ancient prompts are in the [Ancient prompt pack](ancient-prompt-pack.md), and the one-line glyph drawings in [glyph briefs](glyph-briefs.md).
+Copy-paste prompts for image generation: the canon master prompt, the picture of Arcadia, and templates for terrain tiles, structure tiles, Port districts, explainer posters and icon tracing, with the negative list that ends every prompt. The rules they serve are in [docs/specs/illustration.md](../specs/illustration.md); the per-tile Ancient prompts are in the [Ancient prompt pack](ancient-prompt-pack.md), and the one-line glyph drawings in [glyph briefs](glyph-briefs.md).
 
 ## How to use the prompts
 
-All prompts are written for ChatGPT image generation (or any capable image model). Paste the **master prompt** first, then the asset template, then the **negative list**. Replace `{…}` placeholders. For the Ancient set, attach [Council Hall A](../../+/art/2026-10-19-lighting-study/council-hall-A.png) as the lighting and finish reference, and prefer the [Ancient brief](tile-set-ancient.md)'s per-tile template, which supersedes the terrain and structure templates below for light and geometry (20 October 2026). Generate at the largest square or 3:2 size available, then clean, normalise and slice to the [tile geometry](../spec/tiles-and-buildings.md#geometry).
+All prompts are written for ChatGPT image generation (or any capable image model). Paste the **master prompt** first, then the asset template, then the **negative list**. Replace `{…}` placeholders. For the Ancient set, attach [Council Hall A](../../+/art/2026-10-19-lighting-study/council-hall-A.png) as the lighting and finish reference, and prefer the [Ancient brief](tile-set-ancient.md)'s per-tile template, which supersedes the terrain and structure templates below for light and geometry (20 October 2026). Generate at the largest square or 3:2 size available, then clean, normalise and slice to the [tile geometry](../specs/tiles-and-buildings.md#geometry).
 
 ## Master prompt (canon, verbatim)
 

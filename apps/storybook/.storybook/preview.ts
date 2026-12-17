@@ -1,6 +1,6 @@
 // The preview: Tessera's token CSS, both elements defined, the manifest that gives each element its controls and
 // docs, and an Appearance toolbar that sets the light or the dark appearance. The sidebar follows the atomic levels of
-// docs/spec/components.md.
+// docs/specs/components.md.
 
 import 'tessera-tokens/tokens.css'
 import '../src/stage.css'

@@ -140,7 +140,7 @@ body{margin:0}
         <div style="font-size:13.5px;line-height:1.5;color:#1a2030">{{detail.note}}</div>
         <div style="font-size:12px;color:#4a5568;margin-top:auto">Source · {{detail.src}}</div>
       </div>
-      <div style="font-size:11px;color:#4a5568;line-height:1.4">Values: packages/tessera-tokens/tokens.json; rules: docs/spec/colour.md. Roles, washes, sea and core are Agreed (changed only with Kit's approval); terrain fills, fog and island palettes are Proposed. Dark terrain is darkTerrain(); fog is color.fog and isometric water is color.tile.water (GDR-KI-DESIGN-023).</div>
+      <div style="font-size:11px;color:#4a5568;line-height:1.4">Values: packages/tessera-tokens/tokens.json; rules: docs/specs/colour.md. Roles, washes, sea and core are Agreed (changed only with Kit's approval); terrain fills, fog and island palettes are Proposed. Dark terrain is darkTerrain(); fog is color.fog and isometric water is color.tile.water (GDR-KI-DESIGN-023).</div>
     </div>
 
     <!-- Right column -->
@@ -267,7 +267,7 @@ class Component extends DCLogic {
     roles.forEach(r => {
       items['role.' + r[0]] = { id:'role.' + r[0], group:'Semantic role', name: r[0], cssVar: '--' + r[0],
         path: 'color.role.light.' + r[0] + '  ·  color.role.dark.' + r[0], light: r[1], dark: r[2], kind: r[3], note: r[4],
-        status:'Agreed', scope:'Both', src:'tokens.json color.role; docs/spec/colour.md (semantic roles, rule and boundary)' };
+        status:'Agreed', scope:'Both', src:'tokens.json color.role; docs/specs/colour.md (semantic roles, rule and boundary)' };
     });
     const washes = [
       ['ok','#ddddcc','#1e374c','Forest 12 % into paper','thriving'],
@@ -278,7 +278,7 @@ class Component extends DCLogic {
       items['wash.' + w[0]] = { id:'wash.' + w[0], group:'Wash', name: w[0] + ' wash', cssVar:'--' + w[0] + '-wash', path:'color.wash.light.' + w[0] + '  ·  color.wash.dark.' + w[0],
         light: w[1], dark: w[2], kind:'wash', role: w[0], sample: w[4],
         note: w[3] + '. Status chips and the Beacon’s severity column are drawn on it, with the role’s own text on top. The mix is the source of truth; the token build emits the hex.',
-        status:'Agreed', scope:'Both', src:'tokens.json color.wash; docs/spec/colour.md (washes)' };
+        status:'Agreed', scope:'Both', src:'tokens.json color.wash; docs/specs/colour.md (washes)' };
     });
     const sea = [
       ['deep','--sea-deep','#b9cfd2','#0b1b31','Open ocean far from land.'],
@@ -289,7 +289,7 @@ class Component extends DCLogic {
     ];
     sea.forEach(s => {
       items['sea.' + s[0]] = { id:'sea.' + s[0], group:'Sea fill', name: s[0], cssVar: s[1], path:'color.sea.light.' + s[0] + '  ·  color.sea.dark.' + s[0],
-        light: s[2], dark: s[3], kind:'fill', note: s[4], status:'Agreed', scope:'Both', src:'tokens.json color.sea; docs/spec/colour.md (sea fills)' };
+        light: s[2], dark: s[3], kind:'fill', note: s[4], status:'Agreed', scope:'Both', src:'tokens.json color.sea; docs/specs/colour.md (sea fills)' };
     });
     const core = [
       ['navy','#0f2440','Dark paper, deep sea, hero ground.'],
@@ -311,7 +311,7 @@ class Component extends DCLogic {
     core.forEach(c => {
       items['core.' + c[0]] = { id:'core.' + c[0], group:'Core palette', name: c[0], cssVar:'--color-' + c[0], path:'color.core.' + c[0],
         light: c[1], dark: c[1], kind:'core', note: c[2] + ' Core colours do not change with the appearance; roles pick from them.',
-        status:'Agreed', scope: c[0] === 'border-light' ? 'Site' : 'Both', src:'tokens.json color.core; docs/spec/colour.md (core palette, usage rules)' };
+        status:'Agreed', scope: c[0] === 'border-light' ? 'Site' : 'Both', src:'tokens.json color.core; docs/specs/colour.md (core palette, usage rules)' };
     });
     const terr = [
       ['grassland','#a9b97c','#54675b','Sparse grass ticks (ink 40 %).'],
@@ -330,13 +330,13 @@ class Component extends DCLogic {
     terr.forEach(t => {
       items['terrain.' + t[0]] = { id:'terrain.' + t[0], group:'Terrain fill', name: t[0], cssVar:'--terrain-' + t[0], path:'color.terrain.' + t[0] + '  (dark: darkTerrain())',
         light: t[1], dark: t[2], kind:'fill', note: 'Pattern: ' + t[3] + ' Dark fill: darkTerrain(), the light fill mixed 45 % into navy.',
-        status:'Proposed', scope:'Both', src:'tokens.json color.terrain; darkTerrain() in packages/tessera-tokens; docs/spec/colour.md (terrain fills)' };
+        status:'Proposed', scope:'Both', src:'tokens.json color.terrain; darkTerrain() in packages/tessera-tokens; docs/specs/colour.md (terrain fills)' };
     });
     Object.assign(items['terrain.ocean'], { cssVar:'--color-tile-water', path:'color.tile.water',
-      src:'tokens.json color.tile.water; docs/spec/colour.md (sea and ocean); GDR-KI-DESIGN-023' });
+      src:'tokens.json color.tile.water; docs/specs/colour.md (sea and ocean); GDR-KI-DESIGN-023' });
     items['terrain.fog'] = { id:'terrain.fog', group:'Map state', name:'fog', cssVar:'--fog', path:'color.fog.light / color.fog.dark', light:'#cfd3d6', dark:'#657384', kind:'fill',
-      note:'Fog is a map state, not a terrain: a diagonal hatch over whatever lies beneath, marking uncharted or unobserved hexes. Its meaning is in docs/spec/meaning.md (signals); the symbol is proposed, the colour a token since tokens 0.2.0.',
-      status:'Agreed', scope:'Both', src:'tokens.json color.fog; docs/spec/colour.md (fog); GDR-KI-DESIGN-023' };
+      note:'Fog is a map state, not a terrain: a diagonal hatch over whatever lies beneath, marking uncharted or unobserved hexes. Its meaning is in docs/specs/meaning.md (signals); the symbol is proposed, the colour a token since tokens 0.2.0.',
+      status:'Agreed', scope:'Both', src:'tokens.json color.fog; docs/specs/colour.md (fog); GDR-KI-DESIGN-023' };
     const pal = [
       ['archipelago','Archipelago','#1b3a5c','#4a7a5a','#2d5a3d','#e3d3a8','#c8963c','The default. Deep blue sea, green islands, pale sand: the brand at rest.'],
       ['savanna','Savanna','#3f6f7a','#b8a061','#6b7a3e','#a65a3a','#c79a4b','Dry grass, acacia green, terracotta roofs, ochre light.'],
@@ -347,7 +347,7 @@ class Component extends DCLogic {
       items['pal.' + p[0]] = { id:'pal.' + p[0], group:'Island palette', name: p[1], cssVar:'palette = "' + p[1] + '"', path:'tile-set option; not in tokens.json',
         cols: [p[2],p[3],p[4],p[5],p[6]], kind:'palette',
         note: p[7] + ' A palette recolours terrain and buildings in the art; it never changes --ok, --warn or --bad, so signals mean the same on every island.',
-        status:'Proposed', scope:'Both', src:'docs/spec/colour.md (per-island palettes); not yet tokens' };
+        status:'Proposed', scope:'Both', src:'docs/specs/colour.md (per-island palettes); not yet tokens' };
     });
     this._d = { P: P, items: items, roles: roles, washes: washes, sea: sea, core: core, terr: terr, pal: pal };
     return this._d;

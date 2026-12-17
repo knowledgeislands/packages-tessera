@@ -28,7 +28,7 @@ Neither page settles whether copyright subsists in a given image; that is a ques
 **The style references.** The art direction is Kris's own. No generation prompt under `+/art/` or in the prompt briefs names a living artist, a studio or a game, and the briefs already keep those names out of prompts (GDR-KI-DESIGN-035). Two briefs carry named style references in their prose:
 
 - the design brief's mood line (`docs/briefs/design-brief.md`), "Ghibli-like environmental harmony", which names Studio Ghibli;
-- the design brief's art-direction table and the picture of Arcadia's style section (`docs/briefs/arcadia-picture.md`), which quote "Age of Empires-esque", a named game; the Arcadia prompt itself says only "a classic isometric strategy game". The illustration spec (`docs/spec/illustration.md`) repeats the phrase.
+- the design brief's art-direction table and the picture of Arcadia's style section (`docs/briefs/arcadia-picture.md`), which quote "Age of Empires-esque", a named game; the Arcadia prompt itself says only "a classic isometric strategy game". The illustration spec (`docs/specs/illustration.md`) repeats the phrase.
 
 ## Decision
 

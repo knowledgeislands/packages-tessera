@@ -1,10 +1,10 @@
 # Hex terrain research and design rationale
 
-This note keeps the external references and local reasoning behind the [proposed hex terrain composition specification](../spec/hex-terrain-composition.md). It records what we can borrow, what we are adapting and what the Arcadia experiments actually demonstrate. Sources were consulted on 19 October 2026. None defines a universal artistic tile size or the complete proposed Knowledge Islands asset format.
+This note keeps the external references and local reasoning behind the [proposed hex terrain composition specification](../specs/hex-terrain-composition.md). It records what we can borrow, what we are adapting and what the Arcadia experiments actually demonstrate. Sources were consulted on 19 October 2026. None defines a universal artistic tile size or the complete proposed Knowledge Islands asset format.
 
 ## Local completeness
 
-The [mathematical specification](../spec/hex-terrain-mathematics.md) records the formulas and algorithms required to use this proposal without revisiting these sources. It includes our coordinate convention, exact corner identities, endpoint reversal, picking and rounding, rotation, height normalisation, exposed-face case analysis and compound operations. The sources below provide attribution and context. General corner caps, foundations and other unresolved policies are labelled Open rather than hidden behind a reference link.
+The [mathematical specification](../specs/hex-terrain-mathematics.md) records the formulas and algorithms required to use this proposal without revisiting these sources. It includes our coordinate convention, exact corner identities, endpoint reversal, picking and rounding, rotation, height normalisation, exposed-face case analysis and compound operations. The sources below provide attribution and context. General corner caps, foundations and other unresolved policies are labelled Open rather than hidden behind a reference link.
 
 ## Primary references
 
@@ -30,7 +30,7 @@ Its cell-elevation approach is not our proposed six independently described corn
 
 The owner accepted hex geometry after the [matched shape study](../../+/art/2026-10-19-ancient-shape-study/NOTES.md), then described per-corner heights, a zero-relative lowest corner, a separate whole-tile rise, edge-based connections and waterfalls. The owner also requested small construction cells and arbitrary compounds, specifically an irregular footprint for the Great Tree, and confirmed the original Arcadia painting as the extraction source.
 
-These requirements extend a current contract that exposes `single`, `pair`, `flower` and connector-only `edge` footprints and uses a fixed plinth. The [composition specification](../spec/hex-terrain-composition.md) documents the extension as Proposed. It does not mutate the contract, manifest, canonical Capital meaning or renderer.
+These requirements extend a current contract that exposes `single`, `pair`, `flower` and connector-only `edge` footprints and uses a fixed plinth. The [composition specification](../specs/hex-terrain-composition.md) documents the extension as Proposed. It does not mutate the contract, manifest, canonical Capital meaning or renderer.
 
 ## Evidence from the local studies
 
@@ -54,4 +54,4 @@ Treat the source painting as valuable visual evidence and raw material. A unifor
 
 Failure to retain material quality on sloping surfaces would favour more precomposed terrain variants. Unmanageable compound boundaries would favour a restricted first library of connected shapes, while retaining arbitrary footprints in the long-term model. Poor interaction at the proposed overview size would require simplification or a larger selection view, not automatically a larger logical cell.
 
-Review these trade-offs with the [pilot cases](../spec/hex-terrain-composition.md#pilot-and-acceptance) before implementing a schema migration. Keep unsettled numerical choices in [open.md](../open.md).
+Review these trade-offs with the [pilot cases](../specs/hex-terrain-composition.md#pilot-and-acceptance) before implementing a schema migration. Keep unsettled numerical choices in [open.md](../open.md).

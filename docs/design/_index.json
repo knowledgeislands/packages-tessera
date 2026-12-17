@@ -25,7 +25,7 @@
         },
         {
           "id": "spec-accessibility",
-          "file": "../spec/accessibility.md",
+          "file": "../specs/accessibility.md",
           "title": "Accessibility",
           "kind": "document",
           "standing": "current",
@@ -37,7 +37,7 @@
         },
         {
           "id": "spec-colour",
-          "file": "../spec/colour.md",
+          "file": "../specs/colour.md",
           "title": "Colour",
           "kind": "document",
           "standing": "current",
@@ -49,7 +49,7 @@
         },
         {
           "id": "spec-components",
-          "file": "../spec/components.md",
+          "file": "../specs/components.md",
           "title": "Components",
           "kind": "document",
           "standing": "current",
@@ -61,7 +61,7 @@
         },
         {
           "id": "spec-glossary",
-          "file": "../spec/glossary.md",
+          "file": "../specs/glossary.md",
           "title": "Glossary",
           "kind": "document",
           "standing": "current",
@@ -73,7 +73,7 @@
         },
         {
           "id": "spec-governance",
-          "file": "../spec/governance.md",
+          "file": "../specs/governance.md",
           "title": "Governance and versioning",
           "kind": "document",
           "standing": "current",
@@ -85,7 +85,7 @@
         },
         {
           "id": "spec-hex-terrain-composition",
-          "file": "../spec/hex-terrain-composition.md",
+          "file": "../specs/hex-terrain-composition.md",
           "title": "Hex terrain composition",
           "kind": "document",
           "standing": "current",
@@ -97,7 +97,7 @@
         },
         {
           "id": "spec-hex-terrain-mathematics",
-          "file": "../spec/hex-terrain-mathematics.md",
+          "file": "../specs/hex-terrain-mathematics.md",
           "title": "Hex terrain mathematics",
           "kind": "document",
           "standing": "current",
@@ -109,7 +109,7 @@
         },
         {
           "id": "spec-iconography",
-          "file": "../spec/iconography.md",
+          "file": "../specs/iconography.md",
           "title": "Iconography",
           "kind": "document",
           "standing": "current",
@@ -121,7 +121,7 @@
         },
         {
           "id": "spec-illustration",
-          "file": "../spec/illustration.md",
+          "file": "../specs/illustration.md",
           "title": "Illustration and art direction",
           "kind": "document",
           "standing": "current",
@@ -133,7 +133,7 @@
         },
         {
           "id": "spec-layout",
-          "file": "../spec/layout.md",
+          "file": "../specs/layout.md",
           "title": "Space, shape and layout",
           "kind": "document",
           "standing": "current",
@@ -145,7 +145,7 @@
         },
         {
           "id": "spec-maps",
-          "file": "../spec/maps.md",
+          "file": "../specs/maps.md",
           "title": "Maps",
           "kind": "document",
           "standing": "current",
@@ -157,7 +157,7 @@
         },
         {
           "id": "spec-meaning",
-          "file": "../spec/meaning.md",
+          "file": "../specs/meaning.md",
           "title": "Meaning",
           "kind": "document",
           "standing": "current",
@@ -169,7 +169,7 @@
         },
         {
           "id": "spec-motion",
-          "file": "../spec/motion.md",
+          "file": "../specs/motion.md",
           "title": "Motion",
           "kind": "document",
           "standing": "current",
@@ -181,7 +181,7 @@
         },
         {
           "id": "spec-tiles-and-buildings",
-          "file": "../spec/tiles-and-buildings.md",
+          "file": "../specs/tiles-and-buildings.md",
           "title": "Tiles and buildings",
           "kind": "document",
           "standing": "current",
@@ -193,7 +193,7 @@
         },
         {
           "id": "spec-typography",
-          "file": "../spec/typography.md",
+          "file": "../specs/typography.md",
           "title": "Typography",
           "kind": "document",
           "standing": "current",
@@ -205,7 +205,7 @@
         },
         {
           "id": "spec-voice",
-          "file": "../spec/voice.md",
+          "file": "../specs/voice.md",
           "title": "Voice and copy",
           "kind": "document",
           "standing": "current",
@@ -217,7 +217,7 @@
         },
         {
           "id": "spec-world",
-          "file": "../spec/world.md",
+          "file": "../specs/world.md",
           "title": "The world",
           "kind": "document",
           "standing": "current",

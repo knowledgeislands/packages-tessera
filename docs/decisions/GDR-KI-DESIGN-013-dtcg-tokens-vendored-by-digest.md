@@ -28,5 +28,5 @@ Both surfaces must render from the same values. The local app fetches nothing at
 
 ## References
 
-- docs/spec/governance.md.
+- docs/specs/governance.md.
 - `packages/tessera-tokens`.

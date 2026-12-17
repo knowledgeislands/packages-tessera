@@ -27,8 +27,8 @@ STEP 1: READ FIRST. Read these files in full before generating anything:
 - docs/briefs/ancient-prompt-pack.md (per-tile prompts; this batch refines them)
 - docs/briefs/arcadia-handoff.md (why the original painting was kept)
 - docs/briefs/building-standards.md (geometry, light, families)
-- docs/spec/illustration.md (art direction and the never-draw list)
-- docs/spec/tiles-and-buildings.md (the tile contract, footprints and the Capital)
+- docs/specs/illustration.md (art direction and the never-draw list)
+- docs/specs/tiles-and-buildings.md (the tile contract, footprints and the Capital)
 - packages/tessera-tiles/src/contract.ts (tileGeometry and the tile ids)
 Then look at these images:
 - docs/briefs/references/arcadia.png: THE style reference. Kit kept this original painting (variation 1) unchanged. Match its atmosphere first and fix details second: calm painted dusk, low warm sun from the upper left, deep navy sea, forest and moss greens, pale warm limestone and sandstone, muted parchment and slate roofs, restrained brass, hundreds of small warm window lights, soft haze, matte painted surfaces with subtle brush texture, no bloom. Attach it to every image generation as the reference.

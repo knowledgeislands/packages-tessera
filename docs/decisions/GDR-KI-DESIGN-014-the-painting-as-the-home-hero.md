@@ -28,5 +28,5 @@ The site needs one image that makes the world legible at first sight. The painte
 
 ## References
 
-- docs/spec/illustration.md.
+- docs/specs/illustration.md.
 - Arcadia handoff and `docs/briefs/references/arcadia.png`.

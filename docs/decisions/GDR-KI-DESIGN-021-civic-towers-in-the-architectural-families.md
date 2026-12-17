@@ -23,7 +23,7 @@ The architectural families give each archetype its materials and silhouette. The
 
 ## Consequences
 
-- docs/spec/tiles-and-buildings.md and the building standards record the conditions.
+- docs/specs/tiles-and-buildings.md and the building standards record the conditions.
 - The non-combative principle reads: no citadels, keeps, battlements or fortified towers, and no walls around the Capital.
 
 ## References

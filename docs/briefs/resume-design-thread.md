@@ -2,13 +2,13 @@
 
 This page holds everything needed to pick the design work up again after a break. Kit or any agent can use it. The state is as of **19 October 2026, 09:30**.
 
-Start here, then read [`design.md`](../../design.md), the short entry point, and only the file in [`docs/spec/`](../spec/_index.md) for the area you need.
+Start here, then read [`design.md`](../../design.md), the short entry point, and only the file in [`docs/specs/`](../specs/_index.md) for the area you need.
 
 ## Where things are
 
 | What | Where |
 | --- | --- |
-| Design system spec | `design.md` (the entry point, about 2,500 words) and `docs/spec/` (one file per area; `MIGRATION.md` maps the old sections) |
+| Design system spec | `design.md` (the entry point, about 2,500 words) and `docs/specs/` (one file per area; `MIGRATION.md` maps the old sections) |
 | Machine-readable data | `packages/tessera-tokens/tokens.json`, `packages/tessera-symbols/src/symbols.ts`, `packages/tessera-icons/svg/` (73), `packages/tessera-tiles/sets/modern/manifest.json` |
 | Briefs for art and ChatGPT | `docs/briefs/` (README, picture of Arcadia, tile sets, prompt pack, Ancient batch 1, prompt library, glyph briefs, building and animation standards, explainer style) |
 | Chosen Arcadia painting | `docs/briefs/references/arcadia.png` (variation 1). Handoff and the fixes still to make: `docs/briefs/arcadia-handoff.md` |
@@ -46,7 +46,7 @@ All are private to Kit's account and show in his artifacts list.
 - **Status labels: Official · Agreed · Proposed · Open** (Kit: "rename Cannon to official"). Canon became Official and Decided became Agreed, in the data (`official`, `agreed`) as well as the labels. Recorded in GDR-KI-DESIGN-002.
 - "The painting is the legend; the chart is the map." The painting leads: it is the home hero (live since site commit 07f4c02, Kit's call on 18 October) and the `/arcadia/` hero. The engraved Modern chart follows it: the Arcadia section on the home page, the chart on `/arcadia/`, diagrams and the local app. A chart/painting switch comes later, once the Ancient tiles exist.
 - ki-design is public under the MIT licence and conforms to the KI repository standard. The audit's only remaining failure is DESIGN-2.
-- DESIGN.md is restructured as: data files, a short DESIGN.md (about 2,500 words), `docs/spec/*`, and one decision record per decision (done on 18 October; see `docs/spec/MIGRATION.md`). The boards are next to be generated from those.
+- DESIGN.md is restructured as: data files, a short DESIGN.md (about 2,500 words), `docs/specs/*`, and one decision record per decision (done on 18 October; see `docs/specs/MIGRATION.md`). The boards are next to be generated from those.
 - **Kit's answers of 19 October, 08:00: every recommendation in `open.md` accepted**, recorded as GDR-KI-DESIGN-018 to 036 and enacted in the data:
   - **The Causeway** replaces the Bridge as the translation symbol (`causeway` id and glyph; `bridge` resolves as an alias). "Bridge" names only the Act command and is never drawn (018).
   - **The Mill** draws operational systems, official (019).
@@ -83,7 +83,7 @@ Also mark ART-001 (the picture of Arcadia) done, since variation 1 has been chos
 
 ## Next steps, in order
 
-Done since 18 October: the painting second round (Kit kept the original), the Capital and Official/Agreed decisions, the Capital glyph and Modern Capital tile, the DESIGN.md restructure (entry point, `docs/spec/`, GDR-KI-DESIGN-003 to 017, `open.md`), boards generated from data (`bun run self:boards`, drift-checked in `bun run test`), the Observatory design boards and the apply-first hand-off to the Observatory thread (`-/observatory-handoff/INSTRUCTION.md`), and the site polish pass.
+Done since 18 October: the painting second round (Kit kept the original), the Capital and Official/Agreed decisions, the Capital glyph and Modern Capital tile, the DESIGN.md restructure (entry point, `docs/specs/`, GDR-KI-DESIGN-003 to 017, `open.md`), boards generated from data (`bun run self:boards`, drift-checked in `bun run test`), the Observatory design boards and the apply-first hand-off to the Observatory thread (`-/observatory-handoff/INSTRUCTION.md`), and the site polish pass.
 
 Done on 19 October: Kit's answers enacted as GDR-KI-DESIGN-018 to 036, with the symbols, glyph, tokens and manifest changes and regenerated boards. The Modern set now draws the Causeway as `structure/causeway`, with `bridge` as its alias. The tile contract gained its optional fields (`flat`, `family`, `palette` and the `edge` footprint; tiles 0.2.0), the Modern manifest declares its palette and hero families, the prompt pack follows the current decisions, and the board generator keeps the Observatory row clear of the Ds boards.
 

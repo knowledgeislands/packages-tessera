@@ -4,7 +4,7 @@ What stands here, the decisions behind it and what was considered. The sidecar b
 
 ## The design system
 
-[design.md](../../design.md) (`design`) is the short entry point: essence, principles, hard rules and status words. The [spec](../spec/_index.md) holds one file for each area, each listed under its own id with the prefix `spec-`: `spec-world`, `spec-meaning`, `spec-glossary`, `spec-voice`, `spec-colour`, `spec-typography`, `spec-layout`, `spec-iconography`, `spec-illustration`, `spec-tiles-and-buildings`, `spec-hex-terrain-composition`, `spec-hex-terrain-mathematics`, `spec-motion`, `spec-components`, `spec-maps`, `spec-accessibility` and `spec-governance`. All are drafts. The [design brief](../briefs/design-brief.md) (`design-brief`) and the [concept atlas](../briefs/concept-atlas.md) (`concept-atlas`) say why it looks as it does.
+[design.md](../../design.md) (`design`) is the short entry point: essence, principles, hard rules and status words. The [spec](../specs/_index.md) holds one file for each area, each listed under its own id with the prefix `spec-`: `spec-world`, `spec-meaning`, `spec-glossary`, `spec-voice`, `spec-colour`, `spec-typography`, `spec-layout`, `spec-iconography`, `spec-illustration`, `spec-tiles-and-buildings`, `spec-hex-terrain-composition`, `spec-hex-terrain-mathematics`, `spec-motion`, `spec-components`, `spec-maps`, `spec-accessibility` and `spec-governance`. All are drafts. The [design brief](../briefs/design-brief.md) (`design-brief`) and the [concept atlas](../briefs/concept-atlas.md) (`concept-atlas`) say why it looks as it does.
 
 ## Boards
 

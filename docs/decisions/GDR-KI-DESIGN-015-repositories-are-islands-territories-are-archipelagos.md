@@ -27,5 +27,5 @@ In `ki-principal`, SDR-KI-PRINCIPAL-005 (11 October 2026) described an archipela
 
 ## References
 
-- docs/spec/world.md.
+- docs/specs/world.md.
 - SDR-KI-PRINCIPAL-005, _Territories, Archipelagos, and the Constitutional Layer_, in `ki-principal`.

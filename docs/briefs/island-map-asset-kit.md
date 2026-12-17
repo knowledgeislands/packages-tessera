@@ -2,7 +2,7 @@
 
 What the image generator paints for the Island Map, and what the framework does with it. **Proposed**, 20 October 2026. The division of labour is Kit's: ChatGPT does the rendering, and Claude builds the framework. Each painted asset is one of a few fixed kinds. The framework handles the rest: geometry, joins, relief light, cliffs, placement and scale. The Territory Map is not affected.
 
-The working framework is the [dressed terrain pilot](../../+/art/2026-10-20-painted-terrain-pilot-dressed/NOTES.md). The geometry it follows is in [hex terrain composition](../spec/hex-terrain-composition.md), and the surface style in [the Ancient brief](tile-set-ancient.md).
+The working framework is the [dressed terrain pilot](../../+/art/2026-10-20-painted-terrain-pilot-dressed/NOTES.md). The geometry it follows is in [hex terrain composition](../specs/hex-terrain-composition.md), and the surface style in [the Ancient brief](tile-set-ancient.md).
 
 ## The split
 

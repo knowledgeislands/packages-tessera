@@ -29,5 +29,5 @@ The public site has two kinds of reading: a story read once, in order, and a ref
 
 ## References
 
-- docs/spec/layout.md.
+- docs/specs/layout.md.
 - Design brief, "Public site".
