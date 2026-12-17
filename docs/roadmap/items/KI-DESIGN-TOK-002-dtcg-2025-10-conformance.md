@@ -1,7 +1,7 @@
 ---
 ki-id: KI-DESIGN-TOK-002
 ki-area: TOK
-title: Bring tokens.json to the DTCG 2025.10 value forms
+title: DTCG 2025.10 conformance
 ki-project: design-system
 ki-component: tokens
 ki-kind: deliver
@@ -14,10 +14,10 @@ ki-blocks: []
 ki-blocked-by: []
 ki-baseline-ref: null
 ki-created-at: 2026-12-13T12:30:00Z
-ki-updated-at: 2026-12-13T12:30:00Z
+ki-updated-at: 2026-12-17T04:40:00Z
 ---
 
-# KI-DESIGN-TOK-002: Bring tokens.json to the DTCG 2025.10 value forms
+# KI-DESIGN-TOK-002: DTCG 2025.10 conformance
 
 ## Goal
 
@@ -37,9 +37,15 @@ Canon's benchmark read `tokens.json` against the stable 2025.10 edition, on `mai
 - 12 tokens have no `$description` (`space.*`, `radius.*`); the edition does not require one.
 - The kit's own `catalogue.json` lists 73 tokens against the file's 92: it folds the light and dark roles into names with no appearance (`color.role.accent`, where the file holds `color.role.light.accent` and `color.role.dark.accent`).
 
-The generators (CSS variables, Tailwind v4 theme, the WCAG contrast checks) read the string forms today, and Stoa and Atrium do not take values from this file. Whether the file moves to the edition's object forms, or keeps the string forms and says so, is a choice for the owner; this record carries it as its first step.
+The generators (CSS variables, Tailwind v4 theme, the WCAG contrast checks) read the string forms today, and Stoa and Atrium do not take values from this file.
 
 ## Boundary
 
 - **In:** the choice between the edition's object forms and the current string forms; the value forms in `tokens.json`; the descriptions for the 12 tokens; the generators and contrast tests that read the file; the catalogue's token list, so it states the same tokens as the file; a conformance script kept with the package.
 - **Out:** changing any token's name, meaning or resulting value (a colour stays the same colour); the consumers' adoption of the file (Stoa and Atrium); any change to Canon. This record is captured only: no token is changed until it is adopted.
+
+## Discussion
+
+### Open questions
+
+- Whether the file moves to the edition's object forms, or keeps the string forms and says so, is a choice for the owner; this record carries it as its first step.

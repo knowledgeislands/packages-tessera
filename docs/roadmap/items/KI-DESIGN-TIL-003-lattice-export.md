@@ -1,21 +1,23 @@
 ---
 ki-id: KI-DESIGN-TIL-003
 ki-area: TIL
-title: Export the tile lattice from tessera-tiles
+title: Tile lattice export
+ki-project: design-system
 ki-kind: deliver
 ki-purpose: capability
 ki-component: tiles
 ki-size: s
 ki-assignee: owner
-ki-status: done
+ki-status: awaiting-review
+ki-horizon: now
 ki-blocks: []
 ki-blocked-by: []
-ki-baseline-ref: null
+ki-baseline-ref: e04e91d8246dfa190363418f9dc0df7b402992d4
 ki-created-at: 2026-12-06T14:30:00Z
-ki-updated-at: 2026-12-06T14:30:00Z
+ki-updated-at: 2026-12-17T04:40:00Z
 ---
 
-# Export the tile lattice from tessera-tiles
+# KI-DESIGN-TIL-003: Tile lattice export
 
 ## Goal
 
@@ -29,47 +31,38 @@ Tessera is about how things work together, not about artwork: the lattice is str
 
 Structure only: no artwork, no tile drawings, no rendering. The release is a separate decision.
 
-## Current state
+## Review
 
-Done in Unreleased. `lattice` and its helpers are exported from `tessera-tiles`; `tessera-hexmap` reads them; `tiles.lattice` in `catalogue.json` is generated from the export.
+### Delivered
 
-## Steps
+The approved boundary, structure only, delivered in commit `e3e40506c6b8d816057e0f1a9d0d236d8203135b` on baseline `e04e91d8246dfa190363418f9dc0df7b402992d4`. `lattice` and its helpers are exported from `tessera-tiles`; `tessera-hexmap` reads them; `tiles.lattice` in `catalogue.json` is generated from the export. No artwork, tile drawing or rendering was added. The work has shipped in every tagged release from `v0.4.0`.
 
-- [x] Add `lattice`, the neighbour rules and the cell helpers to `tessera-tiles`, with tests.
-- [x] Make `tessera-hexmap` take `iso`, its directions and its isometric positions from the export, with a golden test that its output is unchanged.
-- [x] Generate `tiles.lattice` from the export and regenerate `catalogue.json`.
-- [x] Update the package README and the changelog.
+### Change Summary
 
-## Files touched
+- `packages/tessera-tiles/src/lattice.ts` and `lattice.test.ts`: `lattice`, the neighbour rules and the cell helpers, exported from `src/index.ts`.
+- `packages/tessera-hexmap/src/geometry.ts` and `coords.ts`: `iso`, its directions and its isometric positions taken from the export, pinned by `iso-parity.test.ts` against `iso-parity.golden.json`.
+- `scripts/catalogue.ts` and `packages/tessera-tiles/catalogue.json`: `tiles.lattice` generated from the export.
+- `packages/tessera-tiles/README.md` and `CHANGELOG.md` updated.
+- Decision Records, Specifications and Guides: none changed; the specification points to `tileGeometry`, which is unchanged.
 
-`packages/tessera-tiles/`, `packages/tessera-hexmap/`, `scripts/catalogue.ts`, `CHANGELOG.md`
+### Verification
 
-## Verify
+On 17 December 2026, at `main`: `bun run test` (including the lattice tests, the hex map's golden parity test and `bun scripts/catalogue.ts --check`), `bun run self:typecheck` and `bun run self:lint` pass.
 
-`bun run test`, `bun run self:typecheck`, `bun run self:lint` and `bun scripts/catalogue.ts --check` pass, and the hex map's golden output is byte-identical.
-
-## Dependencies / blocks
-
-Depends on nothing. A consumer receives it with the next tagged release.
-
-## Documentation impact
-
-### Decision Records
+### Outstanding concerns
 
 None.
 
-### Specifications
+### Post-change review
 
-None: the specification points to `tileGeometry`, which is unchanged.
+The goal is met: the hex map and the catalogue read the lattice from the one export, and the golden test shows the hex map's output unchanged. The scope stayed structural. Regression risk is low and guarded by the golden test. The record was set to `done` in the delivery commit without a recorded acceptance; it now waits for that acceptance.
 
-### Guides
+### Mini recap
 
-None.
+The lattice export is delivered, released and verified, with no concerns. No learning route is proposed.
 
-### Roadmap
+## Discussion
 
-None.
+### Dependencies
 
-## Done
-
-Delivered in Unreleased.
+Depends on nothing. A consumer receives it with the tagged release it vendors.

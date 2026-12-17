@@ -1,7 +1,7 @@
 ---
 ki-id: KI-DESIGN-BENCH-001
 ki-area: BENCH
-title: Check Tessera against the WCAG 2.2 additions
+title: WCAG 2.2 named checks
 ki-project: design-system
 ki-component: tokens
 ki-kind: audit
@@ -14,10 +14,10 @@ ki-blocks: []
 ki-blocked-by: []
 ki-baseline-ref: null
 ki-created-at: 2026-12-13T12:30:00Z
-ki-updated-at: 2026-12-13T12:30:00Z
+ki-updated-at: 2026-12-17T04:40:00Z
 ---
 
-# KI-DESIGN-BENCH-001: Check Tessera against the WCAG 2.2 additions
+# KI-DESIGN-BENCH-001: WCAG 2.2 named checks
 
 ## Goal
 
@@ -50,3 +50,9 @@ Which criterion applies to which Tessera units:
 
 - **In:** the focus and target tokens and their use, the hexmap element, the recorded results, a roadmap record for each failure, and the measured focus contrast values for Canon.
 - **Out:** fixing a failure (its own record); how Atrium and Stoa draw the ring, which are their records; any change to Canon.
+
+## Discussion
+
+### Open questions
+
+- Whether the hexmap element pans or drags: the engine's source showed none, so dragging movements, 2.5.7, is expected to be recorded as not applicable once that is confirmed.
