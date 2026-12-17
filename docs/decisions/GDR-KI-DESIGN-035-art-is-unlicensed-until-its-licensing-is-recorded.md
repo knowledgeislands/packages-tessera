@@ -22,9 +22,9 @@ Who owns AI-generated art, and under which generator terms, is not yet known; th
 
 ## Consequences
 
-- Manifests of generated sets carry `"licence": "UNLICENSED"`. Since [GDR-KI-DESIGN-039](GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md) the value means no rights are granted to others.
+- Manifests of generated sets carry `"licence": "UNLICENSED"`.
 - Where the further reference images are stays in open.md.
-- **The interim rule ended on 26 November 2026**, when ART-002 was recorded as GDR-KI-DESIGN-039: the art is Kris Brown's, all rights reserved. The style rules above stand.
+- **The interim rule ended on 26 November 2026**, when KI-DESIGN-ART-002 was recorded as a later decision: the art is Kris Brown's, all rights reserved. The style rules above stand.
 
 ## References
 

@@ -27,15 +27,15 @@ Neither page settles whether copyright subsists in a given image; that is a ques
 
 **The style references.** The art direction is Kris's own. No generation prompt under `+/art/` or in the prompt briefs names a living artist, a studio or a game, and the briefs already keep those names out of prompts (GDR-KI-DESIGN-035). Two briefs carry named style references in their prose:
 
-- the [design brief](../briefs/design-brief.md)'s mood line, "Ghibli-like environmental harmony", which names Studio Ghibli;
-- the [design brief](../briefs/design-brief.md)'s art-direction table and the [picture of Arcadia](../briefs/arcadia-picture.md)'s style section, which quote "Age of Empires-esque", a named game; the Arcadia prompt itself says only "a classic isometric strategy game". The [illustration spec](../spec/illustration.md) repeats the phrase.
+- the design brief's mood line (`docs/briefs/design-brief.md`), "Ghibli-like environmental harmony", which names Studio Ghibli;
+- the design brief's art-direction table and the picture of Arcadia's style section (`docs/briefs/arcadia-picture.md`), which quote "Age of Empires-esque", a named game; the Arcadia prompt itself says only "a classic isometric strategy game". The illustration spec (`docs/spec/illustration.md`) repeats the phrase.
 
 ## Decision
 
 **The reference images and AI-generated art in Tessera are owned by Kris Brown, as part of Knowledge Islands, and are not under the repository's MIT licence.**
 
 - **What it covers:** the reference images in `docs/briefs/references/`, the generated candidates, studies and derivatives under `+/art/`, and art generated from the briefs from now on.
-- **The licence:** the [MIT License](../../LICENSE) covers the code and documentation only. The art is all rights reserved: reuse is by Kris Brown's permission. This default is this record's reading of his decision, not wording he chose, and it holds until he says otherwise; he may change it at any time, and this record is then updated in place.
+- **The licence:** the MIT License (`LICENSE`) covers the code and documentation only. The art is all rights reserved: reuse is by Kris Brown's permission. This default is this record's reading of his decision, not wording he chose, and it holds until he says otherwise; he may change it at any time, and this record is then updated in place.
 - **The generator terms** are as read above: OpenAI assigns its interest, if any, in the output to the user.
 - **The style:** the direction is Kris's own. Prompts go on naming no artist, studio or game.
 - **The named references stay as written** (Kris, 26 November 2026). "Ghibli-like" and "Age of Empires-esque" describe a lineage, the long tradition of isometric and painterly games and films, Ultima among many others, which every style borrows from, as rock borrows from the blues without copying its riffs. They name where the style comes from, not a work to copy, and the direction is Kris's own. The briefs are not changed.
