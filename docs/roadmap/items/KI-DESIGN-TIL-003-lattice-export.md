@@ -8,13 +8,12 @@ ki-purpose: capability
 ki-component: tiles
 ki-size: s
 ki-assignee: owner
-ki-status: awaiting-review
-ki-horizon: now
+ki-status: done
 ki-blocks: []
 ki-blocked-by: []
 ki-baseline-ref: e04e91d8246dfa190363418f9dc0df7b402992d4
 ki-created-at: 2026-12-06T14:30:00Z
-ki-updated-at: 2026-12-17T04:40:00Z
+ki-updated-at: 2026-12-19T00:00:00Z
 ---
 
 # KI-DESIGN-TIL-003: Tile lattice export
@@ -60,6 +59,10 @@ The goal is met: the hex map and the catalogue read the lattice from the one exp
 ### Mini recap
 
 The lattice export is delivered, released and verified, with no concerns. No learning route is proposed.
+
+## Done
+
+Accepted by Kris on 19 December 2026, against the Review packet above. The lattice export has shipped in every tagged release from `v0.4.0`; no release follows from this acceptance.
 
 ## Discussion
 
