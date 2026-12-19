@@ -13,7 +13,7 @@ ki-horizon: now
 ki-status: in-progress
 ki-blocks: []
 ki-blocked-by: []
-ki-baseline-ref: null
+ki-baseline-ref: 4d3a563b251e66ef0f93c08392c303e017ad0ce9
 ki-created-at: 2026-12-19T09:00:00Z
 ki-updated-at: 2026-12-19T09:00:00Z
 ---
