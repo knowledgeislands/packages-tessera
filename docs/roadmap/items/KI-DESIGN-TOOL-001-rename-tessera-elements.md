@@ -9,13 +9,12 @@ ki-purpose: governance
 ki-priority: low
 ki-size: m
 ki-assignee: work/ki.tools
-ki-horizon: now
-ki-status: in-progress
+ki-status: done
 ki-blocks: []
 ki-blocked-by: []
 ki-baseline-ref: 4d3a563b251e66ef0f93c08392c303e017ad0ce9
 ki-created-at: 2026-12-19T09:00:00Z
-ki-updated-at: 2026-12-19T09:00:00Z
+ki-updated-at: 2026-12-19T12:00:00Z
 ---
 
 # KI-DESIGN-TOOL-001: Rename tessera-elements
@@ -46,6 +45,36 @@ Move the folder with `git mv` to `packages/tessera-elements/`, set `name` to `te
 ### Repositories
 
 packages-tessera.
+
+## Review
+
+### Delivered
+
+The boundary in Pull held: the web component package `packages/tessera/` is now `packages/tessera-elements/`, named `tessera-elements`, in one release (Tessera 0.12.0, tag `v0.12.0` on `main`). Baseline `4d3a563b251e66ef0f93c08392c303e017ad0ce9`; the rename is commit `4e49e2c` and the release commit `52f99ca`. Out of scope and untouched: each consumer's re-vendor, the element tags, classes and behaviour, the other six packages' names, and any registry publication.
+
+### Change Summary
+
+The folder moved with `git mv`; the name, workspace references, imports, exports, `customElements` paths, tests, scripts, README, `AGENTS.md` sync paragraph and demo-board paths follow the new name. `CHANGELOG.md` 0.12.0 marks the change **Breaking** with a migration line. No alias is kept, as approved.
+
+### Verification
+
+Release 0.12.0 evidence: the tests passed, and the `ki repo audit` of the repository is clean of PKG-7 and adds no warning.
+
+### Outstanding concerns
+
+None. Consumers (Eugene, Moss, Poise, Loreward, and mystory, parked with True North) re-vendor with their owners and track it themselves, not through this record.
+
+### Post-change review
+
+Goal, scope and acceptance met: PKG-7 no longer warns, the changelog tells a consumer how to re-vendor, and the release is tagged on `main`. No regression risk beyond the declared break.
+
+### Mini recap
+
+Rename delivered and released as 0.12.0, verified by passing tests and a PKG-7-clean audit, with no concerns. No learning to promote.
+
+## Done
+
+Accepted 2026-12-19 by Kris Brown on the review packet above.
 
 ## Discussion
 
