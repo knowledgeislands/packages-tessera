@@ -2,6 +2,16 @@
 
 Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`. Every package is released at the same version and tagged `v<version>`; a consumer re-vendors each package it uses. A breaking change is marked **Breaking**, with what a consumer must change.
 
+## 0.12.0
+
+The web component package `tessera` is renamed `tessera-elements` (19 December 2026), so that a web component package is named for its elements (ELEMENTS-NAME). The element tags, classes and behaviour are unchanged: `<tessera-glyph>` and `<tessera-hexmap>` still register and render as before.
+
+### Breaking
+
+- **Breaking** for every consumer of `tessera`: the package is `tessera-elements`, its folder is `packages/tessera-elements/` and its lock is `tessera-elements-lock.json`; the import `tessera` is now `tessera-elements`, and `tessera/custom-elements.json` is `tessera-elements/custom-elements.json`. Migration: delete `tessera-lock.json` and `packages/tessera/`, vendor `packages/tessera-elements/` from the `v0.12.0` tag as its README describes (which writes `tessera-elements-lock.json`), rename your `self:tessera:<verb>` scripts to `self:tessera-elements:<verb>`, and change `from 'tessera'`, `import 'tessera'` and `tessera/custom-elements.json` to `tessera-elements`. No alias is kept.
+- The other six packages are not renamed; re-vendor each at 0.12.0 to stay level, as every release numbers every package alike. The catalogue `siblings` lists name `tessera-elements`, and the layer reference `tessera:<id>` is `tessera-elements:<id>`.
+- Docs: the demo boards for the elements are written under `docs/design/design-system/demos/tessera-elements/`.
+
 ## 0.11.0
 
 Static demo boards for the design review, and render entries levelled as organisms. Nothing breaks: no export, attribute, token or existing catalogue field is renamed or removed.

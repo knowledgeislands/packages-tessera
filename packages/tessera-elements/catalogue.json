@@ -4,7 +4,7 @@
   "catalogue": 1,
   "package": {
     "name": "tessera-elements",
-    "version": "0.11.0",
+    "version": "0.12.0",
     "repository": "knowledgeislands/packages-tessera",
     "charter": "Knowledge Islands web components shared by the site and the apps: <tessera-glyph> and <tessera-hexmap>.",
     "siblings": [
