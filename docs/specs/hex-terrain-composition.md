@@ -8,6 +8,8 @@ ki-updated: 2026-10-19
 
 **Proposed.** Compose terrain from small pointy-top hexagonal cells, with six relative corner heights and a separate whole-cell elevation. Larger objects occupy connected groups of cells, while their artwork can remain continuous across internal boundaries. Neighbours join through explicit edge profiles and feature crossings; differences can reveal cliffs or waterfalls. This is the local design proposal and review specification, not an implemented extension of the tile contract.
 
+**Agreed for the first pilot (Kris, 19 December 2026; [GDR-KI-DESIGN-040](../decisions/GDR-KI-DESIGN-040-the-hex-terrain-pilot-choices.md)).** One grid, where the cell is the semantic hex and a Capital is seven cells; a height unit of a quarter of the corner radius; straight-edge, centre-mean triangulation with level pads under buildings; per-cell corners and nothing more for connections; the proposed display ranges to be tested for the minimum size; and Pilot 0 as the first test. The footprint union's fields and versioning wait until the pilot passes, with the manifest and renderer kept as they are. Everything else here stays Proposed.
+
 ## Scope: the Island Map
 
 This proposal is about the **Island Map**: one island's ground, drawn isometric, where a hex is a cell of ground. The **Territory Map**, where islands are small hex clusters laid out top-down across a sea region, is unchanged by it. The two scales share the hex grid's mathematics but not what a hex means; [maps.md](maps.md#two-scales-the-territory-map-and-the-island-map) defines both. Where this proposal says "one grid", it means within the Island Map: no finer grid beneath its cells.
@@ -60,7 +62,7 @@ For each cell, record an elevation `b` and six non-negative local heights `h0…
 
 Normalise an existing set of absolute heights by taking `b = min(H0…H5)` and `hi = Hi − b`. Raising a whole cell by one unit increments `b` while preserving all six local heights. Changing a local corner reshapes the surface; renormalise if the last zero disappears. Several corners, or all six, may be zero.
 
-Map elevation may be negative relative to the chosen world datum. Local heights remain non-negative. The physical distance of a height unit and its projected pixel rise are separate choices: zoom changes the pixel rise, not the stored elevation. The initial recommendation is integer terrain-height units; the unit size and any finer increments remain Open.
+Map elevation may be negative relative to the chosen world datum. Local heights remain non-negative. The physical distance of a height unit and its projected pixel rise are separate choices: zoom changes the pixel rise, not the stored elevation. The initial recommendation is integer terrain-height units; the unit size is a quarter of the corner radius (Agreed, 19 December 2026) and any finer increments remain Open.
 
 **Worked join:** A has elevation 0 and local heights `[0, 0, 1, 2, 0, 0]`. Across A's `e2`, its local endpoints are `c2` at absolute height 1 and `c3` at height 2. (In the mathematics' canonical P → Q order, which sorts the corner keys, `c3` comes first; the comparison is the same either way.) B is at axial offset `(0, +1)`, has elevation 1 and local heights `[0, 1, 1, 1, 1, 1]`. Its opposite edge is `e5`: B's `c0` meets A's `c2` at `1 + 0 = 1`, and B's `c5` meets A's `c3` at `1 + 1 = 2`. Both cells satisfy the zero-corner rule and the join is continuous.
 
@@ -134,7 +136,7 @@ The Capital's canonical flower remains a separate constraint. **Hexes do not nes
 
 Keep four quantities distinct: logical cell size in the world, sampling width in a source painting, authored asset resolution and displayed screen size. The existing raster sizes are defined by `tileGeometry` and the tile specification; this proposal does not replace them.
 
-There is no chosen physical cell size yet. The recommended starting point is one ground cell as the smallest logical unit, with buildings free to occupy several cells. For a display pilot, try 128–256 CSS pixels per cell in a detailed editing view, and a simplified 64-pixel overview. These are unvalidated recommendations, not established minimum sizes or a change to the asset contract. Check pointer, touch, keyboard and high-density display behaviour under the existing [accessibility rules](accessibility.md).
+There is no chosen physical cell size yet; the minimum size is settled by testing the display ranges below (Agreed, 19 December 2026). The recommended starting point is one ground cell as the smallest logical unit, with buildings free to occupy several cells. For a display pilot, try 128–256 CSS pixels per cell in a detailed editing view, and a simplified 64-pixel overview. These are unvalidated recommendations, not established minimum sizes or a change to the asset contract. Check pointer, touch, keyboard and high-density display behaviour under the existing [accessibility rules](accessibility.md).
 
 Smaller cells give more precise footprints and more placements, but also more boundaries to compose, more records to manage and less source detail per crop. The Great Tree study covers a similar source region with 8 coarse cells or 17 finer cells. Its source-pixel counts do not determine the eventual world scale or interaction size.
 
@@ -149,6 +151,8 @@ Overlaying a regular projected hex grid is a sampling operation. It does not rec
 Preserve useful painted surfaces and continuous complexes, then reconstruct their ground contact, height mesh and outer connections. Remove captured sky behind elevated structures; recover or repaint occluded ground; keep upright buildings separate from surfaces that will deform. Some regions may need substantial repair. Do not promise that every candidate will work with minor edits, or turn the sampling grid into an asserted height map.
 
 ## Illustrative data shape
+
+The footprint union's fields and their versioning are not settled: the manifest and the renderer stay as they are until Pilot 0 passes, and then the fields are decided (Agreed, 19 December 2026).
 
 This is review notation, not a JSON schema, package export or valid current tile manifest:
 

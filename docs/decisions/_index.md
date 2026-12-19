@@ -43,7 +43,8 @@ Decision records for Knowledge Islands Design, following the Knowledge Islands d
 37. [GDR-KI-DESIGN-037](GDR-KI-DESIGN-037-the-banner-emoji-stay-the-written-notation-line-glyphs-may-be-a-rendered-form.md) - the banner emoji stay the written notation; line glyphs may be a rendered form.
 38. [GDR-KI-DESIGN-038](GDR-KI-DESIGN-038-ancient-is-the-only-isometric-tile-set-the-flat-chart-keeps-its-engraved-treatment.md) - Ancient is the only isometric tile set; the flat chart keeps its engraved treatment.
 39. [GDR-KI-DESIGN-039](GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md) - the art is Kris Brown's, and reuse is by his permission.
+40. [GDR-KI-DESIGN-040](GDR-KI-DESIGN-040-the-hex-terrain-pilot-choices.md) - the hex terrain pilot choices.
 
 ## Open questions
 
-[open.md](../open.md) lists every question still open, with its recommendation and how to draw meanwhile. Records 018 to 036 answer the questions it held on 18 October, 037 the banner-glyph question of 19 October, and 039 the art-ownership question on 26 November.
+[open.md](../open.md) lists every question still open, with its recommendation and how to draw meanwhile. Records 018 to 036 answer the questions it held on 18 October, 037 the banner-glyph question of 19 October, 039 the art-ownership question on 26 November, and 040 the hex terrain pilot questions on 19 December.
