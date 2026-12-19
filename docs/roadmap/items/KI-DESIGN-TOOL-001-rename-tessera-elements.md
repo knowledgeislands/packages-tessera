@@ -1,0 +1,52 @@
+---
+ki-id: KI-DESIGN-TOOL-001
+ki-area: TOOL
+title: Rename tessera-elements
+ki-project: design-system
+ki-component: elements
+ki-kind: deliver
+ki-purpose: governance
+ki-priority: low
+ki-size: m
+ki-assignee: work/ki.tools
+ki-horizon: now
+ki-status: in-progress
+ki-blocks: []
+ki-blocked-by: []
+ki-baseline-ref: null
+ki-created-at: 2026-12-19T09:00:00Z
+ki-updated-at: 2026-12-19T09:00:00Z
+---
+
+# KI-DESIGN-TOOL-001: Rename tessera-elements
+
+## Goal
+
+The web component package `packages/tessera/` becomes `tessera-elements` in one release that consumers re-vendor, so that `ki-repo-packages`' PKG-7 passes.
+
+## Context
+
+The rule is ELEMENTS-NAME (Kris, 22 November 2026), homed in `ki-repo-packages`: a web component package is named for its elements. `ki repo audit` warns PKG-7 on `packages/tessera/`. The rename breaks every consumer, so it ships in one release. Kris approved it on 19 December 2026. The change document is [Package renames (24)](https://github.com/krisb/ki-cairn-store/blob/main/work/ki/ki.tools/24-package-renames.change.md); its sibling is STOA-TOOL-003 in `packages-stoa`.
+
+## Boundary
+
+- **In:** the package's name, its directory and workspace references, its exports and `customElements` paths, tests, scripts, the README, the changelog (marked **Breaking**, with a migration line), the sync paragraph in `AGENTS.md`, and the release.
+- **Out:** each consumer's re-vendor, which its owner makes; the element tags, classes and behaviour, which do not change; the other six packages' names; publishing to a registry.
+
+## Pull
+
+### Approach
+
+Move the folder with `git mv` to `packages/tessera-elements/`, set `name` to `tessera-elements`, and follow the name through the workspace dependency, imports, `.ki.toml`, the catalogue, the manifest script, Storybook and the documents. No alias is kept: the old name is dropped in the same release. A consumer deletes `tessera-lock.json` and `packages/tessera/`, then vendors the new package, which writes `tessera-elements-lock.json`.
+
+### Acceptance
+
+`ki repo audit` no longer warns PKG-7 and adds no warning; `bun run test`, typecheck and lint pass; the changelog marks the break and tells a consumer how to re-vendor; the release is tagged `v<version>` on `main`.
+
+### Repositories
+
+packages-tessera.
+
+## Discussion
+
+Kris approved the rename on 19 December 2026; element tags, classes and behaviour are unchanged.
