@@ -3,7 +3,7 @@
   "ki-document-type": "toolkit-catalogue",
   "catalogue": 1,
   "package": {
-    "name": "tessera",
+    "name": "tessera-elements",
     "version": "0.11.0",
     "repository": "knowledgeislands/packages-tessera",
     "charter": "Knowledge Islands web components shared by the site and the apps: <tessera-glyph> and <tessera-hexmap>.",
@@ -26,7 +26,7 @@
       "status": "stable",
       "atomicLevel": "atom",
       "entry": {
-        "specifier": "tessera",
+        "specifier": "tessera-elements",
         "export": "TesseraGlyph",
         "tag": "tessera-glyph"
       },
@@ -47,7 +47,7 @@
       "status": "stable",
       "atomicLevel": "organism",
       "entry": {
-        "specifier": "tessera",
+        "specifier": "tessera-elements",
         "export": "TesseraHexmap",
         "tag": "tessera-hexmap"
       },

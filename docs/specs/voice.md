@@ -73,6 +73,6 @@ Confident statements, plain words, one idea per sentence. Never breathless, neve
 | Glyph ids | kebab-case noun, matching the tile name where both exist | `council-hall`, `rail-depot` |
 | Tile ids | `<kind>/<id>`, as the contract keys them | `terrain/marsh`, `structure/dock`, `decal/ivy` |
 | Components | `tessera-` prefix; only the two shared elements | `<tessera-glyph>`, `<tessera-hexmap>` |
-| Packages | `tessera` or `tessera-<layer>`, unscoped | `tessera`, `tessera-tokens` |
+| Packages | `tessera-<layer>`, unscoped; the web components are `tessera-elements` | `tessera-elements`, `tessera-tokens` |
 | Repository | `packages-tessera` | — |
 | Decision records | Existing series only; ids never rewritten | `PDR-<area>-<number>`, `GDR-<area>-<number>` |

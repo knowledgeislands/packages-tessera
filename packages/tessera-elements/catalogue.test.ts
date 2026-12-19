@@ -8,5 +8,5 @@ const generator = resolve(import.meta.dirname, '../../scripts/catalogue.ts')
 
 test.skipIf(!existsSync(generator))('tessera: catalogue.json is current, unique, resolves and validates', async () => {
   const { catalogueProblems } = (await import(generator)) as typeof import('../../scripts/catalogue.ts')
-  expect(catalogueProblems('tessera')).toEqual([])
+  expect(catalogueProblems('tessera-elements')).toEqual([])
 })

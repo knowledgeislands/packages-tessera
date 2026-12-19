@@ -147,7 +147,7 @@ The data keys are `official`, `agreed` and `proposed`; Open belongs to questions
 | Tile contract and validator | [`packages/tessera-tiles/src/contract.ts`](packages/tessera-tiles/src/contract.ts) |
 | Modern tile set | [`packages/tessera-tiles/sets/modern/manifest.json`](packages/tessera-tiles/sets/modern/manifest.json) |
 | Hex map model and renderer | [`packages/tessera-hexmap`](packages/tessera-hexmap/README.md) |
-| Shared components | [`packages/tessera`](packages/tessera/README.md) |
+| Shared components | [`packages/tessera-elements`](packages/tessera-elements/README.md) |
 
 **The spec, one file per area** ([index](docs/specs/_index.md))
 

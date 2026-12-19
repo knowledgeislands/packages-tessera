@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "dependencies": {
     "lit": "3.3.3",
-    "tessera": "workspace:*",
+    "tessera-elements": "workspace:*",
     "tessera-hexmap": "workspace:*",
     "tessera-icons": "workspace:*",
     "tessera-symbols": "workspace:*",

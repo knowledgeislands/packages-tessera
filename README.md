@@ -40,7 +40,7 @@ Seven packages, each vendored and locked on its own, one per layer. One release 
 | [`tessera-tiles`](packages/tessera-tiles) | The tile-set contract: manifest schema, the id inventory every tile set must cover, and the sets themselves (Modern drawn, Ancient waiting on art) | Tokens |
 | [`tessera-hexmap`](packages/tessera-hexmap) | Pure TypeScript hex geometry (pointy-top, axial), 2:1 dimetric projection, the `IslandMap` model, and flat and archipelago SVG renderers with no DOM | Organisms (renderers) |
 | [`tessera-assets`](packages/tessera-assets) | Tessera's own brand art: the Arcadia painting, the logo roundel and favicon, and the site preview's hero and plate; never a consumer organisation's brand | Tokens |
-| [`tessera`](packages/tessera) | Web components: `<tessera-glyph>` (an atom) and `<tessera-hexmap>` (an organism), in Lit, with `custom-elements.json` | Atoms, organisms |
+| [`tessera-elements`](packages/tessera-elements) | Web components: `<tessera-glyph>` (an atom) and `<tessera-hexmap>` (an organism), in Lit, with `custom-elements.json` | Atoms, organisms |
 
 [`packages/boundaries`](packages/boundaries) (`tessera-boundaries`) proves the module boundaries and the package rules; it is a repository check and never vendored.
 
@@ -54,12 +54,12 @@ Toolchain: Bun workspaces, Turbo, Biome, rumdl; `mise` pins Bun and Node. Run `b
 
 ## Storybook
 
-[`apps/storybook`](apps/storybook) is Storybook for web components on Vite, built to static files. It shows every part by atomic level: the tokens, `<tessera-glyph>`, `<tessera-hexmap>` and the archipelago renderer, the [Observatory preview](apps/storybook/observatory) (not maintained) as a template on an invented sample estate, and the [site preview](apps/storybook/site-preview)'s Voyage home and Field Guide as pages. Each element's controls and docs come from `packages/tessera/custom-elements.json`.
+[`apps/storybook`](apps/storybook) is Storybook for web components on Vite, built to static files. It shows every part by atomic level: the tokens, `<tessera-glyph>`, `<tessera-hexmap>` and the archipelago renderer, the [Observatory preview](apps/storybook/observatory) (not maintained) as a template on an invented sample estate, and the [site preview](apps/storybook/site-preview)'s Voyage home and Field Guide as pages. Each element's controls and docs come from `packages/tessera-elements/custom-elements.json`.
 
 ```sh
 bun run self:storybook          # serves it on http://localhost:6006/
 bun run self:storybook:build    # writes apps/storybook/dist/
-bun run self:manifest           # regenerates packages/tessera/custom-elements.json
+bun run self:manifest           # regenerates packages/tessera-elements/custom-elements.json
 ```
 
 Renders worth opening: `packages/tessera-tiles/sets/modern/arcadia-iso.png`, `packages/tessera-tiles/sets/modern/contact-sheet.png`, `packages/tessera-hexmap/examples/arcadia.png` and `arcadia-dark.png`, `packages/tessera-icons/contact-sheet.png`.

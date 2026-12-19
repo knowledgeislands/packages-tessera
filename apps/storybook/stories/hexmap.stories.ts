@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html } from 'lit'
 import { action } from 'storybook/actions'
-import type { TesseraSelectDetail } from 'tessera'
+import type { TesseraSelectDetail } from 'tessera-elements'
 import type { IslandMap } from 'tessera-hexmap'
 import arcadia from 'tessera-hexmap/examples/arcadia.islandmap.json'
 

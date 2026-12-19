@@ -4,7 +4,7 @@ import { expect, test } from 'vitest'
 
 const root = resolve(import.meta.dirname, '../../..')
 
-/** The vendored packages: every folder under packages/ named tessera or tessera-<layer>. */
+/** The vendored packages: every folder under packages/ named tessera-<layer>. */
 async function vendored(): Promise<string[]> {
   return (await readdir(join(root, 'packages'), { withFileTypes: true }))
     .filter((entry) => entry.isDirectory() && /^tessera(-[a-z]+)?$/u.test(entry.name))
@@ -14,8 +14,8 @@ async function vendored(): Promise<string[]> {
 
 test('every layer is a vendored package', async () => {
   expect(await vendored()).toEqual([
-    'tessera',
     'tessera-assets',
+    'tessera-elements',
     'tessera-hexmap',
     'tessera-icons',
     'tessera-symbols',

@@ -1,5 +1,5 @@
 /**
- * Writes `packages/tessera/custom-elements.json`, the Custom Elements Manifest of Tessera's web components, with the
+ * Writes `packages/tessera-elements/custom-elements.json`, the Custom Elements Manifest of Tessera's web components, with the
  * Custom Elements Manifest analyser (ELEMENTS-MANIFEST a). Storybook builds its controls and docs from it, and any
  * consumer may read it.
  *
@@ -16,7 +16,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
-const pkg = join(root, 'packages/tessera')
+const pkg = join(root, 'packages/tessera-elements')
 const target = join(pkg, 'custom-elements.json')
 const bin = (name: string): string => join(root, 'node_modules/.bin', name)
 
@@ -82,12 +82,12 @@ if (import.meta.main) {
   const manifest = generate()
   if (process.argv.includes('--check')) {
     if (readFileSync(target, 'utf8') !== manifest) {
-      console.error('manifest: packages/tessera/custom-elements.json is stale; run `bun run self:manifest`')
+      console.error('manifest: packages/tessera-elements/custom-elements.json is stale; run `bun run self:manifest`')
       process.exit(1)
     }
-    console.log('manifest: packages/tessera/custom-elements.json is current')
+    console.log('manifest: packages/tessera-elements/custom-elements.json is current')
   } else {
     writeFileSync(target, manifest)
-    console.log('manifest: wrote packages/tessera/custom-elements.json')
+    console.log('manifest: wrote packages/tessera-elements/custom-elements.json')
   }
 }

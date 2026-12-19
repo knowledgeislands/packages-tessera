@@ -48,7 +48,7 @@ const fixtures: Record<string, string> = {
   'packages/tessera-symbols/src/reaches-tokens.ts': "import '../../tessera-tokens/src/index.ts'\n",
   'packages/tessera-tiles/src/reaches-icons.ts': "import '../../tessera-icons/src/index.ts'\n",
   'packages/tessera-hexmap/src/reaches-symbols.ts': "import '../../tessera-symbols/src/index.ts'\n",
-  'packages/tessera/src/reaches-tiles.ts': "import '../../tessera-tiles/src/index.ts'\n",
+  'packages/tessera-elements/src/reaches-tiles.ts': "import '../../tessera-tiles/src/index.ts'\n",
   'packages/tessera-icons/src/index.ts': 'export type Icon = string\n',
   'packages/tessera-tokens/src/reaches-icons.ts':
     "import type { Icon } from '../../tessera-icons/src/index.ts'\nexport type Value = Icon\n",
@@ -86,7 +86,11 @@ const crossings = [
     'packages/tessera-hexmap/src/reaches-symbols.ts',
     'packages/tessera-symbols/src/index.ts'
   ],
-  ['tessera-dependency-direction', 'packages/tessera/src/reaches-tiles.ts', 'packages/tessera-tiles/src/index.ts'],
+  [
+    'tessera-elements-dependency-direction',
+    'packages/tessera-elements/src/reaches-tiles.ts',
+    'packages/tessera-tiles/src/index.ts'
+  ],
   [
     'tessera-tokens-dependency-direction',
     'packages/tessera-tokens/src/reaches-icons.ts',

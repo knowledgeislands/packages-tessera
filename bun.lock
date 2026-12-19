@@ -26,7 +26,7 @@
       "version": "0.1.0",
       "dependencies": {
         "lit": "3.3.3",
-        "tessera": "workspace:*",
+        "tessera-elements": "workspace:*",
         "tessera-hexmap": "workspace:*",
         "tessera-icons": "workspace:*",
         "tessera-symbols": "workspace:*",
@@ -47,8 +47,12 @@
         "vitest": "^5.1.2",
       },
     },
-    "packages/tessera": {
-      "name": "tessera",
+    "packages/tessera-assets": {
+      "name": "tessera-assets",
+      "version": "0.11.0",
+    },
+    "packages/tessera-elements": {
+      "name": "tessera-elements",
       "version": "0.11.0",
       "dependencies": {
         "lit": "3.3.3",
@@ -59,10 +63,6 @@
         "@happy-dom/global-registrator": "^21.0.4",
         "tessera-tokens": "workspace:*",
       },
-    },
-    "packages/tessera-assets": {
-      "name": "tessera-assets",
-      "version": "0.11.0",
     },
     "packages/tessera-hexmap": {
       "name": "tessera-hexmap",
@@ -841,11 +841,11 @@
 
     "tapable": ["tapable@2.3.4", "", {}, "sha512-NHFiWnAbMJxNNpBwiO7jJVGDuqMxT9/oV8v57RR+fgBQShkJil5inGD8/xWy0hjLyHQyX1tu27QANhlz3KBqCg=="],
 
-    "tessera": ["tessera@workspace:packages/tessera"],
-
     "tessera-assets": ["tessera-assets@workspace:packages/tessera-assets"],
 
     "tessera-boundaries": ["tessera-boundaries@workspace:packages/boundaries"],
+
+    "tessera-elements": ["tessera-elements@workspace:packages/tessera-elements"],
 
     "tessera-hexmap": ["tessera-hexmap@workspace:packages/tessera-hexmap"],
 

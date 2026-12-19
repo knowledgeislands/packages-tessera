@@ -1,5 +1,5 @@
 {
-  "name": "tessera",
+  "name": "tessera-elements",
   "description": "Knowledge Islands web components shared by the site and the apps: <tessera-glyph> and <tessera-hexmap>.",
   "version": "0.11.0",
   "customElements": "custom-elements.json",

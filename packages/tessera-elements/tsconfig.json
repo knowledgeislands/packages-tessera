@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "display": "Tessera: tessera",
+  "display": "Tessera: tessera-elements",
   "compilerOptions": {
     "target": "ES2024",
     "lib": ["ES2024", "DOM"],

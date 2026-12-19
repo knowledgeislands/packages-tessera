@@ -53,8 +53,8 @@ coverage-specs = false
 # vendored.
 [skills.ki-repo-packages]
 packages = [
-  "tessera",
   "tessera-assets",
+  "tessera-elements",
   "tessera-hexmap",
   "tessera-icons",
   "tessera-symbols",

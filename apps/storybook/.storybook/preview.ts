@@ -4,11 +4,11 @@
 
 import 'tessera-tokens/tokens.css'
 import '../src/stage.css'
-import 'tessera'
+import 'tessera-elements'
 import type { Decorator, Preview } from '@storybook/web-components-vite'
 import { setCustomElementsManifest } from '@storybook/web-components-vite'
 import { useEffect, useGlobals } from 'storybook/preview-api'
-import manifest from 'tessera/custom-elements.json'
+import manifest from 'tessera-elements/custom-elements.json'
 import { fixedAppearance } from 'tessera-tokens'
 import { appearanceItems, applyAppearance, correctedAppearance } from '../src/appearance.ts'
 

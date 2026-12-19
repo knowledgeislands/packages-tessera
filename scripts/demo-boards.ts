@@ -13,7 +13,7 @@
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
-import { iconGlyph, tesseraGlyphStyles, tesseraHexmapStyles } from '../packages/tessera/src/index.ts'
+import { iconGlyph, tesseraGlyphStyles, tesseraHexmapStyles } from '../packages/tessera-elements/src/index.ts'
 import {
   type Archipelago,
   type IslandMap,
@@ -86,7 +86,7 @@ function boards(): Board[] {
 
   // <tessera-glyph>: the story's default state, name lighthouse at 32 px, decorative.
   out.push({
-    file: 'tessera/tessera-glyph.html',
+    file: 'tessera-elements/tessera-glyph.html',
     html: page(
       'tessera-glyph',
       'tessera-glyph',
@@ -99,7 +99,7 @@ function boards(): Board[] {
   // its transparent keyboard hit-targets only answer to script, so they are left out.
   const layout = layoutFlat(arcadia, { size: 28, appearance: 'light', glyph: iconGlyph })
   out.push({
-    file: 'tessera/tessera-hexmap.html',
+    file: 'tessera-elements/tessera-hexmap.html',
     html: page(
       'tessera-hexmap',
       'tessera-hexmap',

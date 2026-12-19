@@ -7,7 +7,14 @@
     "version": "0.11.0",
     "repository": "knowledgeislands/packages-tessera",
     "charter": "Pure TypeScript hex map engine: axial coordinates, flat and isometric geometry, islandmap/v1 and an SVG renderer.",
-    "siblings": ["tessera-tokens", "tessera-icons", "tessera-symbols", "tessera-tiles", "tessera-assets", "tessera"]
+    "siblings": [
+      "tessera-tokens",
+      "tessera-icons",
+      "tessera-symbols",
+      "tessera-tiles",
+      "tessera-assets",
+      "tessera-elements"
+    ]
   },
   "components": [
     {

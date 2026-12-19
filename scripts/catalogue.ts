@@ -40,7 +40,7 @@ export const packageNames = [
   'tessera-tiles',
   'tessera-hexmap',
   'tessera-assets',
-  'tessera'
+  'tessera-elements'
 ] as const
 export type PackageName = (typeof packageNames)[number]
 
@@ -52,7 +52,7 @@ const boards: Record<PackageName, readonly string[]> = {
   'tessera-tiles': ['spec-tiles-and-buildings', 'spec-hex-terrain-composition', 'spec-hex-terrain-mathematics'],
   'tessera-hexmap': ['spec-maps', 'spec-hex-terrain-mathematics'],
   'tessera-assets': ['spec-illustration'],
-  tessera: ['design', 'spec-components', 'spec-layout']
+  'tessera-elements': ['design', 'spec-components', 'spec-layout']
 }
 
 /**
@@ -168,7 +168,7 @@ function stories(): Story[] {
     const base = file.replace('.stories.ts', '')
     const imported = [...source.matchAll(/^import \{(?!\s*type)[^}]*\} from '(tessera[a-z-]*)'/gm)].map((m) => m[1])
     const owner = tag
-      ? 'tessera'
+      ? 'tessera-elements'
       : (packageNames.find((name) => name === `tessera-${base}`) ??
         imported.find((name) => packageNames.includes(name as PackageName)))
     if (!owner || !packageNames.includes(owner as PackageName)) continue
@@ -251,8 +251,8 @@ export function build(name: PackageName): any {
   const all = stories()
   const own = all.filter((story) => story.package === name)
 
-  if (name === 'tessera') {
-    const cem = readJson(at('packages/tessera/custom-elements.json'))
+  if (name === 'tessera-elements') {
+    const cem = readJson(at('packages/tessera-elements/custom-elements.json'))
     const components: any[] = []
     for (const mod of cem.modules)
       for (const decl of mod.declarations ?? []) {

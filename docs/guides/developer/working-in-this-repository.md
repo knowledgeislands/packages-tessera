@@ -28,7 +28,7 @@ CI runs `ki repo audit --repo .` and then `bun run test`. Run the audit locally 
 ## See a change
 
 - `bun run self:storybook` serves Storybook at <http://localhost:6006/>: every part by atomic level, the Observatory preview on an invented sample estate, and the site preview's pages. `bun run self:storybook:build` writes it as static files to `apps/storybook/dist/`.
-- `bun run self:manifest` regenerates `packages/tessera/custom-elements.json` after a change to an element's interface; `bun run test` fails while it is stale.
+- `bun run self:manifest` regenerates `packages/tessera-elements/custom-elements.json` after a change to an element's interface; `bun run test` fails while it is stale.
 
 ## Where a change belongs
 

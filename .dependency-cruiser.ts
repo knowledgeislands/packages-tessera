@@ -7,7 +7,7 @@ const directions = {
   'tessera-symbols': ['tessera-icons'],
   'tessera-tiles': ['tessera-tokens'],
   'tessera-hexmap': ['tessera-tokens', 'tessera-icons', 'tessera-tiles'],
-  tessera: ['tessera-tokens', 'tessera-icons', 'tessera-hexmap']
+  'tessera-elements': ['tessera-tokens', 'tessera-icons', 'tessera-hexmap']
 } as const
 
 type Package = keyof typeof directions
