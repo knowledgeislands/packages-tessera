@@ -15,6 +15,8 @@ The hex terrain composition proposal and its mathematics (`docs/specs/hex-terrai
 
 ## Decision
 
+**The first hex terrain pilot takes each recommendation in the composition proposal and its mathematics, and the extra isometric building images are dropped.** The choices are:
+
 - **Scale and height.** One grid: the cell is the semantic hex and a Capital is seven cells. A height unit is a quarter of the corner radius.
 - **Surface.** The first pilot uses straight-edge, centre-mean triangulation, with level pads under buildings.
 - **Connections.** Per-cell corners only; no profile detail, split-height corners or water level beyond them for the pilot.
