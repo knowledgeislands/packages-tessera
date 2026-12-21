@@ -25,7 +25,7 @@ ki-updated-at: 2026-12-19T12:00:00Z
 
 ## Context
 
-[GDR-KI-DESIGN-040](../../decisions/GDR-KI-DESIGN-040-the-hex-terrain-pilot-choices.md) agrees the first pilot's choices (Kris, 19 December 2026): one grid, a height unit of a quarter of the corner radius, straight-edge centre-mean triangulation with level pads, per-cell corners only, and Pilot 0 as the smallest first test. The full description is under [Pilot 0 in the composition specification](../../specs/hex-terrain-composition.md#pilot-0-the-smallest-useful-test).
+[GDR-KI-DESIGN-040](../../decisions/GDR-KI-DESIGN-040-the-hex-terrain-pilot-choices.md) agrees the first pilot's choices: one grid, a height unit of a quarter of the corner radius, straight-edge centre-mean triangulation with level pads, per-cell corners only, and Pilot 0 as the smallest first test. The full description is under [Pilot 0 in the composition specification](../../specs/hex-terrain-composition.md#pilot-0-the-smallest-useful-test).
 
 ## Boundary
 

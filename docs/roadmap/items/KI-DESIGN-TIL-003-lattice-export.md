@@ -62,7 +62,7 @@ The lattice export is delivered, released and verified, with no concerns. No lea
 
 ## Done
 
-Accepted by Kris on 19 December 2026, against the Review packet above. The lattice export has shipped in every tagged release from `v0.4.0`; no release follows from this acceptance.
+Accepted against the Review packet above. The lattice export has shipped in every tagged release from `v0.4.0`; no release follows from this acceptance.
 
 ## Discussion
 

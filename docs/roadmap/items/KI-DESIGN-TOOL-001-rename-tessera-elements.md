@@ -25,7 +25,7 @@ The web component package `packages/tessera/` becomes `tessera-elements` in one 
 
 ## Context
 
-The rule is ELEMENTS-NAME (Kris, 22 November 2026), homed in `ki-repo-packages`: a web component package is named for its elements. `ki repo audit` warns PKG-7 on `packages/tessera/`. The rename breaks every consumer, so it ships in one release. Kris approved it on 19 December 2026. The change document is [Package renames (24)](https://github.com/krisb/ki-cairn-store/blob/main/work/ki/ki.tools/24-package-renames.change.md); its sibling is STOA-TOOL-003 in `packages-stoa`.
+The rule is ELEMENTS-NAME, homed in `ki-repo-packages`: a web component package is named for its elements. `ki repo audit` warns PKG-7 on `packages/tessera/`. The rename breaks every consumer, so it ships in one release. The change document is [Package renames (24)](https://github.com/krisb/ki-cairn-store/blob/main/work/ki/ki.tools/24-package-renames.change.md); its sibling is STOA-TOOL-003 in `packages-stoa`.
 
 ## Boundary
 
@@ -78,4 +78,4 @@ Accepted 2026-12-19 by Kris Brown on the review packet above.
 
 ## Discussion
 
-Kris approved the rename on 19 December 2026; element tags, classes and behaviour are unchanged.
+The rename is approved; element tags, classes and behaviour are unchanged.
