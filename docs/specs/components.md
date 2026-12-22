@@ -6,11 +6,11 @@ ki-updated: 2026-12-12
 
 # Components
 
-Tessera documents its parts by atomic level: tokens, atoms, molecules, organisms, templates and pages (ATOMIC-DESIGN). Only elements that both surfaces share become web components: `<tessera-glyph>`, an atom, and `<tessera-hexmap>`, an organism ([only two shared web components](../decisions/GDR-KI-DESIGN-012-only-two-shared-web-components.md)). Everything else, from buttons to cartouches to tables, is a pattern each surface builds from tokens. The components are code: [`packages/tessera-elements`](../../packages/tessera-elements/README.md) documents their attributes, properties and events, its `custom-elements.json` publishes them, and [Storybook](../../apps/storybook/) shows each part on its own at its level. This file holds the component library, the rules for the toolkit, the interface still proposed beyond v0, and the site and app patterns.
+Tessera documents its parts by atomic level: tokens, atoms, molecules, organisms, templates and pages. Only elements that both surfaces share become web components: `<tessera-glyph>`, an atom, and `<tessera-hexmap>`, an organism ([only two shared web components](../decisions/GDR-KI-DESIGN-012-only-two-shared-web-components.md)). Everything else, from buttons to cartouches to tables, is a pattern each surface builds from tokens. The components are code: [`packages/tessera-elements`](../../packages/tessera-elements/README.md) documents their attributes, properties and events, its `custom-elements.json` publishes them, and [Storybook](../../apps/storybook/) shows each part on its own at its level. This file holds the component library, the rules for the toolkit, the interface still proposed beyond v0, and the site and app patterns.
 
 ## The component library
 
-One row per component (COMPONENT-LIBRARY). Each package is vendored and locked on its own; a level with no row has no component yet.
+One row per component. Each package is vendored and locked on its own; a level with no row has no component yet.
 
 | Component | Level | Signature | Owns | Does not own | Hand-offs |
 | --- | --- | --- | --- | --- | --- |

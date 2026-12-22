@@ -44,7 +44,7 @@ Screenshots at 1440 and 390 px are in `screenshots/`.
 - Type and colour: Cormorant Garamond / Cormorant SC / Inter replace Playfair Display; the palette is the token set, with brass text on parchment in `#8a5a12`. No drop shadows, no white cards: parchment, mist and navy surfaces with hairlines.
 - Copy, kept word for word except:
   - **Harbour → Port** in the Cycle ("The Port … receives everything") and the Home ("enters through the Port"; the "Harbour — Port of entry" tile reads "Port — Port of entry, in any mode"). Each change carries an HTML comment.
-  - The Archipelago card: the live copy calls archipelagos a grouping "distinct from territory". That reading was withdrawn on 2026-10-18 (a territory is drawn as an archipelago), so the card now says so. The section's lead paragraph is unchanged and may want the same edit.
+  - The Archipelago card: the live copy calls archipelagos a grouping "distinct from territory". A territory is drawn as an archipelago, so the card says so instead. The section's lead paragraph is unchanged and may want the same edit.
   - Small tags under the four Wider Picture cards, the "Agents, human or AI, are workers." line, the Foundation layer labels and the journey rail's one-liners (from the dusk mood boards) are new.
 - The Home's emoji (📅) and the misused icons (lighthouse for the Council Hall, compass for Pillars) are replaced by glyphs with the right meanings.
 - Links: Philosophy, Model, Docs, Projects and Specifications go to the live site; Arcadia goes to the Arcadia section; Landscapes and Create go to their rail entries, marked "Page planned".
