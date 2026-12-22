@@ -69,6 +69,7 @@ packages = [
 [skills.ki-engineering]
 
 [skills.ki-design]
+strict = true
 
 [skills.ki-decision-records]
 
