@@ -1,6 +1,6 @@
 ---
 ki-areas: { ART: 2, BENCH: 1, ELE: 1, ICO: 1, MAP: 2, OBS: 15, SYM: 1, TIL: 4, TOK: 2, TOOL: 1 }
-ki-work: ki.summit
+ki-work: ki.apex
 ---
 
 # Roadmap issue ledger

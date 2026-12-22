@@ -8,13 +8,13 @@ ki-kind: deliver
 ki-purpose: corrective
 ki-priority: medium
 ki-size: m
-ki-assignee: work/ki.summit
+ki-assignee: work/ki.apex
 ki-status: triage
 ki-blocks: []
 ki-blocked-by: []
 ki-baseline-ref: null
 ki-created-at: 2026-12-13T12:30:00Z
-ki-updated-at: 2026-12-17T04:40:00Z
+ki-updated-at: 2026-12-22T13:55:00Z
 ---
 
 # KI-DESIGN-TOK-002: DTCG 2025.10 conformance
