@@ -6,7 +6,7 @@ ki-project: design-system
 ki-kind: deliver
 ki-purpose: capability
 ki-priority: medium
-ki-size: xl
+ki-size: l
 ki-assignee: work/ki.tools
 ki-horizon: hold
 ki-status: draft
