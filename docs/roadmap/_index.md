@@ -1,5 +1,5 @@
 ---
-ki-areas: { ART: 2, BENCH: 1, ELE: 1, ICO: 1, MAP: 2, OBS: 15, SYM: 1, TIL: 4, TOK: 2, TOOL: 1 }
+ki-areas: { ART: 2, BENCH: 1, ELE: 1, ICO: 1, MAP: 2, OBS: 15, SYM: 1, SYS: 1, TIL: 4, TOK: 2, TOOL: 1 }
 ki-work: ki.apex
 ---
 
@@ -14,6 +14,7 @@ This ledger reserves fixed issuing-area namespaces. Allocate the next work item 
 - `MAP` reserves through `002`.
 - `OBS` reserves through `015`.
 - `SYM` reserves through `001`.
+- `SYS` reserves through `001`.
 - `TIL` reserves through `004`.
 - `TOK` reserves through `002`.
 - `TOOL` reserves through `001`.
