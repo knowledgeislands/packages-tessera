@@ -126,6 +126,7 @@ project_required = true
 TOK = "Design tokens"
 ICO = "Icons"
 SYM = "Symbol library"
+SYS = "Common design system across the libraries"
 TIL = "Tile sets"
 MAP = "Hex map engine"
 ELE = "Web components"
