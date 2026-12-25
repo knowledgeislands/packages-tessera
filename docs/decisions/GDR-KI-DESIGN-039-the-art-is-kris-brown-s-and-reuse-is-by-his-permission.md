@@ -38,8 +38,8 @@ Neither page settles whether copyright subsists in a given image; that is a ques
 - **The licence:** the MIT License (`LICENSE`) covers the code and documentation only. The art is all rights reserved: reuse is by Kris Brown's permission. This default is this record's reading of his decision, not wording he chose, and it holds until he says otherwise; he may change it at any time, and this record is then updated in place.
 - **The generator terms** are as read above: OpenAI assigns its interest, if any, in the output to the user.
 - **The style:** the direction is Kris's own. Prompts go on naming no artist, studio or game.
-- **The named references stay as written** (Kris, 26 November 2026). "Ghibli-like" and "Age of Empires-esque" describe a lineage, the long tradition of isometric and painterly games and films, Ultima among many others, which every style borrows from, as rock borrows from the blues without copying its riffs. They name where the style comes from, not a work to copy, and the direction is Kris's own. The briefs are not changed.
-- **The manifests say so:** a tile set's manifest carries `"licence": "LicenseRef-KI-All-Rights-Reserved"`, an SPDX `LicenseRef-` identifier for terms SPDX does not list, in place of `UNLICENSED` (Kris, 26 November 2026).
+- **The named references stay as written** (Kris). "Ghibli-like" and "Age of Empires-esque" describe a lineage, the long tradition of isometric and painterly games and films, Ultima among many others, which every style borrows from, as rock borrows from the blues without copying its riffs. They name where the style comes from, not a work to copy, and the direction is Kris's own. The briefs are not changed.
+- **The manifests say so:** a tile set's manifest carries `"licence": "LicenseRef-KI-All-Rights-Reserved"`, an SPDX `LicenseRef-` identifier for terms SPDX does not list, in place of `UNLICENSED` (Kris).
 
 ## Consequences
 

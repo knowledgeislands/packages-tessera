@@ -11,7 +11,7 @@ ki-decision-type-url: https://knowledgeislands.info/specifications/decision-reco
 
 ## Context
 
-The hex terrain composition proposal and its mathematics (`docs/specs/hex-terrain-composition.md` and `hex-terrain-mathematics.md`) carried recommendations for the first pilot, and the design brief still held an open item for further isometric building images. Kris answered every question on 19 December 2026, each on its recommendation.
+The hex terrain composition proposal and its mathematics (`docs/specs/hex-terrain-composition.md` and `hex-terrain-mathematics.md`) carried recommendations for the first pilot, and the design brief still held an open item for further isometric building images. Kris answered every question, each on its recommendation.
 
 ## Decision
 

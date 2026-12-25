@@ -11,7 +11,7 @@ ki-decision-type-url: https://knowledgeislands.info/specifications/decision-reco
 
 ## Context
 
-The canon had a Harbour as the integration point and used "Port" for operational systems. Kit decided on 18 October 2026 that the Port replaces the Harbour: a port has more modes of transport than a harbour, from docks to airports, rail depots and border crossings. The same change separated guidance from governance, which the canon had given to one symbol. Knowledge Islands Principal enacted it as GDR-KI-PRINCIPAL-010, _The Port_.
+The canon had a Harbour as the integration point and used "Port" for operational systems. Kit decided that the Port replaces the Harbour: a port has more modes of transport than a harbour, from docks to airports, rail depots and border crossings. The same change separated guidance from governance, which the canon had given to one symbol. Knowledge Islands Principal enacted it as GDR-KI-PRINCIPAL-010, _The Port_.
 
 ## Decision
 

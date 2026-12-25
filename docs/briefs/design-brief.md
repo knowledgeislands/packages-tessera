@@ -397,7 +397,7 @@ Phases 2 and 3 can run in parallel once Gate B passes; no dates are set until Ga
 
 ## Open questions
 
-**Decided 18 Oct 2026**
+**Decided**
 
 - **Grid:** hex for logic and maps; existing square-iso structures re-cut onto hex plinths; a new hex terrain set.
 - **Port replaces Harbour:** a multi-modal point of entry and exchange (dock, rail depot, airport, customs house — the canon's Customs at each boundary). The site's “The Harbour — Capture” copy and the Symbol Library change to match; operational systems move to a proposed Engine house. Because Harbour is a zone of the model, not only a symbol, this is enacted by a GDR (Home of Knowledge, Structure, Symbol Library, Visual Style terrain table) as a Phase 0 item.
@@ -410,7 +410,7 @@ Phases 2 and 3 can run in parallel once Gate B passes; no dates are set until Ga
 - [ ] **Dark appearance on the public site:** an appearance toggle, or follow the OS only? (decided: GDR-KI-DESIGN-025)
 - [ ] **Arcadia page from live data:** publish the territory roster and freshness at build time, or keep it illustrative?
 - [ ] **Engine house:** right name and symbol for operational systems, now that Port means entry?
-- [x] **Further references:** the extra isometric building images. Dropped from the plan (Kris, 19 December 2026): no further images are awaited.
+- [x] **Further references:** the extra isometric building images. Dropped from the plan: no further images are awaited.
 - [ ] **Bridge clash:** rename the canon symbol to Causeway (translation layer), freeing Bridge for the app's command concept — the reviewer's recommendation, and cheaper than renaming specs and code?
 - [ ] **Art licensing:** ownership and generator terms for AI-generated brand art; the “Ghibli-like” reference is a style risk to state plainly.
 - [ ] **Living Map without JavaScript:** confirm the no-JS state is the static SVG plus a text list of districts.

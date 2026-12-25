@@ -67,7 +67,7 @@ All are private to Kit's account and show in his artifacts list.
 
 Only two items remain in `docs/open.md`, and both wait on facts rather than a choice:
 
-1. **Art ownership** and the generator terms (KI-DESIGN-ART-002). Answered on 26 November 2026: the art is Kris Brown's, all rights reserved ([GDR-KI-DESIGN-039](../decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md)).
+1. **Art ownership** and the generator terms (KI-DESIGN-ART-002). Answered: the art is Kris Brown's, all rights reserved ([GDR-KI-DESIGN-039](../decisions/GDR-KI-DESIGN-039-the-art-is-kris-brown-s-and-reuse-is-by-his-permission.md)).
 2. **Where the further isometric references are.** They are to be filed into `ki-principal`'s `Pillars/Aesthetics/Isometric Tiles` as references once Kit points to them.
 
 ## Kit's to-dos on the Mac

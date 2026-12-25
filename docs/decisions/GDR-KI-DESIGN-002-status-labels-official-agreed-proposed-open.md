@@ -19,8 +19,8 @@ On 18 October 2026 Kit (Kris Brown) accepted the proposal to rename the labels t
 
 **The design system has four status labels, always in this order: Official · Agreed · Proposed · Open.**
 
-- **Official** - ratified in `ki-principal`. Formerly _canon_.
-- **Agreed** - agreed with the owner and being enacted into `ki-principal`. Formerly _decided_; where an official and an agreed item conflict, the agreed one wins.
+- **Official** - ratified in `ki-principal`.
+- **Agreed** - agreed with the owner and being enacted into `ki-principal`; where an official and an agreed item conflict, the agreed one wins.
 - **Proposed** - usable in drafts and mockups, never shipped as settled.
 - **Open** - a question still to answer, listed in open.md and drawn as meaning.md says until it is answered.
 

@@ -11,7 +11,7 @@ ki-decision-type-url: https://knowledgeislands.info/specifications/decision-reco
 
 ## Context
 
-The design work had drawn an island's civic heart as a walled Citadel and given the local app a third building there, the Tower. A Tower and a Citadel read as dictatorial and fortified beside the friendlier Library and Council Hall. On 18 October 2026 Kit decided: "I think it's capital... Let's stay with something which isn't considered to be Combative." Knowledge Islands Principal recorded it as GDR-KI-PRINCIPAL-011, _The Capital_.
+The design work had drawn an island's civic heart as a walled Citadel and given the local app a third building there, the Tower. A Tower and a Citadel read as dictatorial and fortified beside the friendlier Library and Council Hall. Kit said: "I think it's capital... Let's stay with something which isn't considered to be Combative." Knowledge Islands Principal recorded it as GDR-KI-PRINCIPAL-011, _The Capital_.
 
 ## Decision
 

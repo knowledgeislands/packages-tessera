@@ -62,7 +62,7 @@ For each cell, record an elevation `b` and six non-negative local heights `h0…
 
 Normalise an existing set of absolute heights by taking `b = min(H0…H5)` and `hi = Hi − b`. Raising a whole cell by one unit increments `b` while preserving all six local heights. Changing a local corner reshapes the surface; renormalise if the last zero disappears. Several corners, or all six, may be zero.
 
-Map elevation may be negative relative to the chosen world datum. Local heights remain non-negative. The physical distance of a height unit and its projected pixel rise are separate choices: zoom changes the pixel rise, not the stored elevation. The initial recommendation is integer terrain-height units; the unit size is a quarter of the corner radius (Agreed, 19 December 2026) and any finer increments remain Open.
+Map elevation may be negative relative to the chosen world datum. Local heights remain non-negative. The physical distance of a height unit and its projected pixel rise are separate choices: zoom changes the pixel rise, not the stored elevation. The initial recommendation is integer terrain-height units; the unit size is a quarter of the corner radius and any finer increments remain Open.
 
 **Worked join:** A has elevation 0 and local heights `[0, 0, 1, 2, 0, 0]`. Across A's `e2`, its local endpoints are `c2` at absolute height 1 and `c3` at height 2. (In the mathematics' canonical P → Q order, which sorts the corner keys, `c3` comes first; the comparison is the same either way.) B is at axial offset `(0, +1)`, has elevation 1 and local heights `[0, 1, 1, 1, 1, 1]`. Its opposite edge is `e5`: B's `c0` meets A's `c2` at `1 + 0 = 1`, and B's `c5` meets A's `c3` at `1 + 1 = 2`. Both cells satisfy the zero-corner rule and the join is continuous.
 
@@ -136,7 +136,7 @@ The Capital's canonical flower remains a separate constraint. **Hexes do not nes
 
 Keep four quantities distinct: logical cell size in the world, sampling width in a source painting, authored asset resolution and displayed screen size. The existing raster sizes are defined by `tileGeometry` and the tile specification; this proposal does not replace them.
 
-There is no chosen physical cell size yet; the minimum size is settled by testing the display ranges below (Agreed, 19 December 2026). The recommended starting point is one ground cell as the smallest logical unit, with buildings free to occupy several cells. For a display pilot, try 128–256 CSS pixels per cell in a detailed editing view, and a simplified 64-pixel overview. These are unvalidated recommendations, not established minimum sizes or a change to the asset contract. Check pointer, touch, keyboard and high-density display behaviour under the existing [accessibility rules](accessibility.md).
+There is no chosen physical cell size yet; the minimum size is settled by testing the display ranges below. The recommended starting point is one ground cell as the smallest logical unit, with buildings free to occupy several cells. For a display pilot, try 128–256 CSS pixels per cell in a detailed editing view, and a simplified 64-pixel overview. These are unvalidated recommendations, not established minimum sizes or a change to the asset contract. Check pointer, touch, keyboard and high-density display behaviour under the existing [accessibility rules](accessibility.md).
 
 Smaller cells give more precise footprints and more placements, but also more boundaries to compose, more records to manage and less source detail per crop. The Great Tree study covers a similar source region with 8 coarse cells or 17 finer cells. Its source-pixel counts do not determine the eventual world scale or interaction size.
 
@@ -152,7 +152,7 @@ Preserve useful painted surfaces and continuous complexes, then reconstruct thei
 
 ## Illustrative data shape
 
-The footprint union's fields and their versioning are not settled: the manifest and the renderer stay as they are until Pilot 0 passes, and then the fields are decided (Agreed, 19 December 2026).
+The footprint union's fields and their versioning are not settled: the manifest and the renderer stay as they are until Pilot 0 passes, and then the fields are decided.
 
 This is review notation, not a JSON schema, package export or valid current tile manifest:
 

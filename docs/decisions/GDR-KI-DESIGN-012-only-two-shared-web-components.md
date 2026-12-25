@@ -15,7 +15,7 @@ PDR-KI-OBSERVA-002 in the Observatory says "shared values, never shared renderin
 
 ## Decision
 
-**Only elements both surfaces share become components: `<tessera-glyph>` and `<tessera-hexmap>`** (decided 18 October 2026). Everything else (buttons, dialogs, forms, tables, cartouches) is a pattern each surface builds from tokens.
+**Only elements both surfaces share become components: `<tessera-glyph>` and `<tessera-hexmap>`**. Everything else (buttons, dialogs, forms, tables, cartouches) is a pattern each surface builds from tokens.
 
 - The two are framework-neutral Custom Elements, styled from tokens only, and server-rendered on the site with Declarative Shadow DOM so pages read without JavaScript.
 - Each exports its stylesheet as a string so the app's density and contrast tests can read it.

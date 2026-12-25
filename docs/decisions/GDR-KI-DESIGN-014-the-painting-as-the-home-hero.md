@@ -11,7 +11,7 @@ ki-decision-type-url: https://knowledgeislands.info/specifications/decision-reco
 
 ## Context
 
-The site needs one image that makes the world legible at first sight. The painted Arcadia, variation 1, was chosen on 18 October 2026, and Kit wants the original kept. The Ancient tile set that would let the chart itself be painted does not exist yet.
+The site needs one image that makes the world legible at first sight. The painted Arcadia, variation 1, was chosen, and Kit wants the original kept. The Ancient tile set that would let the chart itself be painted does not exist yet.
 
 ## Decision
 

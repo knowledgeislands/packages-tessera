@@ -30,7 +30,7 @@ Calibrate against Council Hall A, not only these words: match its warmth, not mo
 
 ### Lighting study
 
-The original A/B comparison is retained below as the study method. The owner chose Council Hall A on 20 October 2026; the choice above now governs matching candidates.
+The original A/B comparison is retained below as the study method. The owner chose Council Hall A; the choice above now governs matching candidates.
 
 - **Subjects:** `terrain/grassland`, `terrain/snow` and `structure/council-hall`. They are the most light-sensitive: grass turns to straw, snow turns peach, and limestone burns out first.
 - **Variant A, Arcadia dusk:** the per-tile prompt as it stood on 19 October 2026, with its late-dusk light sentence.
@@ -83,7 +83,7 @@ Batch 1b is evidence of failure modes, not the style master: its mountainous add
 
 ## Sequence
 
-1. The picture of Arcadia fixed the landscape palette and detail; Council Hall A, chosen on 20 October 2026, fixes the tile light and finish.
+1. The picture of Arcadia fixed the landscape palette and detail; Council Hall A, the owner's choice, fixes the tile light and finish.
 2. Generate each candidate directly on its connected hex footprint against the same light, using the per-tile prompt below and the active production brief's size and camera.
 3. Check the directly painted geometry against the [building standards](building-standards.md); record the anchor and footprint. Retain original candidates unaltered and record any separately approved production normalisation.
 4. Paint condition decals (ivy, cracks, moss, fallen roof) as separate overlays under the same light.

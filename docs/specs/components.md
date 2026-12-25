@@ -70,7 +70,7 @@ The job switch and the instrument tabs are specified in the site repository's [s
 | Pattern | Anatomy | Rules |
 | --- | --- | --- |
 | **Table with drop-columns** | Header row (muted `--text-sm`, no fill), rows separated by `--rule`, rank and subject columns first; each instrument **declares** which columns drop at 760 px or less | Tables never become cards and never scroll sideways; surviving cells wrap; a test requires the declaration |
-| **Status chip** | The role colour (`--ok` / `--warn` / `--bad`) as an outline on the paper, as Atrium draws it (Agreed, Kris, 19 December 2026), `--radius-sm`, `--text-xs` 600, the word always present | A chip only where status asks for attention; a quiet value is a tag or plain text, so a chip always means something |
+| **Status chip** | The role colour (`--ok` / `--warn` / `--bad`) as an outline on the paper, as Atrium draws it, `--radius-sm`, `--text-xs` 600, the word always present | A chip only where status asks for attention; a quiet value is a tag or plain text, so a chip always means something |
 | **Tag** | Muted text in a 1 px muted outline, no fill | For labels that are values, not states |
 | **Pane edge** | One `--rule` line | Never a shadow, never a double line |
 | **Foot-of-view note** | `--text-xs` muted, below the data | Every ordering rule and legend sits here, under the data, not above it |
