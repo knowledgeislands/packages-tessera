@@ -12,7 +12,7 @@ Start here, then read [`design.md`](../../design.md), the short entry point, and
 | Machine-readable data | `packages/tessera-tokens/tokens.json`, `packages/tessera-symbols/src/symbols.ts`, `packages/tessera-icons/svg/` (73), `packages/tessera-tiles/sets/modern/manifest.json` |
 | Briefs for art and ChatGPT | `docs/briefs/` (README, picture of Arcadia, tile sets, prompt pack, Ancient batch 1, prompt library, glyph briefs, building and animation standards, explainer style) |
 | Chosen Arcadia painting | `docs/briefs/references/arcadia.png` (variation 1). Handoff and the fixes still to make: `docs/briefs/arcadia-handoff.md` |
-| Review boards, saved | `docs/design-review/` (nine boards, early explorations, generator scripts) |
+| Review boards, saved | `docs/design-review/` (nine boards, Observatory screens, generator scripts) |
 | Decision records | `docs/decisions/` (GDR-KI-DESIGN-001 to 036); the two questions still open in `docs/open.md` |
 | Roadmap | `ROADMAP.md`, `docs/roadmap/` |
 
@@ -21,7 +21,6 @@ Start here, then read [`design.md`](../../design.md), the short entry point, and
 All are private to Kit's account and show in his artifacts list.
 
 - **Knowledge Islands — Design System** (Claude Design canvas): <https://claude.ai/artifact/HDoCgCDLMqMarEDToTU9i4>. Holds the eight review boards plus "Arcadia, painted".
-- **Knowledge Islands — Early Explorations** (canvas): <https://claude.ai/artifact/LfDvXXQxPFqYpJ18mg911m>. Kept for history.
 - **Knowledge Islands — Design Brief** (doc): <https://claude.ai/code/artifact/01ee18ce-7756-4f70-bc29-f26699c44711>. Its first tab, **Changes since we last spoke**, is the running log.
 - **Knowledge Islands** (Design System artifact): <https://claude.ai/artifact/LWcv6ZziyZFCU8Xq8r1Z4A>. Rebuilt from ki-design main@47fe831; Claude uses it when making Knowledge Islands slides, docs and designs.
 
