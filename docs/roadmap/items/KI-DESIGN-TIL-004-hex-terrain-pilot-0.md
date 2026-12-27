@@ -9,12 +9,13 @@ ki-purpose: capability
 ki-priority: low
 ki-size: m
 ki-assignee: work/ki.tools
-ki-status: triage
+ki-status: cancelled
+ki-resolution: returned
 ki-blocks: []
 ki-blocked-by: []
 ki-baseline-ref: null
 ki-created-at: 2026-12-19T12:00:00Z
-ki-updated-at: 2026-12-19T12:00:00Z
+ki-updated-at: 2026-12-27T13:17:00Z
 ---
 
 # KI-DESIGN-TIL-004: Hex terrain Pilot 0
@@ -31,6 +32,10 @@ ki-updated-at: 2026-12-19T12:00:00Z
 
 - **In:** the pure function, the fixture, its tests and one review board.
 - **Out:** art, any change to the tile contract or the current renderer, the footprint union's fields (decided after this passes), and any release.
+
+## Cancelled
+
+Returned to ideas on Kris's word. This repository has no ideas place, so the idea now waits in Knowledge Islands Principal's Harbour area, `+/_harbour/hex-terrain-pilot-0.md`, serving the Design system Project. GDR-KI-DESIGN-040 and the composition specification stand. Nothing was started.
 
 ## Discussion
 
