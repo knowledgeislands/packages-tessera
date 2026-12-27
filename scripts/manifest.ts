@@ -1,6 +1,6 @@
 /**
  * Writes `packages/tessera-elements/custom-elements.json`, the Custom Elements Manifest of Tessera's web components, with the
- * Custom Elements Manifest analyser (ELEMENTS-MANIFEST a). Storybook builds its controls and docs from it, and any
+ * Custom Elements Manifest analyser. Storybook builds its controls and docs from it, and any
  * consumer may read it.
  *
  *   bun scripts/manifest.ts           writes the manifest

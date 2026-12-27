@@ -56,7 +56,7 @@ const boards: Record<PackageName, readonly string[]> = {
 }
 
 /**
- * The concept each component is, by id (CANON-BOARD a, ki.tools change 23 section 4.10): lower-case kebab-case,
+ * The concept each component is, by id (ki.tools change 23 section 4.10): lower-case kebab-case,
  * singular, naming the thing and never the kit or a variant; the same thing shares one word across Tessera, Stoa and
  * Atrium. The three hex map renderers are variants of one thing. A component with no entry here fails the build.
  */
