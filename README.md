@@ -22,7 +22,7 @@ Each consumer copies the packages it uses whole into `packages/<package>/` and l
 
 ## Place in the Knowledge Islands ecosystem
 
-The prose canon stays where it is: [Knowledge Islands Principal](https://github.com/knowledgeislands/ki-principal)'s `Pillars/Aesthetics` holds Visual Style, the Symbol Library, the Isometric Tiles and the Logo, and `Pillars/Philosophy` holds the meaning every symbol carries. This repository is to that canon what [KI Specifications](https://github.com/knowledgeislands/ki-specifications) is to the philosophy: the machine-readable authority built from it. A change of meaning is made in Principal first; a change of value or drawing is made here.
+The prose canon stays where it is: [Knowledge Islands Principal](https://github.com/knowledgeislands/ki-principal)'s `Pillars/Aesthetics` holds Visual Style, the Symbol Library, the Isometric Tiles and the Logo, and `Pillars/Philosophy` holds the meaning every symbol carries. This repository is the machine-readable authority built from that canon. A change of meaning is made in Principal first; a change of value or drawing is made here.
 
 Consumers:
 

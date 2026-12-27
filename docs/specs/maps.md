@@ -1,7 +1,7 @@
 ---
 title: Maps
 ki-status: draft
-ki-updated: 2026-10-19
+ki-updated: 2026-12-27
 ---
 
 # Maps
@@ -79,4 +79,4 @@ The fuller model below is _proposed_. It is not yet in the schema.
 | Route | `from`, `to`, `kind` (trade · current · route), `status` (active · awaiting) |
 | Worker | `role`, `name`, `kind` (human · agent), `at` (structure or route id), `source` (evidence) |
 
-Positions are authored once and stored: per territory in a `[map]` table inside `.ki.toml` of its Principal; the realm layout with Known Lands in `ki-principal`; personal overrides in XDG state. Roster, roles, freshness and routes come from `ki` at build time (site) or observation time (app). The schema moves to `ki-specifications` once it settles.
+Positions are authored once and stored: per territory in a `[map]` table inside `.ki.toml` of its Principal; the realm layout with Known Lands in `ki-principal`; personal overrides in XDG state. Roster, roles, freshness and routes come from `ki` at build time (site) or observation time (app).
