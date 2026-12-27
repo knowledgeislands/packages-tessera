@@ -129,7 +129,7 @@ describe('layoutArchipelago', () => {
   })
 
   test('wraps labels after hyphens and never inside a word', () => {
-    expect(wrapLabel('mcp-housekeeping-chatgpt', 18)).toEqual(['mcp-housekeeping-', 'chatgpt'])
+    expect(wrapLabel('mcp-ki-kb-fs', 10)).toEqual(['mcp-ki-kb-', 'fs'])
     expect(wrapLabel('apps-knowledgeislands.info', 18)).toEqual(['apps-', 'knowledgeislands.info'])
     expect(wrapLabel('tools-ki', 18)).toEqual(['tools-ki'])
   })
@@ -137,7 +137,7 @@ describe('layoutArchipelago', () => {
 
 describe('renderArchipelagoSvg', () => {
   test('is a labelled group with a link and a title on every island, and no script', () => {
-    const svg = renderArchipelagoSvg(example(), { glyph: iconGlyph, description: 'Nineteen public islands.' })
+    const svg = renderArchipelagoSvg(example(), { glyph: iconGlyph, description: 'Sixteen public islands.' })
     expect(svg).toContain('role="group" aria-labelledby="ki-archipelago-arcadia-title ki-archipelago-arcadia-desc"')
     expect(svg).toContain('<title id="ki-archipelago-arcadia-title">Arcadia</title>')
     expect(svg).not.toContain('<script')
