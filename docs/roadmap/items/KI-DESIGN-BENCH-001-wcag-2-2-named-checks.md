@@ -9,12 +9,13 @@ ki-purpose: corrective
 ki-priority: medium
 ki-size: m
 ki-assignee: work/ki.apex
-ki-status: triage
+ki-status: cancelled
+ki-resolution: rejected
 ki-blocks: []
 ki-blocked-by: []
 ki-baseline-ref: null
 ki-created-at: 2026-12-13T12:30:00Z
-ki-updated-at: 2026-12-27T12:15:00Z
+ki-updated-at: 2026-12-27T20:00:08Z
 ---
 
 # KI-DESIGN-BENCH-001: Canon benchmark checks
@@ -68,6 +69,10 @@ The generators (CSS variables, Tailwind v4 theme, the WCAG contrast checks) read
 
 - **In:** the focus and target tokens and their use, the hexmap element, the recorded results, a roadmap record for each failure, and the measured focus contrast values for Canon; the choice between the edition's object forms and the current string forms, the value forms in `tokens.json`, the descriptions for the 12 tokens, the generators and contrast tests that read the file, the catalogue's token list so it states the same tokens as the file, and a conformance script kept with the package.
 - **Out:** fixing a WCAG failure (its own record); how Atrium and Stoa draw the ring, which are their records; changing any token's name, meaning or resulting value (a colour stays the same colour); the consumers' adoption of the file; any change to Canon. No token is changed until this record is adopted.
+
+## Cancelled
+
+Cancelled on 27 December 2026 with Kris's agreement, in the Knowledge Islands roadmap cut: it is a survey for a benchmark, not a reported fault. It leaves no outstanding change.
 
 ## Discussion
 
