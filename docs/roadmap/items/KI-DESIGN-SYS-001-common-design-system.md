@@ -8,16 +8,13 @@ ki-purpose: capability
 ki-priority: medium
 ki-size: l
 ki-assignee: work/ki.tools
-ki-horizon: hold
-ki-status: draft
-ki-hold:
-  reason: waiting-for
-  condition: Kris lifts the design freeze
+ki-status: cancelled
+ki-resolution: returned
 ki-blocks: []
 ki-blocked-by: []
 ki-baseline-ref: null
 ki-created-at: 2026-12-24T10:00:00Z
-ki-updated-at: 2026-12-24T10:00:00Z
+ki-updated-at: 2026-12-27T12:15:00Z
 ---
 
 # KI-DESIGN-SYS-001: Common design system
@@ -68,6 +65,10 @@ Settled and landed already: the Beacon perspective is signed off as drawn, both 
 
 - **In:** the model, sections and order of Canon, the deviation rule and its check, and the in-app views of it.
 - **Out:** the design system's content, any visual change during the freeze, Tessera's token values and a site's own design system (ADR-STOA-061).
+
+## Cancelled
+
+Returned to ideas on Kris's word. This repository has no ideas place, so the idea now waits in Knowledge Islands Principal's Harbour area, `+/_harbour/common-design-system.md`, serving the Design system Project. Nothing in Canon or the libraries changes with it.
 
 ## Discussion
 

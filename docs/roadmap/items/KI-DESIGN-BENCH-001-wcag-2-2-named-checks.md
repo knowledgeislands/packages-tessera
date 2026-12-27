@@ -1,29 +1,31 @@
 ---
 ki-id: KI-DESIGN-BENCH-001
 ki-area: BENCH
-title: WCAG 2.2 named checks
+title: Canon benchmark checks
 ki-project: design-system
 ki-component: tokens
-ki-kind: audit
-ki-purpose: governance
+ki-kind: deliver
+ki-purpose: corrective
 ki-priority: medium
-ki-size: s
+ki-size: m
 ki-assignee: work/ki.apex
 ki-status: triage
 ki-blocks: []
 ki-blocked-by: []
 ki-baseline-ref: null
 ki-created-at: 2026-12-13T12:30:00Z
-ki-updated-at: 2026-12-22T13:55:00Z
+ki-updated-at: 2026-12-27T12:15:00Z
 ---
 
-# KI-DESIGN-BENCH-001: WCAG 2.2 named checks
+# KI-DESIGN-BENCH-001: Canon benchmark checks
 
 ## Goal
 
-Each WCAG 2.2 criterion that applies to Tessera has a recorded result for the unit it reaches, and each failure is its own roadmap record.
+Tessera meets the two checks Canon's benchmark asks of it. Each WCAG 2.2 criterion that applies to Tessera has a recorded result for the unit it reaches, and each failure is its own roadmap record. `packages/tessera-tokens/tokens.json` conforms to the stable 2025.10 edition of the Design Tokens Community Group format, or the record names each form kept and why, and the generators read whichever form results.
 
 ## Context
+
+### WCAG 2.2 named checks
 
 Canon's benchmark measures each library against WCAG 2.2 AA. The floor (contrast, colour alone, keyboard parity) is stated; the criteria that version 2.2 added are to become named checks, one per criterion, with a recorded result for each unit that the criterion reaches. This record is the check for this library. The criteria and their levels:
 
@@ -46,13 +48,34 @@ Which criterion applies to which Tessera units:
 - **Redundant entry, 3.3.7:** not applicable: Tessera collects no input.
 - **Accessible authentication, 3.3.8:** not applicable: Tessera has no sign-in.
 
+### DTCG 2025.10 conformance
+
+Canon's benchmark read `tokens.json` against the stable 2025.10 edition, on `main` with 92 tokens, by a small script of the format's structural rules (there is no official validator).
+
+**Conforms:** the file parses; every token has a `$value` and a `$type` (66 colour, 14 dimension, 6 font family, 3 duration, 2 number, 1 cubic Bézier), mostly inherited from the group; no name starts with `$` or holds `{`, `}` or `.`; the one alias, `color.terrain.ocean` = `{color.tile.water}`, resolves; `$deprecated` is a string, which the edition allows; font families are arrays and the easing is four numbers; the light and dark appearances sit in a vendor `$extensions` key and in `color.role.light` and `color.role.dark` groups, which the edition leaves to the author.
+
+**Gaps:**
+
+- 65 colours are hex strings, not colour objects (`color.core.navy` = `"#0f2440"`; the edition wants a colour space, components and an optional hex).
+- 14 dimensions are strings, not value and unit objects (`space.2` = `"2px"`).
+- 3 durations are strings (`motion.duration.state` = `"160ms"`).
+- 12 tokens have no `$description` (`space.*`, `radius.*`); the edition does not require one.
+- The kit's own `catalogue.json` lists 73 tokens against the file's 92: it folds the light and dark roles into names with no appearance (`color.role.accent`, where the file holds `color.role.light.accent` and `color.role.dark.accent`).
+
+The generators (CSS variables, Tailwind v4 theme, the WCAG contrast checks) read the string forms today, and Stoa and Atrium do not take values from this file.
+
 ## Boundary
 
-- **In:** the focus and target tokens and their use, the hexmap element, the recorded results, a roadmap record for each failure, and the measured focus contrast values for Canon.
-- **Out:** fixing a failure (its own record); how Atrium and Stoa draw the ring, which are their records; any change to Canon.
+- **In:** the focus and target tokens and their use, the hexmap element, the recorded results, a roadmap record for each failure, and the measured focus contrast values for Canon; the choice between the edition's object forms and the current string forms, the value forms in `tokens.json`, the descriptions for the 12 tokens, the generators and contrast tests that read the file, the catalogue's token list so it states the same tokens as the file, and a conformance script kept with the package.
+- **Out:** fixing a WCAG failure (its own record); how Atrium and Stoa draw the ring, which are their records; changing any token's name, meaning or resulting value (a colour stays the same colour); the consumers' adoption of the file; any change to Canon. No token is changed until this record is adopted.
 
 ## Discussion
 
 ### Open questions
 
 - Whether the hexmap element pans or drags: the engine's source showed none, so dragging movements, 2.5.7, is expected to be recorded as not applicable once that is confirmed.
+- Whether `tokens.json` moves to the edition's object forms, or keeps the string forms and says so, is a choice for the owner; the conformance part carries it as its first step.
+
+### Merged record
+
+The DTCG conformance record, KI-DESIGN-TOK-002, is folded into this one, since both are Canon's benchmark checks of the same token source under the same Project.
