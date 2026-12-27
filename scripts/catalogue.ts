@@ -160,7 +160,10 @@ interface Story {
 function stories(): Story[] {
   const dir = at('apps/storybook/stories')
   const found: Story[] = []
-  for (const file of readdirSync(dir).filter((f) => f.endsWith('.stories.ts'))) {
+  // Sorted, because the order readdir returns differs between file systems and the catalogue must not.
+  for (const file of readdirSync(dir)
+    .filter((f) => f.endsWith('.stories.ts'))
+    .sort()) {
     const source = readFileSync(join(dir, file), 'utf8')
     const title = /^\s+title: '([^']+)'/m.exec(source)?.[1]
     if (!title) continue
@@ -380,6 +383,7 @@ export function build(name: PackageName): any {
       },
       sets: readdirSync(setsDir)
         .filter((dir) => existsSync(join(setsDir, dir, 'manifest.json')))
+        .sort()
         .map((dir) => {
           const set = readJson(join(setsDir, dir, 'manifest.json'))
           return {

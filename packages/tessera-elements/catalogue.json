@@ -80,18 +80,6 @@
   "demos": {
     "items": [
       {
-        "id": "organisms-hex-map-arcadia",
-        "title": "Hex Map: Arcadia",
-        "components": ["tessera-hexmap"],
-        "story": "organisms-hex-map--arcadia"
-      },
-      {
-        "id": "organisms-hex-map-arcadia-dark",
-        "title": "Hex Map: Arcadia Dark",
-        "components": ["tessera-hexmap"],
-        "story": "organisms-hex-map--arcadia-dark"
-      },
-      {
         "id": "atoms-glyph-default",
         "title": "Glyph: Default",
         "components": ["tessera-glyph"],
@@ -108,6 +96,18 @@
         "title": "Glyph: In Text",
         "components": ["tessera-glyph"],
         "story": "atoms-glyph--in-text"
+      },
+      {
+        "id": "organisms-hex-map-arcadia",
+        "title": "Hex Map: Arcadia",
+        "components": ["tessera-hexmap"],
+        "story": "organisms-hex-map--arcadia"
+      },
+      {
+        "id": "organisms-hex-map-arcadia-dark",
+        "title": "Hex Map: Arcadia Dark",
+        "components": ["tessera-hexmap"],
+        "story": "organisms-hex-map--arcadia-dark"
       }
     ]
   }
