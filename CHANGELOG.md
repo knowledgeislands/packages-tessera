@@ -2,6 +2,13 @@
 
 Releases of Tessera, the Knowledge Islands design system, in `packages-tessera`. Every package is released at the same version and tagged `v<version>`; a consumer re-vendors each package it uses. A breaking change is marked **Breaking**, with what a consumer must change.
 
+## 0.12.1
+
+A data fix to the `tessera-hexmap` example (27 December 2026). Nothing breaks: no export, attribute, token or catalogue field changes.
+
+- `examples/arcadia-territory.archipelago.json` and its SVG and PNG renders drop the two retired housekeeping MCP servers, leaving 16 islands.
+- The other six packages have no change of behaviour; re-vendoring them keeps them level, as every release numbers every package alike.
+
 ## 0.12.0
 
 The web component package `tessera` is renamed `tessera-elements` (19 December 2026), so that a web component package is named for its elements. The element tags, classes and behaviour are unchanged: `<tessera-glyph>` and `<tessera-hexmap>` still register and render as before.
