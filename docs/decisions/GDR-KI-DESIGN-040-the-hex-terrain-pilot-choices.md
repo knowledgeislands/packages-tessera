@@ -28,7 +28,7 @@ The hex terrain composition proposal and its mathematics (`docs/specs/hex-terrai
 ## Consequences
 
 - The composition and mathematics specifications mark these choices Agreed; the rest of the proposal stays Proposed.
-- Pilot 0 is raised as roadmap record KI-DESIGN-TIL-004; nothing is built by this record.
+- Pilot 0 waits as an idea, Hex terrain Pilot 0, in Knowledge Islands Principal's Harbour area; nothing is built by this record.
 - The design brief's open item on further references is closed as dropped.
 
 ## References
