@@ -1,8 +1,7 @@
-// The preview: Tessera's token CSS, both elements defined, the manifest that gives each element its controls and
-// docs, and an Appearance toolbar that sets the light or the dark appearance. The sidebar follows the atomic levels of
-// docs/specs/components.md.
+// The preview: Tessera's token CSS, rendered from the tokens source so that no build is needed first, both elements
+// defined, the manifest that gives each element its controls and docs, and an Appearance toolbar that sets the light or
+// the dark appearance. The sidebar follows the atomic levels of docs/specs/components.md.
 
-import 'tessera-tokens/tokens.css'
 import '../src/stage.css'
 import 'tessera-elements'
 import type { Decorator, Preview } from '@storybook/web-components-vite'
@@ -11,6 +10,9 @@ import { useEffect, useGlobals } from 'storybook/preview-api'
 import manifest from 'tessera-elements/custom-elements.json'
 import { fixedAppearance } from 'tessera-tokens'
 import { appearanceItems, applyAppearance, correctedAppearance } from '../src/appearance.ts'
+import { installTokenStyles } from '../src/tokens-style.ts'
+
+installTokenStyles(document.createElement('style'), document.head)
 
 setCustomElementsManifest(manifest)
 

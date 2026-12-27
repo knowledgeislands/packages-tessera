@@ -130,7 +130,11 @@ beforeAll(async () => {
     .filter((entry) => entry.isDirectory())
     .map((entry) => `packages/${entry.name}`)
   const rootFiles = (await readdir(root)).filter((name) => name.endsWith('.ts'))
-  graph = await cruise(root, [...members, 'apps/storybook/observatory', 'docs/design-review/generators', ...rootFiles])
+  // The whole Storybook app, its preview included: an import there must resolve in a checkout with nothing built.
+  const storybook = ['.storybook', 'src', 'stories', 'observatory', 'site-preview'].map(
+    (dir) => `apps/storybook/${dir}`
+  )
+  graph = await cruise(root, [...members, ...storybook, 'docs/design-review/generators', ...rootFiles])
   scratch = tempDir('design-boundary-proof-')
   await writeFile(join(scratch, '.dependency-cruiser.ts'), await readFile(join(root, '.dependency-cruiser.ts')))
   await writeFile(
