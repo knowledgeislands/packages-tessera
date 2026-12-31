@@ -14,6 +14,14 @@ interface Chromium {
   }>
 }
 
+/**
+ * The flags every Chromium this script starts takes. Software rendering (`--disable-gpu`) keeps repeated review images
+ * identical. `--use-mock-keychain` keeps Chromium off the macOS login keychain: a run whose `HOME` is a stand-in has no
+ * keychain there, and without the flag each launch raises a "Keychain Not Found" prompt on the screen. Never drop it;
+ * `packages/boundaries/src/chrome-launch.test.ts` fails without it, and on a browser started anywhere but here.
+ */
+export const CHROMIUM_ARGS: readonly string[] = Object.freeze(['--disable-gpu', '--use-mock-keychain'])
+
 export async function rasterise(svg: string, out: string, scale = 1, background = 'transparent'): Promise<void> {
   const match = /<svg[^>]*\swidth="([\d.]+)"[^>]*\sheight="([\d.]+)"/.exec(svg)
   if (!match) throw new Error('SVG needs numeric width and height')
@@ -23,8 +31,7 @@ export async function rasterise(svg: string, out: string, scale = 1, background 
   const { chromium } = (await import(name)) as { chromium: Chromium }
   const fallback = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome'
   const executablePath = process.env['KI_CHROMIUM'] ?? (existsSync(fallback) ? fallback : undefined)
-  // Use software rendering so repeated review images have identical rasterisation.
-  const browser = await chromium.launch({ executablePath, args: ['--disable-gpu'] })
+  const browser = await chromium.launch({ executablePath, args: [...CHROMIUM_ARGS] })
   try {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale })
     await page.setContent(
