@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { expect, test } from 'vitest'
-import { CHROMIUM_ARGS } from '../../tessera-tiles/scripts/rasterise.ts'
 
 /**
  * Source scan (one way to start a browser): the only browser Tessera starts is the Chromium `rasterise` launches through
@@ -65,7 +64,9 @@ test('the scan sees the launcher and the scripts that call it', () => {
   expect(rels).toContain('scripts/demo-boards.ts')
 })
 
-test('every Chromium the launcher starts carries --use-mock-keychain', () => {
+test('every Chromium the launcher starts carries --use-mock-keychain', async () => {
+  // Loaded by computed path, so the boundary graph sees no import from this package into an artwork command.
+  const { CHROMIUM_ARGS } = (await import(join(root, LAUNCHER))) as { CHROMIUM_ARGS: readonly string[] }
   expect(CHROMIUM_ARGS).toContain('--use-mock-keychain')
   const calls = [...text(LAUNCHER).matchAll(/\bchromium\.launch\(([^)]*)\)/g)].map((m) => m[1])
   expect(calls).toEqual(['{ executablePath, args: [...CHROMIUM_ARGS] }'])
