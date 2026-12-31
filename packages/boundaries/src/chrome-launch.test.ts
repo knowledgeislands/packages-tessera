@@ -1,5 +1,6 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { join, relative, resolve } from 'node:path'
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { basename, dirname, join, relative, resolve } from 'node:path'
 import { expect, test } from 'vitest'
 
 /**
@@ -7,7 +8,8 @@ import { expect, test } from 'vitest'
  * Playwright in `packages/tessera-tiles/scripts/rasterise.ts`, with `CHROMIUM_ARGS`, which carry `--use-mock-keychain`.
  * Without that flag a Chromium started under a stand-in `HOME` finds no login keychain and raises a macOS "Keychain Not
  * Found" prompt on the screen, once per launch. A file anywhere else that starts Chrome or drives a browser fails here
- * by name.
+ * by name. Each launch also gets its own temporary folder (Chromium's `TMPDIR`), removed by its exact path once the
+ * browser has closed, so no `com.google.Chrome.*` folder is left in the shared `$TMPDIR`.
  */
 const root = resolve(import.meta.dirname, '../../..')
 const LAUNCHER = 'packages/tessera-tiles/scripts/rasterise.ts'
@@ -68,8 +70,50 @@ test('every Chromium the launcher starts carries --use-mock-keychain', async () 
   // Loaded by computed path, so the boundary graph sees no import from this package into an artwork command.
   const { CHROMIUM_ARGS } = (await import(join(root, LAUNCHER))) as { CHROMIUM_ARGS: readonly string[] }
   expect(CHROMIUM_ARGS).toContain('--use-mock-keychain')
-  const calls = [...text(LAUNCHER).matchAll(/\bchromium\.launch\(([^)]*)\)/g)].map((m) => m[1])
-  expect(calls).toEqual(['{ executablePath, args: [...CHROMIUM_ARGS] }'])
+  const calls = [...text(LAUNCHER).matchAll(/\bchromium\.launch\((\{[^}]*\})\)/g)].map((m) => m[1])
+  expect(calls).toEqual(['{ executablePath, args: [...CHROMIUM_ARGS], env: chromiumEnv(temp) }'])
+})
+
+test('every launch gets its own temporary folder, removed after the browser closes', () => {
+  const body = text(LAUNCHER)
+  expect(body).toMatch(/const temp = makeChromiumTemp\(\)\n {2}try \{\n {4}const browser = await chromium\.launch\(/)
+  expect(body).toMatch(/await browser\.close\(\)\n {4}\}\n {2}\} finally \{\n {4}removeChromiumTemp\(temp\)/)
+})
+
+test('the temporary-folder helper makes a fresh folder and removes exactly that one', async () => {
+  const { CHROMIUM_TEMP_PREFIX, chromiumEnv, makeChromiumTemp, removeChromiumTemp } = (await import(
+    join(root, LAUNCHER)
+  )) as {
+    CHROMIUM_TEMP_PREFIX: string
+    chromiumEnv: (temp: string, base?: NodeJS.ProcessEnv) => NodeJS.ProcessEnv
+    makeChromiumTemp: () => string
+    removeChromiumTemp: (temp: string) => void
+  }
+  const first = makeChromiumTemp()
+  const second = makeChromiumTemp()
+  try {
+    expect(first).not.toBe(second)
+    expect(dirname(first)).toBe(tmpdir())
+    expect(basename(first).startsWith(CHROMIUM_TEMP_PREFIX)).toBe(true)
+    expect(chromiumEnv(first, { PATH: '/usr/bin' })).toEqual({
+      PATH: '/usr/bin',
+      TMPDIR: first,
+      MAC_CHROMIUM_TMPDIR: first
+    })
+    // Chromium's singleton socket must fit a macOS socket path (under 104 bytes).
+    expect(join(first, 'com.google.Chrome.XXXXXX', 'SingletonSocket').length).toBeLessThan(104)
+    // What a killed Chromium leaves: its lock folder with the socket in it.
+    mkdirSync(join(first, 'com.google.Chrome.abcdef'))
+    writeFileSync(join(first, 'com.google.Chrome.abcdef', 'SingletonSocket'), '')
+    writeFileSync(join(second, 'keep'), '')
+    removeChromiumTemp(first)
+    expect(existsSync(first)).toBe(false)
+    expect(existsSync(join(second, 'keep'))).toBe(true)
+  } finally {
+    removeChromiumTemp(first)
+    removeChromiumTemp(second)
+  }
+  expect(existsSync(second)).toBe(false)
 })
 
 test('no file starts a browser except through the launcher', () => {

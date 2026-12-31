@@ -12,7 +12,8 @@ import { expect, test } from 'vitest'
 const root = resolve(import.meta.dirname, '../../..')
 const OWNERS: Record<string, RegExp[]> = {
   'scripts/temp-dir.ts': [/process\.on\('exit', removeAllTempDirs\)/, /rmSync\(dir, \{ recursive/],
-  'scripts/manifest.ts': [/rmSync\(scratch, \{ recursive/]
+  'scripts/manifest.ts': [/rmSync\(scratch, \{ recursive/],
+  'packages/tessera-tiles/scripts/rasterise.ts': [/rmSync\(temp, \{ recursive/]
 }
 for (const name of readdirSync(join(root, 'packages'))) {
   if (!name.startsWith('tessera')) continue
